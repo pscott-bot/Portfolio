@@ -1,0 +1,56 @@
+import { useEffect } from 'react'
+import { Container } from './components/Container'
+import { SiteFooter } from './components/SiteFooter'
+import { SiteHeader } from './components/SiteHeader'
+import { about, site, work } from './content'
+import { AboutPage } from './pages/AboutPage'
+import { CaseStudyPage } from './pages/CaseStudyPage'
+import { HomePage } from './pages/HomePage'
+import { href, useRoute } from './router'
+
+export default function App() {
+  const route = useRoute()
+  const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
+  const aboutPage = route.name === 'about' ? about.find((p) => p.slug === route.slug) : undefined
+
+  let title = `${site.name} · Product Design Portfolio`
+  if (study) title = `${study.client ?? study.headline} · ${site.name}`
+  if (aboutPage) title = `${aboutPage.title} · ${site.name}`
+  useEffect(() => {
+    document.title = title
+  }, [title])
+
+  let page
+  if (route.name === 'home') page = <HomePage />
+  else if (study) page = <CaseStudyPage key={study.slug} study={study} />
+  else if (aboutPage) page = <AboutPage key={aboutPage.slug} page={aboutPage} />
+  else
+    page = (
+      <Container className="py-24">
+        <h1 className="font-serif text-4xl">Page not found</h1>
+        <p className="mt-4">
+          <a href={href.home} className="text-accent underline">
+            Back to all work
+          </a>
+        </p>
+      </Container>
+    )
+
+  return (
+    <>
+      <a
+        href="#main"
+        onClick={(e) => {
+          // The hash drives routing, so move focus without touching it.
+          e.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
+        Skip to content
+      </a>
+      <SiteHeader route={route} />
+      <main id="main" tabIndex={-1} className="outline-none">{page}</main>
+      <SiteFooter />
+    </>
+  )
+}

@@ -1,0 +1,40 @@
+import { useEffect, useSyncExternalStore } from 'react'
+
+/**
+ * Hash routes (#/work/<slug>) so every page works on GitHub Pages
+ * without server-side rewrites.
+ */
+export type Route =
+  | { name: 'home' }
+  | { name: 'work'; slug: string }
+  | { name: 'about'; slug: string }
+  | { name: 'not-found' }
+
+function subscribe(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+export function parseRoute(hash: string): Route {
+  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
+  if (parts.length === 0) return { name: 'home' }
+  if (parts.length === 2 && (parts[0] === 'work' || parts[0] === 'about')) {
+    return { name: parts[0], slug: decodeURIComponent(parts[1]!) }
+  }
+  return { name: 'not-found' }
+}
+
+export function useRoute(): Route {
+  const hash = useSyncExternalStore(subscribe, () => window.location.hash)
+  // A new page starts at the top, like a normal page load.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [hash])
+  return parseRoute(hash)
+}
+
+export const href = {
+  home: '#/',
+  work: (slug: string) => `#/work/${slug}`,
+  about: (slug: string) => `#/about/${slug}`,
+}

@@ -1,7 +1,7 @@
 import { Container } from '../components/Container'
 import { HorizontalTimeline } from '../components/HorizontalTimeline'
 import { Markdown } from '../components/Markdown'
-import { TalkCards } from '../components/TalkCards'
+import { AboutCards } from '../components/AboutCards'
 import { about, type Page } from '../content'
 import { href } from '../router'
 
@@ -40,22 +40,21 @@ export function AboutPage({ page }: { page: Page }) {
           </a>
         ))}
       </nav>
-      {page.slug === 'talks-and-speeches' ? (
+      {!special ? (
         <div className="mx-auto max-w-5xl">
-          <h1 className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">{page.title}</h1>
-          <TalkCards body={page.body} />
+          <AboutCards title={page.title} body={page.body} numbered={page.slug === 'how-i-work'} />
         </div>
       ) : (
         <div className="mx-auto max-w-[42rem]">
           <h1 className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">{page.title}</h1>
-          {special?.photo && (
+          {special.photo && (
             <img
               src={special.photo}
               alt="Piers Scott giving a talk on content design"
               className="mb-10 h-auto w-full rounded-xl"
             />
           )}
-          <Markdown>{special ? special.before : page.body}</Markdown>
+          <Markdown>{special.before}</Markdown>
         </div>
       )}
       {special && (

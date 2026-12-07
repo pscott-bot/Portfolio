@@ -126,41 +126,30 @@ export function AboutCards({
           <ul className={`grid gap-6 ${wide ? '' : 'md:grid-cols-2'}`}>
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
-              const description = c.description && (
-                <Markdown
-                  className={`p-5 text-[16px] leading-relaxed md:p-6 [&>*+*]:mt-3 ${
-                    c.image ? (wide ? 'pt-4 md:pt-0' : 'pt-4 md:pt-5') : 'pt-0 md:pt-0'
-                  }`}
-                >
-                  {c.description}
-                </Markdown>
-              )
-              const image = c.image && (
-                <img
-                  src={c.image}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[3/2] w-full object-cover"
-                />
-              )
               return (
                 <li key={c.title} className="flex flex-col overflow-hidden rounded-xl border border-rule bg-surface">
-                  <div className="p-5 pb-4 md:p-6 md:pb-4">
+                  <div className="p-5 pb-4 md:p-8 md:pb-5">
                     {kicker && <p className="text-xs font-semibold tracking-wide text-accent uppercase">{kicker}</p>}
                     <CardTitle className="mt-1 font-serif text-[24px] leading-snug text-balance">{c.title}</CardTitle>
                   </div>
-                  {wide && image ? (
-                    // Full width: image and text side by side, so the image doesn't get huge.
-                    <div className="md:grid md:grid-cols-[3fr_2fr] md:items-start">
-                      {image}
-                      {description}
+                  {c.image && (
+                    // Inset from the card's edges, with the text below.
+                    <div className="px-5 md:px-8">
+                      <img
+                        src={c.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[3/2] w-full rounded-lg object-cover"
+                      />
                     </div>
-                  ) : (
-                    <>
-                      {image}
-                      {description}
-                    </>
+                  )}
+                  {c.description && (
+                    <Markdown
+                      className={`p-5 text-[16px] leading-relaxed md:p-8 [&>*+*]:mt-3 ${c.image ? 'pt-5 md:pt-6' : 'pt-0 md:pt-0'}`}
+                    >
+                      {c.description}
+                    </Markdown>
                   )}
                 </li>
               )

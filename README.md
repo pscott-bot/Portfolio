@@ -43,3 +43,7 @@ Hash routes, so every page works on GitHub Pages without server rewrites:
 ## Publishing
 
 The site is live at https://pscott-bot.github.io/Portfolio/. Every push to `main` builds it and publishes it to GitHub Pages (see `.github/workflows/deploy.yml`).
+
+## Experience logos
+
+`public/logos/` holds organisation logos for Experience entries with no photo (set with `logo` in `src/experience.ts`). They live outside `public/media/` because the Notion import clears that folder. Sources: DCU (Wikipedia), NCAD (Wikimedia Commons), Enterprise Ireland, Epsilon and Arekibo (their own websites).

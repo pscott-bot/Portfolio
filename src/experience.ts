@@ -22,8 +22,10 @@ export interface Milestone {
   highlights?: string[]
   /** Slugs of related case studies. */
   caseStudies?: string[]
-  /** A photo from elsewhere on the site, shown beside the entry. Without one, initials. */
+  /** A photo from elsewhere on the site, shown beside the entry. */
   image?: string
+  /** Without a photo, the organisation's logo (from public/logos/); without either, initials. */
+  logo?: { src: string; /** For logos drawn in white. */ dark?: boolean }
 }
 
 const items: Milestone[] = [
@@ -124,6 +126,7 @@ const items: Milestone[] = [
     start: '2013-02',
     end: '2013-08',
     organisation: 'Epsilon',
+    logo: { src: 'logos/epsilon.svg' },
     role: 'Senior Copywriter',
     location: 'Dublin',
     summary: 'Wrote onboarding email content for new Google AdWords users.',
@@ -133,6 +136,7 @@ const items: Milestone[] = [
     start: '2012-07',
     end: '2013-01',
     organisation: 'Enterprise Ireland',
+    logo: { src: 'logos/enterprise-ireland.webp', dark: true },
     role: 'Entrepreneur, New Frontiers Programme',
     location: 'Dublin',
     summary:
@@ -143,6 +147,7 @@ const items: Milestone[] = [
     start: '2010-09',
     end: '2016-02',
     organisation: 'Dublin City University',
+    logo: { src: 'logos/dcu.webp' },
     role: 'Part-time Journalism Lecturer',
     employment: 'Part-time',
     summary:
@@ -163,6 +168,7 @@ const items: Milestone[] = [
     start: '2010-09',
     end: '2012-07',
     organisation: 'Arekibo Communications',
+    logo: { src: 'logos/arekibo.svg' },
     role: 'Content Strategist',
     summary:
       "The agency's first content strategist, leading content design and production for clients including Electric Ireland, Microsoft Ireland, Dublin Airport Authority and the Irish Government.",
@@ -176,6 +182,7 @@ const items: Milestone[] = [
     yearsOnly: true,
     organisation: 'NCAD',
     role: 'Professional Certificate in AI for Design',
+    logo: { src: 'logos/ncad.webp' },
     detail: 'First Class Honours (1:1), Level 9',
     summary: 'Practical, exploratory and ethical integration of AI into the design process.',
   },
@@ -198,6 +205,7 @@ const items: Milestone[] = [
     end: '2010-06',
     yearsOnly: true,
     organisation: 'Dublin City University',
+    logo: { src: 'logos/dcu.webp' },
     role: 'M.A. in Journalism',
     detail: 'First Class Honours (1:1), Level 9',
     summary: 'Specialised in digital journalism, with a focus on integrating user-generated content.',
@@ -208,6 +216,7 @@ const items: Milestone[] = [
     end: '2009-06',
     yearsOnly: true,
     organisation: 'Dublin City University',
+    logo: { src: 'logos/dcu.webp' },
     role: 'B.Sc. in Multimedia',
     detail: 'First Class Honours (1:1), Level 8',
     summary: 'Digital media creation, website design and development, and user behaviour.',

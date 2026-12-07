@@ -26,12 +26,23 @@ function CaseStudyLinks({ m }: { m: Milestone }) {
   )
 }
 
-/** A photo from the site where the entry has one, otherwise the organisation's initials. */
+/** A photo from the site, else the organisation's logo, else its initials. */
 function EntryImage({ m, className }: { m: Milestone; className: string }) {
   // `className` sets the size, position and display (flex or hidden).
   const box = `rounded-lg ${className}`
   if (m.image) {
     return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} object-cover`} />
+  }
+  if (m.logo) {
+    return (
+      <img
+        src={m.logo.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={`${box} border border-rule object-contain p-2 md:p-4 ${m.logo.dark ? 'bg-ink' : 'bg-white'}`}
+      />
+    )
   }
   return (
     <div

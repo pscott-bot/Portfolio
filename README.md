@@ -28,7 +28,7 @@ The import script rewrites `src/content.generated.json` and `public/media/`. Don
 - turns links between Notion pages into site links
 - turns Notion callouts into highlighted quotes
 - drops the "Untitled" page
-- replaces image links pasted from Google Docs (which expire) with saved copies from `notion-extras/google-docs-images/<page slug>/`, where a file named `03-….png` stands in for the page's third such link; links with no saved copy are dropped. The Mater Hospital images are saved; the 4 Grow Remote ones still need saving from the original Google Doc
+- replaces image links pasted from Google Docs (which expire) with saved copies from `notion-extras/google-docs-images/<page slug>/`, where a file named `03-….png` stands in for the page's third such link; links with no saved copy are dropped. The Mater Hospital images are saved; the 4 Grow Remote ones are left out on purpose
 
 ## Routes
 

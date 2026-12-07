@@ -3,7 +3,7 @@ import { href } from '../router'
 import { TimelineNode } from './TimelineNode'
 
 /**
- * Compact, horizontally scrolling version of the Experience timeline, most recent first.
+ * Compact, horizontally scrolling version of the Experience timeline, current roles first.
  * A line runs along the top through each node; details sit under each node.
  */
 export function HorizontalTimeline() {
@@ -20,7 +20,7 @@ export function HorizontalTimeline() {
       <div className="relative">
         <ol
           tabIndex={0}
-          aria-label="Work and education, most recent first. Scroll sideways for more."
+          aria-label="Work and education, current roles first. Scroll sideways for more."
           className="flex snap-x snap-mandatory overflow-x-auto pb-4 [scrollbar-width:thin]"
         >
           {milestones.map((m, i) => (

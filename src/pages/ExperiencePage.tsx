@@ -33,6 +33,9 @@ function Entry({ m }: { m: Milestone }) {
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm">
         <span className="font-semibold">{period(m)}</span>
         <span className="text-muted">{m.kind === 'work' ? 'Work' : 'Education'}</span>
+        {m.end === null && (
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Current</span>
+        )}
       </p>
       <div className="mt-3 rounded-xl border border-rule bg-surface p-5 md:p-6">
         <h2 className="font-serif text-[26px] leading-tight">{m.role}</h2>
@@ -66,9 +69,9 @@ export function ExperiencePage() {
       <div className="mx-auto max-w-3xl">
         <header className="mb-12">
           <h1 className="font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">Experience</h1>
-          <p className="mt-3 text-muted">Work and education, most recent first.</p>
+          <p className="mt-3 text-muted">Work and education, starting with current roles.</p>
         </header>
-        <ol aria-label="Work and education, most recent first" className="relative">
+        <ol aria-label="Work and education, current roles first" className="relative">
           {/* The timeline's line runs through the centre of the 36px nodes. */}
           <span aria-hidden="true" className="absolute top-2 bottom-2 left-[17px] w-0.5 bg-rule" />
           {milestones.map((m) => (

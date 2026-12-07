@@ -224,8 +224,15 @@ function monthIndex(ym: string): number {
 const startOf = (m: Milestone) => monthIndex(m.start)
 const endOf = (m: Milestone) => (m.end === null ? CURRENT_MONTH : monthIndex(m.end))
 
-/** Most recent first: by start, then by end. */
-export const milestones: Milestone[] = [...items].sort((a, b) => startOf(b) - startOf(a) || endOf(b) - endOf(a))
+/**
+ * Most recent first: ongoing roles at the top, then by when each one ended, then by start.
+ * Ordering by end rather than start keeps courses taken alongside a current job (NCAD,
+ * while at HubSpot) from looking as if they came after it.
+ */
+export const milestones: Milestone[] = [...items].sort(
+  (a, b) =>
+    Number(b.end === null) - Number(a.end === null) || endOf(b) - endOf(a) || startOf(b) - startOf(a),
+)
 
 function label(ym: string, yearsOnly: boolean | undefined): string {
   const [y, mo] = ym.split('-').map(Number)

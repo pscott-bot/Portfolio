@@ -164,7 +164,7 @@ export function AboutCards({
                   )}
                   {c.description && (
                     <Markdown
-                      className={`p-5 text-[16px] leading-relaxed md:p-8 [&>*+*]:mt-3 ${c.image || c.video ? 'pt-5 md:pt-6' : 'pt-0 md:pt-0'}`}
+                      className={`max-w-none! p-5 text-[16px] leading-relaxed md:p-8 [&>*+*]:mt-3 ${c.image || c.video ? 'pt-5 md:pt-6' : 'pt-0 md:pt-0'}`}
                     >
                       {c.description}
                     </Markdown>

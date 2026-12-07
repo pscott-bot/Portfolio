@@ -61,6 +61,8 @@ const items: Milestone[] = [
     employment: 'Contract',
     location: 'Dublin',
     alongside: true,
+    // Teaching sits with education, on the left of the timeline.
+    side: 'left',
     summary:
       'Supporting hundreds of new and upskilling designers with UX research and design fundamentals, helping them move beyond screens toward systems thinking and confident design rationale.',
     caseStudies: ['ux-design-institute-product-design-and-content'],

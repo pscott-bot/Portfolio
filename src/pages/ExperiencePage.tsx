@@ -5,6 +5,7 @@ import { Container } from '../components/Container'
 import { work } from '../content'
 import { milestones, period, type Milestone } from '../experience'
 import { href } from '../router'
+import { TimelineNode } from '../components/TimelineNode'
 
 type Filter = 'all' | Milestone['kind']
 
@@ -14,43 +15,11 @@ const filters: { value: Filter; label: string }[] = [
   { value: 'education', label: 'Education' },
 ]
 
-function BriefcaseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="7" width="18" height="13" rx="2" />
-      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
-    </svg>
-  )
-}
-
-function CapIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
-      <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" />
-    </svg>
-  )
-}
-
-function Node({ kind }: { kind: Milestone['kind'] }) {
-  const isWork = kind === 'work'
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute top-0 left-0 grid size-9 place-items-center rounded-full ring-4 ring-paper ${
-        isWork ? 'bg-accent text-white' : 'border-2 border-accent bg-surface text-accent'
-      }`}
-    >
-      {isWork ? <BriefcaseIcon /> : <CapIcon />}
-    </span>
-  )
-}
-
 function Entry({ m }: { m: Milestone }) {
   const related = (m.caseStudies ?? []).map((slug) => work.find((w) => w.slug === slug)).filter((w) => w !== undefined)
   return (
     <li className="relative pb-12 pl-14 last:pb-0 md:pl-16">
-      <Node kind={m.kind} />
+      <TimelineNode kind={m.kind} className="top-0 left-0" />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm">
         <span className="font-semibold">{period(m)}</span>
         <span className="text-muted">{m.kind === 'work' ? 'Work' : 'Education'}</span>

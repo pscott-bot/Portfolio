@@ -85,6 +85,15 @@ function Entry({ m }: { m: Milestone }) {
         </p>
         {m.detail && <p className="mt-1 text-sm text-muted">{m.detail}</p>}
         <p className="mt-4 max-w-[40rem]">{m.summary}</p>
+        {m.figure && (
+          <img
+            src={m.figure.src}
+            alt={m.figure.alt}
+            loading="lazy"
+            decoding="async"
+            className="mt-5 h-auto w-full rounded-lg border border-rule bg-white"
+          />
+        )}
         {m.highlights && (
           <ul className="mt-4 max-w-[40rem] list-disc space-y-1.5 pl-5 text-[16px] marker:text-muted">
             {m.highlights.map((h) => (

@@ -48,4 +48,4 @@ The site is live at https://pscott-bot.github.io/Portfolio/. Every push to `main
 
 `public/logos/` holds the organisation logos shown beside Experience entries (set with `logo` in `src/experience.ts`). They live outside `public/media/` because the Notion import clears that folder. Sources: HubSpot, Accenture and NCAD (Wikimedia Commons), DCU (Wikipedia), UX Design Institute, Each & Other, Enterprise Ireland, Epsilon and Arekibo (their own websites). There's no separate Accenture Song logo, so both Accenture Song entries use Accenture's.
 
-`public/photos/` holds photos supplied directly rather than from Notion (The Sociable's Blog Awards Ireland 2013 photo), kept out of `public/media/` for the same reason.
+`public/photos/` holds images supplied directly rather than from Notion (The Sociable's press logos), kept out of `public/media/` for the same reason. The Sociable's logo was supplied directly too.

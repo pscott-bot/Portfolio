@@ -26,6 +26,8 @@ export interface Milestone {
   image?: string
   /** The organisation's logo (from public/logos/). Without a logo or photo, initials. */
   logo?: { src: string; /** For logos drawn in white. */ dark?: boolean }
+  /** An image inside the card, after the summary. */
+  figure?: { src: string; alt: string }
 }
 
 const items: Milestone[] = [
@@ -159,7 +161,12 @@ const items: Milestone[] = [
     start: '2010-09',
     end: '2016-01',
     organisation: 'The Sociable',
-    image: 'photos/the-sociable-blog-awards-2013.webp',
+    // A full square tile, so it's shown like a photo rather than padded like the other logos.
+    image: 'logos/the-sociable.webp',
+    figure: {
+      src: 'photos/the-sociable-press.webp',
+      alt: 'Logos of outlets that covered its stories: the Daily Business Post, The Irish Times, TechCrunch, The Next Web, Silicon Republic, VentureBeat and RTÉ',
+    },
     role: 'Co-founder',
     location: 'Dublin',
     summary:

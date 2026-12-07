@@ -2,30 +2,36 @@ import type { CSSProperties } from 'react'
 import { Container } from '../components/Container'
 import { BriefcaseIcon, CapIcon, TimelineNode } from '../components/TimelineNode'
 import { work } from '../content'
-import { coveredYears, duration, milestones, period, type Milestone } from '../experience'
+import { coveredMonths, duration, milestones, period, yearOf, type Milestone } from '../experience'
 import { href } from '../router'
 
 // ---------------------------------------------------------------------------
-// Layout: one grid row per calendar year, newest at the top. Education sits in the
-// column left of the year axis, work to the right. A card spans the rows of the years
-// it covers, so its height shows the tenure. Overlapping items on one side get their
-// own lane (column), e.g. mentoring at UXDI alongside full-time jobs.
+// Layout: one grid row per month, newest at the top. Education sits in the column(s)
+// left of the year axis, work to the right. A card spans the months it covers, so its
+// height shows the tenure. Items that overlap on one side get their own lane: main
+// roles go next to the axis, things done alongside them further out.
 // ---------------------------------------------------------------------------
 
-const topYear = Math.max(...milestones.map((m) => coveredYears(m).to))
-const bottomYear = Math.min(...milestones.map((m) => m.start))
-const years = Array.from({ length: topYear - bottomYear + 1 }, (_, i) => topYear - i)
-const rowOf = (year: number) => topYear - year + 1
+const topMonth = Math.max(...milestones.map((m) => coveredMonths(m).to))
+const bottomMonth = Math.min(...milestones.map((m) => coveredMonths(m).from))
+const rowOf = (month: number) => topMonth - month + 1
+const years = Array.from(
+  { length: yearOf(topMonth) - yearOf(bottomMonth) + 1 },
+  (_, i) => yearOf(topMonth) - i,
+)
 
 /** Gives each item a lane so items on the same side never overlap. */
 function assignLanes(items: Milestone[]): Map<Milestone, number> {
-  const lanes: number[] = [] // the oldest covered year still free in each lane
+  const lanes: { from: number; to: number }[][] = []
   const result = new Map<Milestone, number>()
-  for (const m of [...items].sort((a, b) => a.start - b.start)) {
-    const { from, to } = coveredYears(m)
-    let lane = lanes.findIndex((freeFrom) => freeFrom <= from)
-    if (lane === -1) lane = lanes.length
-    lanes[lane] = to + 1
+  const ordered = [...items].sort(
+    (a, b) => Number(a.alongside ?? false) - Number(b.alongside ?? false) || coveredMonths(a).from - coveredMonths(b).from,
+  )
+  for (const m of ordered) {
+    const span = coveredMonths(m)
+    let lane = lanes.findIndex((taken) => taken.every((t) => span.to < t.from || span.from > t.to))
+    if (lane === -1) lane = lanes.push([]) - 1
+    lanes[lane]!.push(span)
     result.set(m, lane)
   }
   return result
@@ -41,7 +47,7 @@ const workLaneCount = Math.max(...workLanes.values()) + 1
 /** Grid columns: education lanes (outermost first), the axis, then work lanes. */
 const gridColumns = [
   ...Array<string>(educationLaneCount).fill('minmax(0,1fr)'),
-  '5.5rem',
+  '4.5rem',
   ...Array<string>(workLaneCount).fill('minmax(0,1fr)'),
 ].join(' ')
 const axisColumn = educationLaneCount + 1
@@ -53,7 +59,7 @@ function columnOf(m: Milestone): number {
 }
 
 function placement(m: Milestone): CSSProperties {
-  const { from, to } = coveredYears(m)
+  const { from, to } = coveredMonths(m)
   return { gridColumn: columnOf(m), gridRow: `${rowOf(to)} / span ${to - from + 1}` }
 }
 
@@ -87,7 +93,12 @@ function Details({ m, compact = false }: { m: Milestone; compact?: boolean }) {
       <h2 className={`font-serif leading-tight ${compact ? 'text-[22px]' : 'text-[26px]'}`}>{m.role}</h2>
       <p className="mt-1 font-medium">
         {m.organisation}
-        {m.location && <span className="font-normal text-muted"> · {m.location}</span>}
+        {[m.employment, m.location].filter(Boolean).map((x) => (
+          <span key={x} className="font-normal text-muted">
+            {' '}
+            · {x}
+          </span>
+        ))}
       </p>
       {m.detail && <p className="mt-1 text-sm text-muted">{m.detail}</p>}
       <p className={`mt-3 ${compact ? 'text-[15px] leading-relaxed' : ''}`}>{m.summary}</p>
@@ -149,7 +160,7 @@ function TwoSidedTimeline() {
       <ol
         aria-label="Work and education, most recent first"
         className="grid gap-x-3"
-        style={{ gridTemplateColumns: gridColumns, gridTemplateRows: `repeat(${years.length}, minmax(3.5rem, auto))` }}
+        style={{ gridTemplateColumns: gridColumns, gridTemplateRows: `repeat(${topMonth - bottomMonth + 1}, minmax(0.3rem, auto))` }}
       >
         {/* The axis: a line down the middle column with a label for every year. */}
         <li aria-hidden="true" style={{ gridColumn: axisColumn, gridRow: '1 / -1' }} className="relative flex justify-center">
@@ -159,10 +170,13 @@ function TwoSidedTimeline() {
           <li
             key={y}
             aria-hidden="true"
-            style={{ gridColumn: axisColumn, gridRow: rowOf(y) }}
-            className="relative z-[1] flex items-start justify-center pt-1.5"
+            style={{ gridColumn: axisColumn, gridRow: rowOf(Math.min(y * 12 + 11, topMonth)) }}
+            className="relative z-[1] flex justify-center"
           >
-            <span className="rounded-full bg-paper px-1.5 text-xs font-medium text-muted tabular-nums">{y}</span>
+            {/* Absolutely placed so the label never stretches its one-month row. */}
+            <span className="absolute top-1 rounded-full bg-paper px-1.5 text-xs font-medium text-muted tabular-nums">
+              {y}
+            </span>
           </li>
         ))}
         {milestones.map((m) => (

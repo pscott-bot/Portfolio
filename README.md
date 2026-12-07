@@ -47,3 +47,5 @@ The site is live at https://pscott-bot.github.io/Portfolio/. Every push to `main
 ## Experience logos
 
 `public/logos/` holds organisation logos for Experience entries with no photo (set with `logo` in `src/experience.ts`). They live outside `public/media/` because the Notion import clears that folder. Sources: DCU (Wikipedia), NCAD (Wikimedia Commons), Enterprise Ireland, Epsilon and Arekibo (their own websites).
+
+`public/photos/` holds photos supplied directly rather than from Notion (The Sociable's Blog Awards Ireland 2013 photo), kept out of `public/media/` for the same reason.

@@ -158,6 +158,7 @@ const items: Milestone[] = [
     start: '2010-09',
     end: '2016-01',
     organisation: 'The Sociable',
+    image: 'photos/the-sociable-blog-awards-2013.webp',
     role: 'Co-founder',
     location: 'Dublin',
     summary:

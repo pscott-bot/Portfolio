@@ -22,9 +22,9 @@ export interface Milestone {
   highlights?: string[]
   /** Slugs of related case studies. */
   caseStudies?: string[]
-  /** A photo from elsewhere on the site, shown beside the entry. */
+  /** A photo, shown beside the entry instead of a logo. Only where there's no logo. */
   image?: string
-  /** Without a photo, the organisation's logo (from public/logos/); without either, initials. */
+  /** The organisation's logo (from public/logos/). Without a logo or photo, initials. */
   logo?: { src: string; /** For logos drawn in white. */ dark?: boolean }
 }
 
@@ -35,7 +35,7 @@ const items: Milestone[] = [
     start: '2021-09',
     end: null,
     organisation: 'HubSpot',
-    image: 'media/hubspot-partner-sales-overview/20211011-142756.webp',
+    logo: { src: 'logos/hubspot.svg' },
     role: 'Senior Product Designer, Partner Sales',
     employment: 'Full-time',
     location: 'Dublin',
@@ -58,7 +58,7 @@ const items: Milestone[] = [
     start: '2019-01',
     end: '2025-01',
     organisation: 'UX Design Institute',
-    image: 'media/ux-design-institute-product-design-and-content/206663-5800.webp',
+    logo: { src: 'logos/ux-design-institute.svg', dark: true },
     role: 'UX Design Mentor',
     employment: 'Contract',
     location: 'Dublin',
@@ -70,7 +70,8 @@ const items: Milestone[] = [
     kind: 'work',
     start: '2017-04',
     end: '2018-08',
-    organisation: 'Rothco',
+    organisation: 'Accenture Song',
+    logo: { src: 'logos/accenture.svg' },
     role: 'Lead UX Designer and Content Strategist',
     location: 'Dublin',
     summary:
@@ -81,7 +82,7 @@ const items: Milestone[] = [
     start: '2017-01',
     end: '2021-08',
     organisation: 'Accenture Song',
-    image: 'media/martell-designing-an-untouchable-experience-for-france/martell-5.webp',
+    logo: { src: 'logos/accenture.svg' },
     role: 'User Insights Lead',
     summary:
       'Digital product strategy and user research for global brands including White Claw, Google, Martell and the NHS, applying service design from discovery through launch and iteration.',
@@ -103,7 +104,7 @@ const items: Milestone[] = [
     start: '2013-08',
     end: '2017-04',
     organisation: 'Each & Other',
-    image: 'media/dublin-city-council-connecting-ireland-s-largest/img-0987.webp',
+    logo: { src: 'logos/each-and-other.svg' },
     role: 'UX Designer & Content Strategist',
     location: 'Dublin',
     summary:
@@ -194,7 +195,7 @@ const items: Milestone[] = [
     yearsOnly: true,
     organisation: 'NCAD',
     role: 'Professional Diploma in Service Design',
-    image: 'media/mater-hospital-supporting-patients-at-end-of/1696857420057.webp',
+    logo: { src: 'logos/ncad.webp' },
     detail: 'First Class Honours (1:1), Level 9',
     summary:
       'Thesis: designed and launched a national mentorship programme for laid-off tech talent, supporting 100+ workers and resulting in 2 successful hires in 3 months.',

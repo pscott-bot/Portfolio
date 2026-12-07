@@ -5,6 +5,7 @@ import { SiteHeader } from './components/SiteHeader'
 import { about, site, work } from './content'
 import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
+import { ExperiencePage } from './pages/ExperiencePage'
 import { HomePage } from './pages/HomePage'
 import { href, useRoute } from './router'
 
@@ -16,12 +17,14 @@ export default function App() {
   let title = `${site.name} · Product Design Portfolio`
   if (study) title = `${study.client ?? study.headline} · ${site.name}`
   if (aboutPage) title = `${aboutPage.title} · ${site.name}`
+  if (route.name === 'experience') title = `Experience · ${site.name}`
   useEffect(() => {
     document.title = title
   }, [title])
 
   let page
   if (route.name === 'home') page = <HomePage />
+  else if (route.name === 'experience') page = <ExperiencePage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
   else if (aboutPage) page = <AboutPage key={aboutPage.slug} page={aboutPage} />
   else

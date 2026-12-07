@@ -27,8 +27,16 @@ function toCaseStudy(page: Page): CaseStudy {
   return { ...page, client: m ? m[1]!.trim() : null, headline: m ? m[2]!.trim() : bare }
 }
 
+/**
+ * Case studies imported but not shown: not listed, not linked, and their pages are gone.
+ * Remove a slug to bring it back.
+ */
+const HIDDEN_WORK = ['hubspot-partner-portfolio-overview']
+
 export const home = all.find((p) => p.kind === 'home')!
-export const work: CaseStudy[] = all.filter((p) => p.kind === 'work').map(toCaseStudy)
+export const work: CaseStudy[] = all
+  .filter((p) => p.kind === 'work' && !HIDDEN_WORK.includes(p.slug))
+  .map(toCaseStudy)
 export const about: Page[] = all.filter((p) => p.kind === 'about')
 
 export const categories = [...new Set(work.flatMap((w) => w.categories))].sort()

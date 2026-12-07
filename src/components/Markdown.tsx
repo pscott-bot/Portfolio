@@ -1,6 +1,7 @@
 import { Dialog } from '@base-ui/react/dialog'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { work } from '../content'
 
 function Media({ src, alt }: { src: string; alt: string }) {
   if (src.endsWith('.mp4')) {
@@ -51,6 +52,9 @@ const components: Components = {
     return typeof src === 'string' ? <Media src={src} alt={alt ?? ''} /> : null
   },
   a({ href = '', children }) {
+    // A link to a case study that isn't shown (hidden in content.ts) becomes plain text.
+    const study = /^#\/work\/([^/]+)$/.exec(href)?.[1]
+    if (study && !work.some((w) => w.slug === study)) return <>{children}</>
     const external = /^https?:/.test(href)
     const file = /\.pdf$/.test(href)
     return (

@@ -33,10 +33,25 @@ function toCaseStudy(page: Page): CaseStudy {
  */
 const HIDDEN_WORK = ['hubspot-partner-portfolio-overview']
 
+/** Case studies to show first, in this order; the rest follow in Notion's order. */
+const FIRST_WORK = ['delivering-24x-increase-in-product-adoption-in']
+
+/** Thumbnails chosen here rather than Notion's first image. */
+const COVERS: Record<string, string> = {
+  'delivering-24x-increase-in-product-adoption-in':
+    'media/delivering-24x-increase-in-product-adoption-in/0-0-ai-partner-matching-landing-2.webp',
+}
+
+const rank = (slug: string) => {
+  const i = FIRST_WORK.indexOf(slug)
+  return i === -1 ? FIRST_WORK.length : i
+}
+
 export const home = all.find((p) => p.kind === 'home')!
 export const work: CaseStudy[] = all
   .filter((p) => p.kind === 'work' && !HIDDEN_WORK.includes(p.slug))
-  .map(toCaseStudy)
+  .map((p) => toCaseStudy({ ...p, cover: COVERS[p.slug] ?? p.cover }))
+  .sort((a, b) => rank(a.slug) - rank(b.slug))
 export const about: Page[] = all.filter((p) => p.kind === 'about')
 
 export const categories = [...new Set(work.flatMap((w) => w.categories))].sort()

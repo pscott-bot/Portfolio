@@ -1,4 +1,4 @@
-import { milestones, period } from '../experience'
+import { duration, milestones, period } from '../experience'
 import { href } from '../router'
 import { TimelineNode } from './TimelineNode'
 
@@ -33,6 +33,7 @@ export function HorizontalTimeline() {
               <TimelineNode kind={m.kind} className="top-0 left-0" />
               <p className="text-sm font-semibold">
                 {period(m)}
+                <span className="block font-normal text-muted">{duration(m) ?? '\u00a0'}</span>
                 <span className="sr-only">, {m.kind === 'work' ? 'work' : 'education'}</span>
               </p>
               <p className="mt-1 font-serif text-[19px] leading-snug">{m.role}</p>

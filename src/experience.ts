@@ -245,3 +245,21 @@ export function period(m: Milestone): string {
   const end = label(m.end, m.yearsOnly)
   return start === end ? start : `${start} – ${end}`
 }
+
+const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`
+
+/**
+ * How long it lasted, LinkedIn style ("4 yrs 3 mos"), counting both the first and last
+ * month. Education only has years, so it's counted in whole years from those, and a
+ * course that starts and ends in the same year gets none rather than a guess.
+ */
+export function duration(m: Milestone): string | null {
+  if (m.yearsOnly) {
+    const years = Number(label(m.end ?? m.start, true)) - Number(label(m.start, true))
+    return years > 0 ? plural(years, 'yr') : null
+  }
+  const total = endOf(m) - startOf(m) + 1
+  const y = Math.floor(total / 12)
+  const mo = total % 12
+  return [y > 0 && plural(y, 'yr'), mo > 0 && plural(mo, 'mo')].filter(Boolean).join(' ')
+}

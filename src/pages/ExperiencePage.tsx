@@ -1,7 +1,7 @@
 import { Container } from '../components/Container'
 import { TimelineNode } from '../components/TimelineNode'
 import { work } from '../content'
-import { milestones, period, type Milestone } from '../experience'
+import { duration, milestones, period, type Milestone } from '../experience'
 import { href } from '../router'
 
 function CaseStudyLinks({ m }: { m: Milestone }) {
@@ -31,7 +31,10 @@ function Entry({ m }: { m: Milestone }) {
     <li className="relative pb-12 pl-14 last:pb-0 md:pl-16">
       <TimelineNode kind={m.kind} className="top-0 left-0" />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm">
-        <span className="font-semibold">{period(m)}</span>
+        <span>
+          <span className="font-semibold">{period(m)}</span>
+          {duration(m) && <span className="text-muted"> · {duration(m)}</span>}
+        </span>
         <span className="text-muted">{m.kind === 'work' ? 'Work' : 'Education'}</span>
         {m.end === null && (
           <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Current</span>

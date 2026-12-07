@@ -65,20 +65,6 @@ const items: Milestone[] = [
   },
   {
     kind: 'work',
-    start: '2018-08',
-    end: '2019-01',
-    organisation: 'Workday',
-    role: 'Product Designer',
-    location: 'Ireland',
-    summary:
-      "Product designer on Workday's Learning product, a learning management system, coordinating the Learning UX team's day-to-day work and supporting junior designers.",
-    highlights: [
-      'Helped set design direction for Learning within the Workday design system.',
-      'Coordinated with the US design oversight team for consistency across products.',
-    ],
-  },
-  {
-    kind: 'work',
     start: '2017-04',
     end: '2018-08',
     organisation: 'Rothco',

@@ -1,7 +1,7 @@
 import { Container } from '../components/Container'
 import { TimelineNode } from '../components/TimelineNode'
 import { work } from '../content'
-import { duration, milestones, period, type Milestone } from '../experience'
+import { duration, initials, milestones, period, type Milestone } from '../experience'
 import { href } from '../router'
 
 function CaseStudyLinks({ m }: { m: Milestone }) {
@@ -26,6 +26,22 @@ function CaseStudyLinks({ m }: { m: Milestone }) {
   )
 }
 
+/** A photo from the site where the entry has one, otherwise the organisation's initials. */
+function EntryImage({ m }: { m: Milestone }) {
+  const box = 'mb-4 size-16 rounded-lg md:mb-0 md:size-32'
+  if (m.image) {
+    return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} object-cover`} />
+  }
+  return (
+    <div
+      aria-hidden="true"
+      className={`${box} grid place-items-center bg-accent-soft font-serif text-[20px] text-accent md:text-[30px]`}
+    >
+      {initials(m)}
+    </div>
+  )
+}
+
 function Entry({ m }: { m: Milestone }) {
   return (
     <li className="relative pb-12 pl-14 last:pb-0 md:pl-16">
@@ -40,27 +56,30 @@ function Entry({ m }: { m: Milestone }) {
           <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Current</span>
         )}
       </p>
-      <div className="mt-3 rounded-xl border border-rule bg-surface p-5 md:p-6">
-        <h2 className="font-serif text-[26px] leading-tight">{m.role}</h2>
-        <p className="mt-1 font-medium">
-          {m.organisation}
-          {[m.employment, m.location].filter(Boolean).map((x) => (
-            <span key={x} className="font-normal text-muted">
-              {' '}
-              · {x}
-            </span>
-          ))}
-        </p>
-        {m.detail && <p className="mt-1 text-sm text-muted">{m.detail}</p>}
-        <p className="mt-4 max-w-[40rem]">{m.summary}</p>
-        {m.highlights && (
-          <ul className="mt-4 max-w-[40rem] list-disc space-y-1.5 pl-5 text-[16px] marker:text-muted">
-            {m.highlights.map((h) => (
-              <li key={h}>{h}</li>
+      <div className="mt-3 rounded-xl border border-rule bg-surface p-5 md:grid md:grid-cols-[8rem_1fr] md:gap-6 md:p-6">
+        <EntryImage m={m} />
+        <div className="min-w-0">
+          <h2 className="font-serif text-[26px] leading-tight">{m.role}</h2>
+          <p className="mt-1 font-medium">
+            {m.organisation}
+            {[m.employment, m.location].filter(Boolean).map((x) => (
+              <span key={x} className="font-normal text-muted">
+                {' '}
+                · {x}
+              </span>
             ))}
-          </ul>
-        )}
-        <CaseStudyLinks m={m} />
+          </p>
+          {m.detail && <p className="mt-1 text-sm text-muted">{m.detail}</p>}
+          <p className="mt-4 max-w-[40rem]">{m.summary}</p>
+          {m.highlights && (
+            <ul className="mt-4 max-w-[40rem] list-disc space-y-1.5 pl-5 text-[16px] marker:text-muted">
+              {m.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
+          <CaseStudyLinks m={m} />
+        </div>
       </div>
     </li>
   )

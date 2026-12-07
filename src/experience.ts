@@ -22,6 +22,8 @@ export interface Milestone {
   highlights?: string[]
   /** Slugs of related case studies. */
   caseStudies?: string[]
+  /** A photo from elsewhere on the site, shown beside the entry. Without one, initials. */
+  image?: string
 }
 
 const items: Milestone[] = [
@@ -31,6 +33,7 @@ const items: Milestone[] = [
     start: '2021-09',
     end: null,
     organisation: 'HubSpot',
+    image: 'media/hubspot-partner-sales-overview/20211011-142756.webp',
     role: 'Senior Product Designer, Partner Sales',
     employment: 'Full-time',
     location: 'Dublin',
@@ -53,6 +56,7 @@ const items: Milestone[] = [
     start: '2019-01',
     end: '2025-01',
     organisation: 'UX Design Institute',
+    image: 'media/ux-design-institute-product-design-and-content/206663-5800.webp',
     role: 'UX Design Mentor',
     employment: 'Contract',
     location: 'Dublin',
@@ -75,6 +79,7 @@ const items: Milestone[] = [
     start: '2017-01',
     end: '2021-08',
     organisation: 'Accenture Song',
+    image: 'media/martell-designing-an-untouchable-experience-for-france/martell-5.webp',
     role: 'User Insights Lead',
     summary:
       'Digital product strategy and user research for global brands including White Claw, Google, Martell and the NHS, applying service design from discovery through launch and iteration.',
@@ -96,6 +101,7 @@ const items: Milestone[] = [
     start: '2013-08',
     end: '2017-04',
     organisation: 'Each & Other',
+    image: 'media/dublin-city-council-connecting-ireland-s-largest/img-0987.webp',
     role: 'UX Designer & Content Strategist',
     location: 'Dublin',
     summary:
@@ -180,6 +186,7 @@ const items: Milestone[] = [
     yearsOnly: true,
     organisation: 'NCAD',
     role: 'Professional Diploma in Service Design',
+    image: 'media/mater-hospital-supporting-patients-at-end-of/1696857420057.webp',
     detail: 'First Class Honours (1:1), Level 9',
     summary:
       'Thesis: designed and launched a national mentorship programme for laid-off tech talent, supporting 100+ workers and resulting in 2 successful hires in 3 months.',
@@ -262,4 +269,14 @@ export function duration(m: Milestone): string | null {
   const y = Math.floor(total / 12)
   const mo = total % 12
   return [y > 0 && plural(y, 'yr'), mo > 0 && plural(mo, 'mo')].filter(Boolean).join(' ')
+}
+
+/** "Dublin City University" → "DCU"; names already in capitals (NCAD) stay as they are. */
+export function initials(m: Milestone): string {
+  if (/^[A-Z]{2,5}$/.test(m.organisation)) return m.organisation
+  const words = m.organisation.split(/\s+/).filter((w) => /^[A-Z]/.test(w))
+  return words
+    .slice(0, 3)
+    .map((w) => w[0])
+    .join('')
 }

@@ -40,4 +40,4 @@ Hash routes, so every page works on GitHub Pages without server rewrites:
 
 ## Publishing
 
-The repo is private for now. GitHub Pages on a free account needs a public repo, so once it's public, build it and publish `dist/` (for example with a GitHub Pages workflow).
+The site is live at https://pscott-bot.github.io/Portfolio/. Every push to `main` builds it and publishes it to GitHub Pages (see `.github/workflows/deploy.yml`).

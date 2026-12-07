@@ -85,7 +85,8 @@ function parseCards(body: string): Parsed {
 
 /**
  * An About page as cards: kicker (year or step), title, then image, then description.
- * `level` 1 makes it a page of its own; 2 makes it a section within another page.
+ * `level` 1 makes it a page of its own (cards in two columns); 2 makes it a section within
+ * another page (cards full width, one per row).
  */
 export function AboutCards({
   title,
@@ -102,6 +103,8 @@ export function AboutCards({
   const Title = level === 1 ? 'h1' : 'h2'
   const GroupHeading = level === 1 ? 'h2' : 'h3'
   const CardTitle = level === 1 ? 'h3' : 'h4'
+  /** Within another page, cards run full width, one per row. */
+  const wide = level === 2
   return (
     <>
       {level === 1 ? (
@@ -113,28 +116,44 @@ export function AboutCards({
       {groups.map((g) => (
         <section key={g.heading ?? 'cards'} className="mb-12 last:mb-0">
           {g.heading && <GroupHeading className="mb-6 font-serif text-[26px] leading-tight">{g.heading}</GroupHeading>}
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul className={`grid gap-6 ${wide ? '' : 'md:grid-cols-2'}`}>
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
+              const description = c.description && (
+                <Markdown
+                  className={`p-5 text-[16px] leading-relaxed md:p-6 [&>*+*]:mt-3 ${
+                    c.image ? (wide ? 'pt-4 md:pt-0' : 'pt-4 md:pt-5') : 'pt-0 md:pt-0'
+                  }`}
+                >
+                  {c.description}
+                </Markdown>
+              )
+              const image = c.image && (
+                <img
+                  src={c.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[3/2] w-full object-cover"
+                />
+              )
               return (
                 <li key={c.title} className="flex flex-col overflow-hidden rounded-xl border border-rule bg-surface">
                   <div className="p-5 pb-4 md:p-6 md:pb-4">
                     {kicker && <p className="text-xs font-semibold tracking-wide text-accent uppercase">{kicker}</p>}
                     <CardTitle className="mt-1 font-serif text-[24px] leading-snug text-balance">{c.title}</CardTitle>
                   </div>
-                  {c.image && (
-                    <img
-                      src={c.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[3/2] w-full object-cover"
-                    />
-                  )}
-                  {c.description && (
-                    <Markdown className={`p-5 text-[16px] leading-relaxed md:p-6 [&>*+*]:mt-3 ${c.image ? 'pt-4 md:pt-5' : 'pt-0 md:pt-0'}`}>
-                      {c.description}
-                    </Markdown>
+                  {wide && image ? (
+                    // Full width: image and text side by side, so the image doesn't get huge.
+                    <div className="md:grid md:grid-cols-[3fr_2fr] md:items-start">
+                      {image}
+                      {description}
+                    </div>
+                  ) : (
+                    <>
+                      {image}
+                      {description}
+                    </>
                   )}
                 </li>
               )

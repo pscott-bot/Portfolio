@@ -51,13 +51,13 @@ const items: Milestone[] = [
   {
     kind: 'work',
     start: '2019-01',
-    end: null,
+    end: '2025-01',
     organisation: 'UX Design Institute',
     role: 'UX Design Mentor',
     employment: 'Contract',
     location: 'Dublin',
     summary:
-      'Supporting hundreds of new and upskilling designers with UX research and design fundamentals, helping them move beyond screens toward systems thinking and confident design rationale.',
+      'Supported hundreds of new and upskilling designers with UX research and design fundamentals, helping them move beyond screens toward systems thinking and confident design rationale.',
     caseStudies: ['ux-design-institute-product-design-and-content'],
   },
   {

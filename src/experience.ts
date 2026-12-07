@@ -139,3 +139,19 @@ export function period(m: Milestone): string {
   if (m.end === null) return `${m.start} – Present`
   return m.end === m.start ? String(m.start) : `${m.start} – ${m.end}`
 }
+
+export const CURRENT_YEAR = new Date().getFullYear()
+
+/** The calendar years an item covers on the timeline, oldest first. An end year is when it finished, so it isn't covered. */
+export function coveredYears(m: Milestone): { from: number; to: number } {
+  const to = m.end === null ? CURRENT_YEAR : Math.max(m.start, m.end - 1)
+  return { from: m.start, to }
+}
+
+/** How long the tenure lasted, e.g. "4 years", "5+ years" while ongoing. */
+export function duration(m: Milestone): string {
+  const years = (m.end ?? CURRENT_YEAR) - m.start
+  if (years < 1) return m.end === null ? 'Started this year' : 'Under a year'
+  const label = `${years} year${years === 1 ? '' : 's'}`
+  return m.end === null ? `${years}+ years` : label
+}

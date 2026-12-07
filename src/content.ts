@@ -42,6 +42,9 @@ const COVERS: Record<string, string> = {
     'media/delivering-24x-increase-in-product-adoption-in/0-0-ai-partner-matching-landing-2.webp',
 }
 
+/** Notion tags left off the site: not on cards, case studies or the filter. */
+const HIDDEN_TAGS = ['Mentor']
+
 const rank = (slug: string) => {
   const i = FIRST_WORK.indexOf(slug)
   return i === -1 ? FIRST_WORK.length : i
@@ -50,7 +53,13 @@ const rank = (slug: string) => {
 export const home = all.find((p) => p.kind === 'home')!
 export const work: CaseStudy[] = all
   .filter((p) => p.kind === 'work' && !HIDDEN_WORK.includes(p.slug))
-  .map((p) => toCaseStudy({ ...p, cover: COVERS[p.slug] ?? p.cover }))
+  .map((p) =>
+    toCaseStudy({
+      ...p,
+      cover: COVERS[p.slug] ?? p.cover,
+      categories: p.categories.filter((c) => !HIDDEN_TAGS.includes(c)),
+    }),
+  )
   .sort((a, b) => rank(a.slug) - rank(b.slug))
 export const about: Page[] = all.filter((p) => p.kind === 'about')
 

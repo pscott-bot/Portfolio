@@ -1,6 +1,6 @@
 import type { Milestone } from '../experience'
 
-export function BriefcaseIcon() {
+function BriefcaseIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
       <rect x="3" y="7" width="18" height="13" rx="2" />
@@ -9,7 +9,7 @@ export function BriefcaseIcon() {
   )
 }
 
-export function CapIcon() {
+function CapIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="m2 9 10-5 10 5-10 5L2 9Z" />

@@ -22,10 +22,6 @@ export interface Milestone {
   highlights?: string[]
   /** Slugs of related case studies. */
   caseStudies?: string[]
-  /** Something done alongside a main job. Placed in the outer timeline lanes. */
-  alongside?: boolean
-  /** Which side of the Experience timeline it sits on. Defaults to left for education, right for work. */
-  side?: 'left' | 'right'
 }
 
 const items: Milestone[] = [
@@ -60,9 +56,6 @@ const items: Milestone[] = [
     role: 'UX Design Mentor',
     employment: 'Contract',
     location: 'Dublin',
-    alongside: true,
-    // Teaching sits with education, on the left of the timeline.
-    side: 'left',
     summary:
       'Supporting hundreds of new and upskilling designers with UX research and design fundamentals, helping them move beyond screens toward systems thinking and confident design rationale.',
     caseStudies: ['ux-design-institute-product-design-and-content'],
@@ -136,7 +129,6 @@ const items: Milestone[] = [
     organisation: 'Enterprise Ireland',
     role: 'Entrepreneur, New Frontiers Programme',
     location: 'Dublin',
-    alongside: true,
     summary:
       "Won one of seven places on Enterprise Ireland's six-month programme for high-potential startups with The Sociable.",
   },
@@ -147,9 +139,6 @@ const items: Milestone[] = [
     organisation: 'Dublin City University',
     role: 'Part-time Journalism Lecturer',
     employment: 'Part-time',
-    alongside: true,
-    // Teaching sits with education, on the left of the timeline.
-    side: 'left',
     summary:
       "Designed and taught DCU's first Digital Journalism module, and helped produce the School of Communications' annual research into PR's influence on print journalism.",
   },
@@ -160,7 +149,6 @@ const items: Milestone[] = [
     organisation: 'The Sociable',
     role: 'Co-founder',
     location: 'Dublin',
-    alongside: true,
     summary:
       'Co-founded a technology and culture site during the recession. Broke stories picked up by Wired, Forbes, The Washington Post and TechCrunch, won two awards, and sold the site in 2016.',
   },
@@ -225,31 +213,19 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const now = new Date()
 /** The current month as a month index (years × 12 + month). */
-export const CURRENT_MONTH = now.getFullYear() * 12 + now.getMonth()
+const CURRENT_MONTH = now.getFullYear() * 12 + now.getMonth()
 
 /** "2021-09" → a month index, for arithmetic. */
-export function monthIndex(ym: string): number {
+function monthIndex(ym: string): number {
   const [y, m] = ym.split('-').map(Number)
   return y! * 12 + (m! - 1)
 }
-
-export const yearOf = (index: number) => Math.floor(index / 12)
 
 const startOf = (m: Milestone) => monthIndex(m.start)
 const endOf = (m: Milestone) => (m.end === null ? CURRENT_MONTH : monthIndex(m.end))
 
 /** Most recent first: by start, then by end. */
 export const milestones: Milestone[] = [...items].sort((a, b) => startOf(b) - startOf(a) || endOf(b) - endOf(a))
-
-/**
- * The months an item occupies on the timeline. The end month is when it finished,
- * so the next role can start that same month without overlapping.
- */
-export function coveredMonths(m: Milestone): { from: number; to: number } {
-  const from = startOf(m)
-  const to = m.end === null ? CURRENT_MONTH : Math.max(from, monthIndex(m.end) - 1)
-  return { from, to }
-}
 
 function label(ym: string, yearsOnly: boolean | undefined): string {
   const [y, mo] = ym.split('-').map(Number)
@@ -261,20 +237,4 @@ export function period(m: Milestone): string {
   if (m.end === null) return `${start} – Present`
   const end = label(m.end, m.yearsOnly)
   return start === end ? start : `${start} – ${end}`
-}
-
-/** How long it lasted, LinkedIn style ("5 yrs 4 mos"), counting the start and end months. */
-export function duration(m: Milestone): string {
-  if (m.yearsOnly) {
-    const years = yearOf(endOf(m)) - yearOf(startOf(m))
-    return years < 1 ? 'Under a year' : `${years} yr${years === 1 ? '' : 's'}`
-  }
-  const total = endOf(m) - startOf(m) + 1
-  const y = Math.floor(total / 12)
-  const mo = total % 12
-  return [y && `${y} yr${y === 1 ? '' : 's'}`, mo && `${mo} mo${mo === 1 ? '' : 's'}`].filter(Boolean).join(' ')
-}
-
-export function sideOf(m: Milestone): 'left' | 'right' {
-  return m.side ?? (m.kind === 'education' ? 'left' : 'right')
 }

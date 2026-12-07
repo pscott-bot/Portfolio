@@ -27,7 +27,8 @@ The import script rewrites `src/content.generated.json` and `public/media/`. Don
 - converts animated GIFs to short looping MP4s
 - turns links between Notion pages into site links
 - turns Notion callouts into highlighted quotes
-- drops the "Untitled" page, and image links pasted from Google Docs (they point at expiring URLs)
+- drops the "Untitled" page
+- replaces image links pasted from Google Docs (which expire) with saved copies from `notion-extras/google-docs-images/<page slug>/`, where a file named `03-….png` stands in for the page's third such link; links with no saved copy are dropped. The Mater Hospital images are saved; the 4 Grow Remote ones still need saving from the original Google Doc
 
 ## Routes
 

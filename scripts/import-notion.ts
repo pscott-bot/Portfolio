@@ -13,6 +13,11 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const MEDIA_DIR = join(ROOT, 'public/media')
+/**
+ * Saved copies of images that Notion only links to (pasted from Google Docs), one folder
+ * per page slug. A file named "03-….png" replaces the page's third such link.
+ */
+const GOOGLE_IMAGES_DIR = join(ROOT, 'notion-extras/google-docs-images')
 const OUT_FILE = join(ROOT, 'src/content.generated.json')
 const MAX_WIDTH = 1800
 
@@ -127,13 +132,29 @@ function importMedia(source: string, slug: string): string | null {
 /** Matches a Notion export file name (without its id) to the page slug it became. */
 const slugByName = new Map<string, { slug: string; kind: Kind }>()
 
+function savedGoogleImage(slug: string, n: number): string | null {
+  const dir = join(GOOGLE_IMAGES_DIR, slug)
+  if (!existsSync(dir)) return null
+  const prefix = String(n).padStart(2, '0') + '-'
+  const file = readdirSync(dir).find((f) => f.startsWith(prefix))
+  return file ? join(dir, file) : null
+}
+
 function rewriteBody(body: string, file: string, slug: string): { body: string; cover: string | null } {
+  let googleLink = 0
   const dir = dirname(file)
   let cover: string | null = null
 
   let out = body
-    // Images pasted from Google Docs point at expiring googleusercontent URLs with no text: drop them.
-    .replace(/^\[\]\(https:\/\/lh\d+-rt\.googleusercontent\.com\/[^)]*\)\s*$/gm, '')
+    // Images pasted from Google Docs are only links to googleusercontent URLs, which expire.
+    // Use a saved copy from notion-extras/ where there is one; otherwise drop the link.
+    .replace(/^\[\]\(https:\/\/lh\d+-rt\.googleusercontent\.com\/[^)]*\)\s*$/gm, () => {
+      googleLink += 1
+      const saved = savedGoogleImage(slug, googleLink)
+      if (!saved) return ''
+      const url = importMedia(saved, slug)
+      return url ? `![](${url})` : ''
+    })
     // Notion callouts → blockquotes (the emoji icon line is dropped).
     .replace(/<aside>\s*\n([\s\S]*?)\n<\/aside>/g, (_m, inner: string) => {
       const text = inner.replace(/^\s*\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})*\s*\n/u, '').trim()
@@ -146,7 +167,8 @@ function rewriteBody(body: string, file: string, slug: string): { body: string; 
     // Notion leaves "(" and ")" unescaped in paths (sometimes unbalanced, where it cuts a folder
     // name short), so match local paths by their file extension rather than by parentheses.
     .replace(/(!?)\[([^\]]*)\]\(([^\s]*?\.(?:png|jpe?g|gif|webp|pdf|md|csv))\)/gi, (match, bang: string, text: string, href: string) => {
-      if (/^(https?:|mailto:)/.test(href)) return match
+      // Already imported above (saved Google Docs images).
+      if (/^(https?:|mailto:|media\/)/.test(href)) return match
       const decoded = decodeURIComponent(href)
       const ext = extname(decoded).toLowerCase()
       if (ext === '.md') {

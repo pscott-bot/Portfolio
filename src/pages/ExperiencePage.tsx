@@ -2,12 +2,12 @@ import type { CSSProperties } from 'react'
 import { Container } from '../components/Container'
 import { BriefcaseIcon, CapIcon, TimelineNode } from '../components/TimelineNode'
 import { work } from '../content'
-import { coveredMonths, duration, milestones, period, yearOf, type Milestone } from '../experience'
+import { coveredMonths, duration, milestones, period, sideOf, yearOf, type Milestone } from '../experience'
 import { href } from '../router'
 
 // ---------------------------------------------------------------------------
-// Layout: one grid row per month, newest at the top. Education sits in the column(s)
-// left of the year axis, work to the right. A card spans the months it covers, so its
+// Layout: one grid row per month, newest at the top. Education (and teaching) sits in the
+// column(s) left of the year axis, work to the right. A card spans the months it covers, so its
 // height shows the tenure. Items that overlap on one side get their own lane: main
 // roles go next to the axis, things done alongside them further out.
 // ---------------------------------------------------------------------------
@@ -37,8 +37,8 @@ function assignLanes(items: Milestone[]): Map<Milestone, number> {
   return result
 }
 
-const education = milestones.filter((m) => m.kind === 'education')
-const jobs = milestones.filter((m) => m.kind === 'work')
+const education = milestones.filter((m) => sideOf(m) === 'left')
+const jobs = milestones.filter((m) => sideOf(m) === 'right')
 const educationLanes = assignLanes(education)
 const workLanes = assignLanes(jobs)
 const educationLaneCount = Math.max(...educationLanes.values()) + 1
@@ -53,7 +53,7 @@ const gridColumns = [
 const axisColumn = educationLaneCount + 1
 
 function columnOf(m: Milestone): number {
-  return m.kind === 'education'
+  return sideOf(m) === 'left'
     ? educationLaneCount - (educationLanes.get(m) ?? 0) // lane 0 sits next to the axis
     : axisColumn + 1 + (workLanes.get(m) ?? 0)
 }
@@ -130,7 +130,9 @@ function SpanCard({ m }: { m: Milestone }) {
     <li style={placement(m)} className="py-1.5">
       <article
         className={`flex h-full flex-col rounded-xl border border-rule bg-surface p-4 lg:p-5 ${
-          isWork ? 'border-l-4 border-l-accent' : 'border-r-4 border-r-accent/40'
+          sideOf(m) === 'left'
+            ? `border-r-4 ${isWork ? 'border-r-accent' : 'border-r-accent/40'}`
+            : `border-l-4 ${isWork ? 'border-l-accent' : 'border-l-accent/40'}`
         }`}
       >
         <div className="mb-2 flex items-start justify-between gap-2">
@@ -151,7 +153,7 @@ function TwoSidedTimeline() {
     <div className="hidden md:block">
       <div className="mb-4 grid text-xs font-semibold tracking-wide text-muted uppercase" style={{ gridTemplateColumns: gridColumns }}>
         <p style={{ gridColumn: `1 / span ${educationLaneCount}` }} className="flex items-center justify-end gap-2 pr-2">
-          Education <CapIcon />
+          Education & teaching <CapIcon />
         </p>
         <p style={{ gridColumn: `${axisColumn + 1} / span ${workLaneCount}` }} className="flex items-center gap-2 pl-2">
           <BriefcaseIcon /> Work
@@ -215,7 +217,7 @@ export function ExperiencePage() {
         <p className="mt-3 text-muted">
           <span className="md:hidden">Work and education, most recent first.</span>
           <span className="hidden md:inline">
-            Education on the left, work on the right, most recent at the top. Each card spans the years it lasted.
+            Education and teaching on the left, work on the right, most recent at the top. Each card spans the years it lasted.
           </span>
         </p>
       </header>

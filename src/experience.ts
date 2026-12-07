@@ -24,6 +24,8 @@ export interface Milestone {
   caseStudies?: string[]
   /** Something done alongside a main job. Placed in the outer timeline lanes. */
   alongside?: boolean
+  /** Which side of the Experience timeline it sits on. Defaults to left for education, right for work. */
+  side?: 'left' | 'right'
 }
 
 const items: Milestone[] = [
@@ -144,6 +146,8 @@ const items: Milestone[] = [
     role: 'Part-time Journalism Lecturer',
     employment: 'Part-time',
     alongside: true,
+    // Teaching sits with education, on the left of the timeline.
+    side: 'left',
     summary:
       "Designed and taught DCU's first Digital Journalism module, and helped produce the School of Communications' annual research into PR's influence on print journalism.",
   },
@@ -267,4 +271,8 @@ export function duration(m: Milestone): string {
   const y = Math.floor(total / 12)
   const mo = total % 12
   return [y && `${y} yr${y === 1 ? '' : 's'}`, mo && `${mo} mo${mo === 1 ? '' : 's'}`].filter(Boolean).join(' ')
+}
+
+export function sideOf(m: Milestone): 'left' | 'right' {
+  return m.side ?? (m.kind === 'education' ? 'left' : 'right')
 }

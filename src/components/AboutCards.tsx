@@ -93,13 +93,20 @@ export function AboutCards({
   body,
   numbered = false,
   level = 1,
+  hide = [],
 }: {
   title: string
   body: string
   numbered?: boolean
   level?: 1 | 2
+  /** Card titles to leave out. */
+  hide?: string[]
 }) {
-  const { hero, groups } = parseCards(body)
+  const parsed = parseCards(body)
+  const hero = parsed.hero
+  const groups = parsed.groups
+    .map((g) => ({ ...g, cards: g.cards.filter((c) => !hide.includes(c.title)) }))
+    .filter((g) => g.cards.length > 0)
   const Title = level === 1 ? 'h1' : 'h2'
   const GroupHeading = level === 1 ? 'h2' : 'h3'
   const CardTitle = level === 1 ? 'h3' : 'h4'

@@ -14,18 +14,27 @@ const IMAGE = /^!\[[^\]]*\]\(([^)]+)\)\s*$/m
  */
 const SECTIONS = ['piers-as-a-colleague', 'talks-and-speeches']
 
+/** Cards left out of those sections, by title. */
+const HIDDEN_CARDS: Record<string, string[]> = {
+  'talks-and-speeches': ['Xfunctional Design session'],
+}
+
 const aboutPiers = about.find((p) => p.slug === 'about-piers')!
 const sections = SECTIONS.map((slug) => about.find((p) => p.slug === slug)).filter((p) => p !== undefined)
 
-/** Its photo moves up under the title, and the sections go before "Contact me". */
+/**
+ * Its photo moves up under the title, and the sections go after the intro. Its "Contact me"
+ * section is left out: Contact is a page of its own.
+ */
 function splitAboutPiers(body: string) {
   const photo = IMAGE.exec(body)?.[1]
   const rest = body.replace(IMAGE, '').replace(/\n{3,}/g, '\n\n').trim()
   const nextSection = rest.search(/^## /m)
+  const after = nextSection === -1 ? '' : rest.slice(nextSection)
   return {
     photo,
     before: nextSection === -1 ? rest : rest.slice(0, nextSection).trim(),
-    after: nextSection === -1 ? '' : rest.slice(nextSection).trim(),
+    after: after.replace(/^## Contact me\b[\s\S]*?(?=^## |(?![\s\S]))/m, '').trim(),
   }
 }
 
@@ -51,7 +60,7 @@ export function AboutPage({ section }: { section?: string }) {
       </div>
       {sections.map((p) => (
         <section key={p.slug} id={p.slug} className="mx-auto mt-20 max-w-5xl scroll-mt-24">
-          <AboutCards title={p.title} body={p.body} level={2} />
+          <AboutCards title={p.title} body={p.body} level={2} hide={HIDDEN_CARDS[p.slug]} />
         </section>
       ))}
       {after && (

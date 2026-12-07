@@ -24,7 +24,7 @@ export function SiteHeader({ route }: { route: Route }) {
           <a href={href.about('about-piers')} className={linkClass(route.name === 'about')}>
             About
           </a>
-          <a href={`mailto:${site.email}`} className={linkClass(false)}>
+          <a href={href.contact} className={linkClass(route.name === 'contact')}>
             Contact
           </a>
         </nav>

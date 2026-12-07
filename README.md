@@ -37,7 +37,8 @@ Hash routes, so every page works on GitHub Pages without server rewrites:
 - `#/`: intro and the case study grid, filterable by discipline
 - `#/work/<slug>`: a case study
 - `#/experience`: work and education timeline, most recent first. Edit it in `src/experience.ts` (work from LinkedIn, education from the CV; not from Notion)
-- `#/about/about-piers`: About Piers, with Piers as a colleague and Talks & Speeches as sections. How I work is imported but hidden (see `SECTIONS` in `src/pages/AboutPage.tsx`); the old About links all open this page.
+- `#/about/about-piers`: About Piers, with Piers as a colleague and Talks & Speeches as sections. How I work is imported but hidden (see `SECTIONS` in `src/pages/AboutPage.tsx`); the old About links all open this page. Cards can be hidden by title with `HIDDEN_CARDS` in the same file; the Xfunctional Design session is hidden.
+- `#/contact`: email and LinkedIn (from `site` in `src/content.ts`); the Notion "Contact me" section isn't shown on About Piers.
 
 ## Publishing
 

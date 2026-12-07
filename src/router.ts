@@ -9,6 +9,7 @@ export type Route =
   | { name: 'work'; slug: string }
   | { name: 'about'; slug: string }
   | { name: 'experience' }
+  | { name: 'contact' }
   | { name: 'not-found' }
 
 function subscribe(onChange: () => void) {
@@ -20,6 +21,7 @@ export function parseRoute(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
   if (parts.length === 0) return { name: 'home' }
   if (parts.length === 1 && parts[0] === 'experience') return { name: 'experience' }
+  if (parts.length === 1 && parts[0] === 'contact') return { name: 'contact' }
   if (parts.length === 2 && (parts[0] === 'work' || parts[0] === 'about')) {
     return { name: parts[0], slug: decodeURIComponent(parts[1]!) }
   }
@@ -38,6 +40,7 @@ export function useRoute(): Route {
 export const href = {
   home: '#/',
   experience: '#/experience',
+  contact: '#/contact',
   work: (slug: string) => `#/work/${slug}`,
   about: (slug: string) => `#/about/${slug}`,
 }

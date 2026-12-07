@@ -37,7 +37,7 @@ Hash routes, so every page works on GitHub Pages without server rewrites:
 - `#/`: intro and the case study grid, filterable by discipline
 - `#/work/<slug>`: a case study
 - `#/experience`: work and education timeline, most recent first. Edit it in `src/experience.ts` (work from LinkedIn, education from the CV; not from Notion)
-- `#/about/<slug>`: About Piers, How I work, Piers as a colleague, Talks & Speeches
+- `#/about/about-piers`: About Piers, with Piers as a colleague and Talks & Speeches as sections. How I work is imported but hidden (see `SECTIONS` in `src/pages/AboutPage.tsx`); the old About links all open this page.
 
 ## Publishing
 

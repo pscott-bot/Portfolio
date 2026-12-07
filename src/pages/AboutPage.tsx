@@ -1,17 +1,23 @@
-import { Container } from '../components/Container'
-import { HorizontalTimeline } from '../components/HorizontalTimeline'
-import { Markdown } from '../components/Markdown'
+import { useEffect } from 'react'
 import { AboutCards } from '../components/AboutCards'
-import { about, type Page } from '../content'
-import { href } from '../router'
+import { Container } from '../components/Container'
+import { Markdown } from '../components/Markdown'
+import { about } from '../content'
 
 const IMAGE = /^!\[[^\]]*\]\(([^)]+)\)\s*$/m
 
 /**
- * The "About Piers" page is laid out specially: its photo moves up under the title, and the
- * experience timeline goes between Core Competencies and the next section ("Contact me").
- * Done here rather than in the imported content so it survives a fresh Notion import.
+ * About is one page: About Piers, with "Piers as a colleague" and "Talks & Speeches" as
+ * sections inside it. "How I work" is imported but not shown; add its slug to SECTIONS to
+ * bring it back. Done here rather than in the imported content so it survives a fresh
+ * Notion import.
  */
+const SECTIONS = ['piers-as-a-colleague', 'talks-and-speeches']
+
+const aboutPiers = about.find((p) => p.slug === 'about-piers')!
+const sections = SECTIONS.map((slug) => about.find((p) => p.slug === slug)).filter((p) => p !== undefined)
+
+/** Its photo moves up under the title, and the sections go before "Contact me". */
 function splitAboutPiers(body: string) {
   const photo = IMAGE.exec(body)?.[1]
   const rest = body.replace(IMAGE, '').replace(/\n{3,}/g, '\n\n').trim()
@@ -23,51 +29,35 @@ function splitAboutPiers(body: string) {
   }
 }
 
-export function AboutPage({ page }: { page: Page }) {
-  const special = page.slug === 'about-piers' ? splitAboutPiers(page.body) : null
+const { photo, before, after } = splitAboutPiers(aboutPiers.body)
+
+/** `section`: the slug of one of the old About pages, to scroll to its section. */
+export function AboutPage({ section }: { section?: string }) {
+  useEffect(() => {
+    if (!section || !SECTIONS.includes(section)) return
+    // Wait a frame: the router scrolls to the top on every route change, after this runs.
+    const frame = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView())
+    return () => cancelAnimationFrame(frame)
+  }, [section])
 
   return (
     <Container className="pt-12 md:pt-16">
-      <nav aria-label="About" className="mb-10 flex flex-wrap gap-2">
-        {about.map((p) => (
-          <a
-            key={p.slug}
-            href={href.about(p.slug)}
-            aria-current={p.slug === page.slug ? 'page' : undefined}
-            className="rounded-full border border-rule px-3.5 py-1.5 text-sm font-medium hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-paper"
-          >
-            {p.title}
-          </a>
-        ))}
-      </nav>
-      {!special ? (
-        <div className="mx-auto max-w-5xl">
-          <AboutCards title={page.title} body={page.body} numbered={page.slug === 'how-i-work'} />
+      <div className="mx-auto max-w-[42rem]">
+        <h1 className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">
+          {aboutPiers.title}
+        </h1>
+        {photo && <img src={photo} alt="Piers Scott giving a talk on content design" className="mb-10 h-auto w-full rounded-xl" />}
+        <Markdown>{before}</Markdown>
+      </div>
+      {sections.map((p) => (
+        <section key={p.slug} id={p.slug} className="mx-auto mt-20 max-w-5xl scroll-mt-24">
+          <AboutCards title={p.title} body={p.body} level={2} />
+        </section>
+      ))}
+      {after && (
+        <div className="mx-auto mt-20 max-w-[42rem]">
+          <Markdown>{after}</Markdown>
         </div>
-      ) : (
-        <div className="mx-auto max-w-[42rem]">
-          <h1 className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">{page.title}</h1>
-          {special.photo && (
-            <img
-              src={special.photo}
-              alt="Piers Scott giving a talk on content design"
-              className="mb-10 h-auto w-full rounded-xl"
-            />
-          )}
-          <Markdown>{special.before}</Markdown>
-        </div>
-      )}
-      {special && (
-        <>
-          <div className="mx-auto mt-14 max-w-5xl">
-            <HorizontalTimeline />
-          </div>
-          {special.after && (
-            <div className="mx-auto mt-14 max-w-[42rem]">
-              <Markdown>{special.after}</Markdown>
-            </div>
-          )}
-        </>
       )}
     </Container>
   )

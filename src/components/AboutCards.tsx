@@ -83,16 +83,36 @@ function parseCards(body: string): Parsed {
   return { hero, groups: regrouped.filter((g) => g.cards.length > 0) }
 }
 
-/** The About pages as cards: kicker (year or step), title, then image, then description. */
-export function AboutCards({ title, body, numbered = false }: { title: string; body: string; numbered?: boolean }) {
+/**
+ * An About page as cards: kicker (year or step), title, then image, then description.
+ * `level` 1 makes it a page of its own; 2 makes it a section within another page.
+ */
+export function AboutCards({
+  title,
+  body,
+  numbered = false,
+  level = 1,
+}: {
+  title: string
+  body: string
+  numbered?: boolean
+  level?: 1 | 2
+}) {
   const { hero, groups } = parseCards(body)
+  const Title = level === 1 ? 'h1' : 'h2'
+  const GroupHeading = level === 1 ? 'h2' : 'h3'
+  const CardTitle = level === 1 ? 'h3' : 'h4'
   return (
     <>
-      <h1 className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">{title}</h1>
+      {level === 1 ? (
+        <Title className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">{title}</Title>
+      ) : (
+        <Title className="mb-8 font-serif text-[clamp(30px,4vw,40px)] leading-tight tracking-[-0.01em]">{title}</Title>
+      )}
       {hero && <img src={hero} alt="" className="mb-12 aspect-[21/9] w-full rounded-xl object-cover" />}
       {groups.map((g) => (
         <section key={g.heading ?? 'cards'} className="mb-12 last:mb-0">
-          {g.heading && <h2 className="mb-6 font-serif text-[30px] leading-tight">{g.heading}</h2>}
+          {g.heading && <GroupHeading className="mb-6 font-serif text-[26px] leading-tight">{g.heading}</GroupHeading>}
           <ul className="grid gap-6 md:grid-cols-2">
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
@@ -100,7 +120,7 @@ export function AboutCards({ title, body, numbered = false }: { title: string; b
                 <li key={c.title} className="flex flex-col overflow-hidden rounded-xl border border-rule bg-surface">
                   <div className="p-5 pb-4 md:p-6 md:pb-4">
                     {kicker && <p className="text-xs font-semibold tracking-wide text-accent uppercase">{kicker}</p>}
-                    <h3 className="mt-1 font-serif text-[24px] leading-snug text-balance">{c.title}</h3>
+                    <CardTitle className="mt-1 font-serif text-[24px] leading-snug text-balance">{c.title}</CardTitle>
                   </div>
                   {c.image && (
                     <img

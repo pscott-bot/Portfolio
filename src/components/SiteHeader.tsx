@@ -1,4 +1,4 @@
-import { about, site } from '../content'
+import { site } from '../content'
 import { href, type Route } from '../router'
 import { Container } from './Container'
 
@@ -21,7 +21,7 @@ export function SiteHeader({ route }: { route: Route }) {
           <a href={href.experience} className={linkClass(route.name === 'experience')}>
             Experience
           </a>
-          <a href={href.about(about[0]?.slug ?? '')} className={linkClass(route.name === 'about')}>
+          <a href={href.about('about-piers')} className={linkClass(route.name === 'about')}>
             About
           </a>
           <a href={`mailto:${site.email}`} className={linkClass(false)}>

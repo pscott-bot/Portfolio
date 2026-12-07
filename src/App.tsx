@@ -12,11 +12,12 @@ import { href, useRoute } from './router'
 export default function App() {
   const route = useRoute()
   const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
-  const aboutPage = route.name === 'about' ? about.find((p) => p.slug === route.slug) : undefined
+  // Every old About page (How I work, Piers as a colleague…) now opens About Piers.
+  const isAbout = route.name === 'about' && about.some((p) => p.slug === route.slug)
 
   let title = `${site.name} · Product Design Portfolio`
   if (study) title = `${study.client ?? study.headline} · ${site.name}`
-  if (aboutPage) title = `${aboutPage.title} · ${site.name}`
+  if (isAbout) title = `About Piers · ${site.name}`
   if (route.name === 'experience') title = `Experience · ${site.name}`
   useEffect(() => {
     document.title = title
@@ -26,7 +27,7 @@ export default function App() {
   if (route.name === 'home') page = <HomePage />
   else if (route.name === 'experience') page = <ExperiencePage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
-  else if (aboutPage) page = <AboutPage key={aboutPage.slug} page={aboutPage} />
+  else if (isAbout) page = <AboutPage section={route.slug} />
   else
     page = (
       <Container className="py-24">

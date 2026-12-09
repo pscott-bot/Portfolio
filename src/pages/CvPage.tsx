@@ -1,6 +1,7 @@
 import { Container } from '../components/Container'
 import { site } from '../content'
 import { cv, CV_PDF, type CvCourse } from '../cv'
+import { Icon } from '../components/Icon'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -27,7 +28,7 @@ function Course({ c }: { c: CvCourse }) {
 /** The CV as a page, with the PDF to download. The PDF is printed from this page. */
 export function CvPage() {
   return (
-    <Container className="pt-12 pb-20 md:pt-16 print:p-0">
+    <Container className="cv pt-12 pb-20 md:pt-16 print:p-0">
       <div className="mx-auto max-w-[46rem]">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -41,12 +42,15 @@ export function CvPage() {
             download="Piers Scott - Product Designer - CV.pdf"
             className="hex-button hex-button-outline label inline-flex items-center gap-2 self-start py-3 transition-colors sm:self-auto print:hidden"
           >
-            Download PDF <span aria-hidden="true">↓</span>
+            <Icon name="picture_as_pdf" />
+            Download PDF
           </a>
         </div>
 
         <p className="mt-8 text-lg leading-relaxed">{cv.summary}</p>
         <dl className="mt-6 grid grid-cols-[6rem_1fr] gap-y-1 text-[15px]">
+          <dt className="text-muted">Location</dt>
+          <dd>{cv.location}</dd>
           <dt className="text-muted">Portfolio</dt>
           <dd>
             <a href={cv.portfolio} className="underline underline-offset-4 hover:text-accent">
@@ -67,7 +71,7 @@ export function CvPage() {
           </dd>
         </dl>
 
-        <Section title="Career">
+        <Section title="Experience">
           {cv.career.map((r) => (
             <div key={r.organisation} className="mt-8">
               <h3 className="font-display text-2xl leading-snug">
@@ -81,9 +85,7 @@ export function CvPage() {
               ))}
               <ul className="hex-list mt-4 space-y-3">
                 {r.highlights.map((h) => (
-                  <li key={h} className="break-inside-avoid">
-                    {h}
-                  </li>
+                  <li key={h}>{h}</li>
                 ))}
               </ul>
             </div>

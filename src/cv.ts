@@ -22,6 +22,7 @@ export interface CvCourse {
 export const cv = {
   name: 'Piers Scott',
   title: 'Product Designer',
+  location: 'Dublin, Ireland',
   summary:
     'Piers is a Senior Product Designer, with 10+ years’ of experience designing B2B and B2C SaaS products for Irish, European and American organisations.',
   portfolio: 'https://pscott-bot.github.io/Portfolio/',

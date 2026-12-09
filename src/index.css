@@ -228,6 +228,34 @@
   body > #root footer {
     display: none !important;
   }
+
+  /*
+   * The CV PDF, made easy for CV-parsing software: normal letter spacing (tight tracking
+   * can make words run together when the text is extracted), and real bullet characters
+   * in place of the drawn hexagons.
+   */
+  .cv,
+  .cv * {
+    letter-spacing: normal !important;
+  }
+  /* Inline, hanging in the margin, so each bullet is read at the start of its line. */
+  .cv .hex-list > li {
+    /* Not positioned: positioned boxes are drawn after the text around them, and some
+       parsers read a PDF in drawing order, which put each role's bullets after the next. */
+    position: static;
+    text-indent: -1.1em;
+  }
+  .cv .hex-list > li::before {
+    content: '•';
+    position: static;
+    display: inline-block;
+    width: 1.1em;
+    height: auto;
+    text-indent: 0;
+    background: none;
+    clip-path: none;
+    color: var(--color-ink);
+  }
 }
 
 /*

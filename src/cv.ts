@@ -1,0 +1,124 @@
+/**
+ * Piers' CV, from "2025 Piers Scott - Product Designer - Curriculum Vitae (CV).pdf".
+ * The phone number is left out on purpose: it stays off the site. Small fixes only
+ * (missing full stops and words); otherwise as written. The CV page renders this, and
+ * public/piers-scott-cv.pdf is printed from that page (`npm run cv-pdf`).
+ */
+export interface CvRole {
+  organisation: string
+  role: string
+  years: string
+  intro: string[]
+  highlights: string[]
+}
+
+export interface CvCourse {
+  title: string
+  detail?: string
+  years: string
+  text: string
+}
+
+export const cv = {
+  name: 'Piers Scott',
+  title: 'Product Designer',
+  summary:
+    'Piers is a Senior Product Designer, with 10+ years’ of experience designing B2B and B2C SaaS products for Irish, European and American organisations.',
+  portfolio: 'https://pscott-bot.github.io/Portfolio/',
+
+  career: [
+    {
+      organisation: 'HubSpot',
+      role: 'Senior Product Designer',
+      years: '2021 to present',
+      intro: [
+        'I currently work for HubSpot as a Product Designer on the Partner/HubSpot co-selling team. My role is to create frictionless B2B experiences to help HubSpot Sales Reps and partner agencies work together to co-sell HubSpot products and services.',
+        'My remit covers the partner-search process, through co-selling and the deal close process.',
+      ],
+      highlights: [
+        '2025: Launched an AI-powered Partner Matching app that analyzes reps’ open deals and partners’ capabilities to match the right partners to the right deals. Launched in April, it has achieved 30% voluntary adoption across all partner-assisted deals, with 15% of monthly closed-won deals resulting from the tool.',
+        '2025: Designing an AI-driven unified workspace for Partner Success Reps, which identifies gaps and opportunities in partners’ pipelines and aligns these with Success Reps’ MBOs. Targeting 100% MBO attainment (currently 75%). Alpha Q4 2025, Beta Q1 2026, full release Q2 2026.',
+        '2023 to 2024: Redesigned Partner Commissions for all 5,000 partners, reducing commission-related support tickets by 62% and achieving 70% user satisfaction by improving visibility into historic and current-quarter projected commission values.',
+        'In 2024 I created and organised HubSpot’s largest LGBTQIA+ event, taking place in the Dublin and Massachusetts offices across two days, with over 200 total attendees.',
+      ],
+    },
+    {
+      organisation: 'Rothco (Droga5/Accenture Dublin)',
+      role: 'User Insights Lead',
+      years: '2017 to 2021',
+      intro: [
+        "I expanded Rothco's client offerings by integrating digital and service design capabilities. This involved designing digital services aligned with broader brand and business strategies, and identifying strategic opportunities to grow clients' service offerings.",
+        'Challenged with creating innovative digital solutions for portfolio clients.',
+      ],
+      highlights: [
+        'Led experience design for Martell’s airport retail pilot (2020 to 2021), creating a touchless, personalised sampling journey that combined a gesture-controlled discovery screen with a robotic bar and QR handoff. The staff-lite flow targeted the airport “golden hour,” increased dwell and trial, and primed conversion while respecting COVID-19 social distancing norms.',
+        'From 2018 to 2021, served as product owner and experience design lead for a 5-person team to help launch White Claw in the US, with a focus on brand awareness, positioning and where-to-buy product functionality.',
+        'Produced a plain-English, safety-first instruction booklet for NHS COVID-19 PCR home tests, informed by expert interviews and journey mapping, tested with 100+ users, and rolled out in November 2020.',
+        'Served as research and interaction design lead within a 5-person team to pivot Google’s SME retailer initiative from a generic e-learning brief to a Strategy Acceleration Program that helped European retailers execute COVID-era plans rather than consume redundant courses, aligning the solution to real execution gaps and time-to-value.',
+      ],
+    },
+    {
+      organisation: 'Each & Other',
+      role: 'UX Designer',
+      years: '2013 to 2017',
+      intro: [
+        'With Each & Other I served as design Account Lead for a diverse portfolio of clients, including SSE Airtricity, Aer Lingus, GlobalCoal, Concern, and the Dublin Docklands Development Authority. Responsible for leading UX initiatives, expanding client relationships, and directly optimising key user experiences.',
+      ],
+      highlights: [
+        'Delivered a ground-up UX overhaul of the Oireachtas site, introducing streaming video, open APIs, alerts, and advanced search to replace a content-heavy legacy stack. 2-person team, 2015 to 2016, launched live.',
+        'Served as account lead for Dublin City Council (2014 to 2017), converting an initial homepage UX review into a 3-year strategic partnership by leading a team that grew from 2 to 4 to deliver a five-year digital and business strategy.',
+        'Led the SSE Airtricity account (2013 to 2015), directing a cross-functional team (3 full-time, 2 part-time) to diagnose high churn in the online switching journey and deliver a launched, compliant sales flow for Ireland’s second-largest domestic energy provider that improved conversion by reducing mid-journey abandonment.',
+      ],
+    },
+  ] satisfies CvRole[],
+
+  academic: [
+    {
+      title: 'Dublin City University, M.Sc. in Journalism',
+      detail: 'First (1:1)',
+      years: '2009 to 2010',
+      text: 'For my post-graduate studies, I undertook a Masters in Journalism from DCU, where I specialised in digital and social journalism, with a focus on integrating user-generated content in the reporting process.',
+    },
+    {
+      title: 'Dublin City University, B.Sc. in Multimedia',
+      detail: 'First (1:1)',
+      years: '2005 to 2009',
+      text: 'For my undergraduate studies I focused on digital media creation, production and editing, focusing on website design and development with an interest in user behaviour.',
+    },
+  ] satisfies CvCourse[],
+
+  professional: [
+    {
+      title: 'Shift Nudge, Advanced Interface Design & Visual Systems',
+      years: '2026',
+      text: 'I am currently taking the Shift Nudge course in systematic interface design, focusing on scalable aesthetics, accessibility-first colour systems, and advanced typographic hierarchies for complex B2B SaaS products.',
+    },
+    {
+      title: 'Center Centre, UX & Design in an AI World: Strategic Fundamentals',
+      years: '2025',
+      text: 'I completed a professional cert in Product Design and AI led by Jared Spool.',
+    },
+    {
+      title: 'The National College of Art and Design, Ireland, Professional Diploma in Service Design',
+      detail: 'First (1:1)',
+      years: '2023 to 2024',
+      text: 'In 2023, I continued my professional education by undertaking a professional diploma in Service Design. For my thesis project I initiated a national mentorship for laid-off tech talent with the community organisation Grow Remote, supporting 100+ laid-off tech workers and leading to 2 hires. Graduated with a First (1:1).',
+    },
+  ] satisfies CvCourse[],
+
+  skills: [
+    {
+      name: 'Design',
+      items: 'Figma, FigJam, prototyping, design systems, interaction design, UI patterns, service blueprinting, content strategy, technical writing, content review, agile methodologies',
+    },
+    { name: 'Strategy', items: 'Project planning, cross-functional alignment, data analysis' },
+    {
+      name: 'Research',
+      items: 'Discovery planning, stakeholder interviews, usability testing, mixed-method synthesis, insight communication',
+    },
+    { name: 'Stakeholder', items: 'Stakeholder management, strategy planning, expectation management' },
+  ],
+}
+
+/** The PDF, printed from the CV page. */
+export const CV_PDF = 'piers-scott-cv.pdf'

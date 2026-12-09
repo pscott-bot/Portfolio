@@ -201,3 +201,31 @@
     transform: none !important;
   }
 }
+
+/* Printing (and the CV PDF, printed from the CV page): light, with no header or footer. */
+@media print {
+  :root {
+    color-scheme: light;
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-ink: #16121f;
+    --color-muted: #4a4560;
+    --color-rule: #d9d5e5;
+    --color-accent: #4b3bb5;
+  }
+  @page {
+    size: A4;
+    margin: 16mm 18mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    font-size: 13px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body > #root header,
+  body > #root footer {
+    display: none !important;
+  }
+}

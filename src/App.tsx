@@ -7,6 +7,7 @@ import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { ExperiencePage } from './pages/ExperiencePage'
+import { CvPage } from './pages/CvPage'
 import { HomePage } from './pages/HomePage'
 import { HowIWorkPage } from './pages/HowIWorkPage'
 import { WorkIndexPage } from './pages/WorkIndexPage'
@@ -23,6 +24,7 @@ export default function App() {
   if (isAbout) title = `${route.slug === 'how-i-work' ? 'How I work' : 'About Piers'} · ${site.name}`
   if (route.name === 'experience') title = `Experience · ${site.name}`
   if (route.name === 'contact') title = `Contact · ${site.name}`
+  if (route.name === 'cv') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
   useEffect(() => {
     document.title = title
@@ -33,6 +35,7 @@ export default function App() {
   else if (route.name === 'experience') page = <ExperiencePage />
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
+  else if (route.name === 'cv') page = <CvPage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
   else if (isAbout && route.slug === 'how-i-work') page = <HowIWorkPage />
   else if (isAbout) page = <AboutPage section={route.slug} />

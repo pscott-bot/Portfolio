@@ -63,6 +63,12 @@ function Hero() {
           >
             Get in touch
           </a>
+          <a
+            href={href.cv}
+            className="underline underline-offset-4 hover:text-accent"
+          >
+            View or download my CV
+          </a>
         </p>
       </Container>
     </section>

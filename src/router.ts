@@ -11,6 +11,7 @@ export type Route =
   | { name: 'about'; slug: string }
   | { name: 'experience' }
   | { name: 'contact' }
+  | { name: 'cv' }
   | { name: 'not-found' }
 
 function subscribe(onChange: () => void) {
@@ -24,6 +25,7 @@ export function parseRoute(hash: string): Route {
   if (parts.length === 1 && parts[0] === 'work') return { name: 'work-index' }
   if (parts.length === 1 && parts[0] === 'experience') return { name: 'experience' }
   if (parts.length === 1 && parts[0] === 'contact') return { name: 'contact' }
+  if (parts.length === 1 && parts[0] === 'cv') return { name: 'cv' }
   if (parts.length === 2 && (parts[0] === 'work' || parts[0] === 'about')) {
     return { name: parts[0], slug: decodeURIComponent(parts[1]!) }
   }
@@ -44,6 +46,7 @@ export const href = {
   workIndex: '#/work',
   experience: '#/experience',
   contact: '#/contact',
+  cv: '#/cv',
   work: (slug: string) => `#/work/${slug}`,
   about: (slug: string) => `#/about/${slug}`,
 }

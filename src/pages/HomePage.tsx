@@ -6,6 +6,7 @@ import {
   clients,
   companyFromUrl,
   featured,
+  selectedWork,
   hero,
   principles,
   proof,
@@ -172,7 +173,9 @@ function ProofSection() {
 }
 
 function SelectedWork() {
-  const items = featured
+  const items = selectedWork
+    .map((slug) => featured.find((f) => f.slug === slug))
+    .filter((f) => f !== undefined)
     .map((f) => ({ ...f, study: work.find((w) => w.slug === f.slug) }))
     .filter((f) => f.study);
   return (

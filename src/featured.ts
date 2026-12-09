@@ -70,7 +70,15 @@ export interface Featured {
   metrics: Metric[]
 }
 
-/** Shown on the homepage in this order, and first in the full list. */
+/** Selected work on the homepage, in this order, and first in the full list. */
+export const selectedWork = [
+  'delivering-24x-increase-in-product-adoption-in',
+  'the-irish-parliament',
+  'dublin-city-council-connecting-ireland-s-largest',
+  'martell-designing-an-untouchable-experience-for-france',
+]
+
+/** Card and case-study copy: a short name, the tension, the result and its metrics. */
 export const featured: Featured[] = [
   {
     slug: 'enabling-partner-success-with-ai-co-pilots',
@@ -115,6 +123,39 @@ export const featured: Featured[] = [
     tension: 'A cautious bank needed proof that a UX-led redesign would work before committing to one.',
     result: "The homepage redesign launched publicly, and its strategy and principles are being used to redesign AIB's digital services.",
     metrics: [],
+  },
+  {
+    slug: 'the-irish-parliament',
+    name: 'Houses of the Oireachtas',
+    tension:
+      'Half a dozen databases and thousands of words of legacy content, serving TDs, Senators, civil servants, media and the public, and meeting none of their needs.',
+    result: 'Redesigned around streaming video, open APIs and live alerts, and invited back to take it into development.',
+    metrics: [
+      { value: '2,000+', label: 'Site survey responses, alongside interviews and testing' },
+      { value: '5 personas', label: 'Three primary and two served: the first picture of who used the site' },
+    ],
+  },
+  {
+    slug: 'dublin-city-council-connecting-ireland-s-largest',
+    name: 'Dublin City Council',
+    tension:
+      'A recession-hit council with a frozen budget, and a site team with no power to decide what went on the site.',
+    result: 'A five-year strategy the Council used as the basis for its 2017 tender to redesign its services and site.',
+    metrics: [
+      { value: '500,000+', label: 'People the Council serves' },
+      { value: '3 years', label: 'Strategic partnership, grown from a request to review the homepage' },
+      { value: '5 years', label: 'Business and digital strategy, adopted as the basis for the 2017 tender' },
+    ],
+  },
+  {
+    slug: 'martell-designing-an-untouchable-experience-for-france',
+    name: 'Martell',
+    tension:
+      'Sampling sells cognac, but after lockdown, airport shoppers no longer wanted to talk to staff.',
+    result: 'Built as a temporary pandemic pop-up, the touchless tasting became a permanent fixture of the Changi Airport store.',
+    metrics: [
+      { value: 'Permanent', label: 'Fixture of the Changi Airport store, after launching as a temporary pop-up' },
+    ],
   },
 ]
 

@@ -1,6 +1,7 @@
 import { site } from '../content'
 import { href, type Route } from '../router'
 import { Container } from './Container'
+import { HiveField } from './HiveField'
 
 export function SiteHeader({ route }: { route: Route }) {
   const linkClass = (active: boolean) =>
@@ -9,7 +10,8 @@ export function SiteHeader({ route }: { route: Route }) {
     }`
   return (
     <header className="shimmer sticky! top-0 z-10 border-b border-rule">
-      <Container className="flex h-16 items-center justify-between gap-4">
+      <HiveField />
+      <Container className="relative flex h-16 items-center justify-between gap-4">
         <a href={href.home} className="leading-tight">
           <span className="label block text-[13px]! font-semibold! whitespace-nowrap">{site.name}</span>
           <span className="label hidden text-muted sm:block">{site.role}</span>

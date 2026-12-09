@@ -25,7 +25,7 @@ function SectionHead({
 }) {
   return (
     <div className="mb-10 grid gap-2 border-t border-ink pt-5 md:mb-14 md:grid-cols-[12rem_1fr]">
-      <p className="label pt-2 text-muted tabular-nums">{n}</p>
+      <p className="hex-outline label grid size-11 place-items-center text-accent tabular-nums">{n}</p>
       <h2
         id={id}
         className="font-display text-[clamp(34px,5vw,64px)] leading-[1] tracking-[-0.04em]"
@@ -273,7 +273,8 @@ function ContactSection() {
       aria-labelledby="contact-heading"
       className="shimmer py-20 md:py-28"
     >
-      <Container>
+      <HiveField />
+      <Container className="relative">
         <h2
           id="contact-heading"
           className="max-w-4xl font-display text-[clamp(36px,5.5vw,72px)] leading-[1.02] tracking-[-0.04em]"

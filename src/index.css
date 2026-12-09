@@ -42,6 +42,35 @@
   text-transform: uppercase;
 }
 
+/* The hive motif outside the banners. */
+@utility hex {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+/* A pointy-top hexagon outline in the accent colour, behind a short label. */
+@utility hex-outline {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115.47' preserveAspectRatio='none'%3E%3Cpolygon points='50,1 99,29.2 99,86.3 50,114.5 1,86.3 1,29.2' fill='none' stroke='%23b3a4ff' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  aspect-ratio: 100 / 115.47;
+  height: auto;
+}
+/* Bullets are small accent hexagons. */
+@utility hex-list {
+  list-style: none;
+  & > li {
+    position: relative;
+  }
+  & > li::before {
+    content: '';
+    position: absolute;
+    left: -1.1em;
+    top: 0.62em;
+    width: 0.42em;
+    height: 0.485em;
+    background: var(--color-accent);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+}
+
 /* Base UI: keep portalled popups above page content. */
 .root {
   isolation: isolate;
@@ -75,7 +104,7 @@
     @apply text-accent underline decoration-accent/30 underline-offset-[3px] hover:decoration-accent;
   }
   & ul {
-    @apply list-disc space-y-1.5 pl-6;
+    @apply hex-list space-y-1.5 pl-6;
   }
   & ol {
     @apply list-decimal space-y-1.5 pl-6;

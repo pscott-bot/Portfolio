@@ -21,13 +21,11 @@ function CapIcon() {
 export function TimelineNode({ kind, className = '' }: { kind: Milestone['kind']; className?: string }) {
   const isWork = kind === 'work'
   return (
-    <span
-      aria-hidden="true"
-      className={`absolute grid size-9 place-items-center rounded-full ring-4 ring-paper ${
-        isWork ? 'bg-accent text-paper' : 'border-2 border-accent bg-surface text-accent'
-      } ${className}`}
-    >
-      {isWork ? <BriefcaseIcon /> : <CapIcon />}
+    // A hexagon, like the banner's hive. Education is an outline: a surface hexagon inset in an accent one.
+    <span aria-hidden="true" className={`hex absolute grid size-9 place-items-center bg-accent ${className}`}>
+      <span className={`hex grid size-full place-items-center ${isWork ? 'text-paper' : 'm-[2px] size-[calc(100%-4px)]! bg-surface text-accent'}`}>
+        {isWork ? <BriefcaseIcon /> : <CapIcon />}
+      </span>
     </span>
   )
 }

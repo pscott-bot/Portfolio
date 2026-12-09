@@ -95,7 +95,7 @@ function Entry({ m }: { m: Milestone }) {
           />
         )}
         {m.highlights && (
-          <ul className="mt-4 max-w-[40rem] list-disc space-y-1.5 pl-5 text-[16px] marker:text-muted">
+          <ul className="mt-4 max-w-[40rem] hex-list space-y-1.5 pl-5 text-[16px]">
             {m.highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}

@@ -102,7 +102,7 @@ export function SquareField() {
       style={{ gridTemplateColumns: `repeat(${grid.cols}, ${CELL}px)`, gridAutoRows: `${CELL}px` }}
     >
       {Array.from({ length: grid.cols * grid.rows }, (_, i) => (
-        <span key={i} className="size-full border border-black/60 bg-black/25 opacity-0" />
+        <span key={i} className="size-full border border-black opacity-0" />
       ))}
     </div>
   )

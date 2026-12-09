@@ -104,3 +104,20 @@
     @apply rounded bg-black/5 px-1 py-0.5 text-[0.9em];
   }
 }
+
+/* No movement for people who ask for less: hover zooms and lifts become instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .group:hover img {
+    transform: none !important;
+  }
+  a:hover {
+    transform: none !important;
+  }
+}

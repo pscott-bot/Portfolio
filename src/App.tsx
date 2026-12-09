@@ -8,6 +8,7 @@ import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { ExperiencePage } from './pages/ExperiencePage'
 import { HomePage } from './pages/HomePage'
+import { WorkIndexPage } from './pages/WorkIndexPage'
 import { href, useRoute } from './router'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
   if (isAbout) title = `About Piers · ${site.name}`
   if (route.name === 'experience') title = `Experience · ${site.name}`
   if (route.name === 'contact') title = `Contact · ${site.name}`
+  if (route.name === 'work-index') title = `All work · ${site.name}`
   useEffect(() => {
     document.title = title
   }, [title])
@@ -28,6 +30,7 @@ export default function App() {
   let page
   if (route.name === 'home') page = <HomePage />
   else if (route.name === 'experience') page = <ExperiencePage />
+  else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
   else if (isAbout) page = <AboutPage section={route.slug} />

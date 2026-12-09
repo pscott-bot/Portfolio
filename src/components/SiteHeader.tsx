@@ -15,13 +15,10 @@ export function SiteHeader({ route }: { route: Route }) {
           <span className="hidden text-xs text-muted sm:block">{site.role}</span>
         </a>
         <nav aria-label="Main" className="flex items-center gap-0 sm:gap-1">
-          <a href={`${href.home}`} className={linkClass(route.name === 'home' || route.name === 'work')}>
+          <a href={href.workIndex} className={linkClass(route.name === 'work-index' || route.name === 'work')}>
             Work
           </a>
-          <a href={href.experience} className={linkClass(route.name === 'experience')}>
-            Experience
-          </a>
-          <a href={href.about('about-piers')} className={linkClass(route.name === 'about')}>
+          <a href={href.about('about-piers')} className={linkClass(route.name === 'about' || route.name === 'experience')}>
             About
           </a>
           <a href={href.contact} className={linkClass(route.name === 'contact')}>

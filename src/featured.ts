@@ -1,0 +1,137 @@
+/**
+ * Homepage copy for the agency-style layout (see the design brief). Every line here is
+ * taken from Piers' own content: the case studies in Notion, src/experience.ts (from
+ * LinkedIn) and the Notion "How I work" page. Gaps are marked with `todo` and only show
+ * on localhost.
+ */
+
+export const hero = {
+  line: 'Senior product designer for complex B2B workflows.',
+  // From the HubSpot entry in src/experience.ts.
+  support:
+    "At HubSpot I design AI-powered B2B experiences for 5,000+ agency partners and internal sales teams, end to end from discovery to execution.",
+}
+
+export interface Proof {
+  label: string
+  detail: string
+  todo?: string
+}
+
+export const proof: Proof[] = [
+  { label: 'HubSpot', detail: 'Senior Product Designer, Partner Sales. 2021 to present.' },
+  {
+    label: 'About a decade of agency work',
+    detail: 'Arekibo, Each & Other and Accenture Song, across public sector, financial services, FMCG and healthcare.',
+  },
+  { label: 'UX Design Institute', detail: 'Mentor to new and upskilling designers, 2019 to 2025.' },
+]
+
+export const clients = {
+  label: 'Selected clients, through agency work',
+  names: ['AIB', 'Dublin City Council', 'NHS', 'Revolut', 'Aer Lingus', 'Houses of the Oireachtas'],
+  todo: 'Confirm each client can be named.',
+}
+
+export interface Metric {
+  value: string
+  label: string
+}
+
+export interface Featured {
+  slug: string
+  name: string
+  /** One-line tension or constraint: the problem, not the background. */
+  tension: string
+  /** One headline result for the card. */
+  result: string
+  /** The case study's result metrics, shown as a table on its page. */
+  metrics: Metric[]
+  todo?: string
+}
+
+/** Shown on the homepage in this order, and first in the full list. */
+export const featured: Featured[] = [
+  {
+    slug: 'enabling-partner-success-with-ai-co-pilots',
+    name: 'PDM Workspace and AI Co-pilots',
+    tension:
+      'Partner Development Managers ran books of up to 150 partners with no consolidated view of which ones needed attention.',
+    result: '35% daily active users in open beta.',
+    metrics: [
+      { value: '35%', label: 'Daily active users in open beta' },
+      { value: '2 personas', label: 'Decoupled from a single role, enabling bespoke design for each operating model' },
+      { value: 'H1 2026', label: 'Expansion to Core and Strategic PDMs underway' },
+    ],
+    todo: 'Check what HubSpot work can be shown publicly.',
+  },
+  {
+    slug: 'delivering-24x-increase-in-product-adoption-in',
+    name: 'Partner Matching',
+    tension:
+      'Reps are measured on close rate, so adding an unfamiliar partner to a deal put their targets at risk.',
+    result: 'Usage on shared deals rose from 0.5% to 20%, a 24x increase.',
+    metrics: [
+      { value: '24x', label: 'Increase in attach rate from Phase 1 launch' },
+      { value: '20%', label: 'Tool usage on shared deals, up from 0.5%' },
+      { value: '31%', label: 'Tool usage across all deals' },
+      { value: '29%', label: 'Average increase in deal size when a partner is attached through the tool' },
+    ],
+    todo: 'Check what HubSpot work can be shown publicly.',
+  },
+  {
+    slug: 'nhs-helping-uk-citizens-safely-take-covid',
+    name: 'NHS at-home COVID-19 test',
+    tension:
+      'A complicated test that could cause injury if misused, for people who might not trust the government asking them to report it.',
+    result: 'Tested with over 100 participants across the UK and launched in November 2020.',
+    metrics: [
+      { value: '100+', label: 'Participants across the UK in testing' },
+      { value: '6 pages', label: 'Instruction booklet, included in each test kit' },
+      { value: 'Nov 2020', label: 'Launched' },
+    ],
+  },
+  {
+    slug: 'aib-proving-the-value-of-ux-to',
+    name: 'AIB website',
+    tension: 'A cautious bank needed proof that a UX-led redesign would work before committing to one.',
+    result: "The homepage redesign launched publicly, and its strategy and principles are being used to redesign AIB's digital services.",
+    metrics: [],
+    todo: 'No result metrics in the case study yet.',
+  },
+]
+
+export const services = [
+  {
+    title: 'Complex B2B workflows',
+    // src/experience.ts, HubSpot highlights.
+    text: 'Commission management at HubSpot: the first release of the redesign cut support tickets by 62%.',
+  },
+  {
+    title: 'Partner and co-selling ecosystems',
+    text: 'AI-powered partner matching at HubSpot, now influencing 15% of monthly closed-won revenue.',
+  },
+  {
+    title: 'Design mentoring',
+    text: 'Six years mentoring new and upskilling designers at the UX Design Institute, beyond screens and toward systems thinking.',
+  },
+]
+
+/** Principles from the brief; each sentence is from Piers' Notion "How I work" page. */
+export const principles = [
+  {
+    title: 'Work with stakeholders, not for them.',
+    text: 'I work closely with product, engineering and leadership to align on strategy, scope and intent.',
+    todo: 'Add a real example.',
+  },
+  {
+    title: 'Design for the reasonable extreme.',
+    text: 'I deliberately explore edge cases and boundary conditions to pressure-test concepts and avoid downstream failure.',
+    todo: 'Add a real example.',
+  },
+  {
+    title: 'Test the risk, lead with the opportunity.',
+    text: 'I use prototyping as a decision-making tool, validating critical assumptions before committing to build.',
+    todo: 'Add a real example.',
+  },
+]

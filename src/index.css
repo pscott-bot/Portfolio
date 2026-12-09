@@ -147,32 +147,25 @@
   }
 }
 
-/* Dark blue to purple banner: the colours drift slowly and a soft sheen crosses now and then. */
+/* Dark blue to purple banner: a slow crossfade from one colour to the other and back. */
 .shimmer {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(115deg, #0a1238 0%, #18268a 32%, #3d1a86 64%, #170b38 100%);
-  background-size: 260% 260%;
-  animation: shimmer-drift 16s ease-in-out infinite alternate;
+  background: linear-gradient(115deg, #0a1238 0%, #16247f 55%, #1d2a8f 100%);
 }
 .shimmer::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.07) 50%, transparent 65%);
-  background-size: 250% 100%;
-  animation: shimmer-sheen 9s ease-in-out infinite;
+  background: linear-gradient(115deg, #1a0d42 0%, #3a1a86 55%, #4a1f8f 100%);
+  animation: banner-fade 12s ease-in-out infinite alternate;
   pointer-events: none;
 }
-@keyframes shimmer-drift {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
-}
-@keyframes shimmer-sheen {
-  0%, 30% { background-position: 150% 0; }
-  70%, 100% { background-position: -50% 0; }
+@keyframes banner-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Banner hive: a quick follow while the cursor is over them, a springy snap back when it leaves. */
@@ -197,9 +190,9 @@
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .shimmer,
   .shimmer::after {
     animation: none !important;
+    opacity: 0.5;
   }
   .group:hover img {
     transform: none !important;

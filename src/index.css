@@ -270,17 +270,19 @@
 }
 
 /*
- * Photos and screenshots with hexagon ends, like the buttons. The point grows with the
- * image but stays small (5% of the width, at most 36px), so little of the picture is lost.
+ * Photos and screenshots with just their corners cut off, at the hexagon's angle, as a
+ * nod to the hive without losing any of the picture.
  */
 @utility hex-image {
-  --hex-tip: min(5%, 36px);
+  --cut: 10px;
   clip-path: polygon(
-    var(--hex-tip) 0,
-    calc(100% - var(--hex-tip)) 0,
-    100% 50%,
-    calc(100% - var(--hex-tip)) 100%,
-    var(--hex-tip) 100%,
-    0 50%
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
   );
 }

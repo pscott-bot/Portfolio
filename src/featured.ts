@@ -9,7 +9,7 @@ export const hero = {
   line: 'Product, service and content design, grounded in research.',
   // From the HubSpot entry in src/experience.ts.
   support:
-    "At HubSpot I design AI-powered B2B experiences for 5,000+ agency partners and internal sales teams, end to end from discovery to execution.",
+    "Over a decade of turning complex problems into clear products and services: first in agencies, for public sector, financial services and healthcare clients, and now at HubSpot, designing AI-powered tools for partners and sales teams.",
 }
 
 export interface Proof {

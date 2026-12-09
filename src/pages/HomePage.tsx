@@ -129,11 +129,28 @@ function ProofSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-baseline md:gap-8">
-          <p className="label shrink-0 text-muted">{clients.label}</p>
-          <p className="text-[19px] leading-relaxed">
-            {clients.names.join(" · ")}
-          </p>
+        <div className="mt-12 border-t border-rule pt-8">
+          <h3 className="label text-muted">{clients.label}</h3>
+          <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+            {clients.names.map((name) => {
+              const logo = clients.logos[name];
+              return (
+                <li key={name} className="flex h-12 items-center">
+                  {logo ? (
+                    <img
+                      src={logo.src}
+                      alt={name}
+                      loading="lazy"
+                      decoding="async"
+                      className={`max-h-full max-w-[140px] object-contain ${logo.colour ? "" : "opacity-80 brightness-0 invert"}`}
+                    />
+                  ) : (
+                    <span className="font-display text-[19px]">{name}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
         <Todo className="mt-4">{clients.todo} Say it was agency work.</Todo>
         <p className="mt-8">

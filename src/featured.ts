@@ -30,6 +30,14 @@ export const proof: Proof[] = [
 export const clients = {
   label: 'Selected clients, through agency work',
   names: ['AIB', 'Dublin City Council', 'NHS', 'Revolut', 'Aer Lingus', 'Houses of the Oireachtas'],
+  /** From Wikimedia, in public/logos/. `colour` keeps a logo that can't be turned white (a solid box). */
+  logos: {
+    'Dublin City Council': { src: 'logos/dublin-city-council.svg' },
+    NHS: { src: 'logos/nhs.svg', colour: true },
+    Revolut: { src: 'logos/revolut.svg' },
+    'Aer Lingus': { src: 'logos/aer-lingus.svg' },
+    'Houses of the Oireachtas': { src: 'logos/oireachtas.svg' },
+  } as Record<string, { src: string; colour?: boolean }>,
   todo: 'Confirm each client can be named.',
 }
 

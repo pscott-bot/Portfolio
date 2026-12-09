@@ -8,26 +8,15 @@ import {
   featured,
   selectedWork,
   hero,
-  principles,
   proof,
-  services,
 } from "../featured";
 import { href } from "../router";
 import { Icon } from "../components/Icon";
 
-/** Section label in the agency style: a small numbered kicker above a large heading. */
-function SectionHead({
-  n,
-  id,
-  title,
-}: {
-  n: string;
-  id: string;
-  title: string;
-}) {
+/** Section heading in the agency style: a rule above a large heading. */
+function SectionHead({ id, title }: { id: string; title: string }) {
   return (
-    <div className="mb-10 grid gap-2 border-t border-ink pt-5 md:mb-14 md:grid-cols-[12rem_1fr]">
-      <p className="hex-outline label grid size-11 place-items-center text-accent tabular-nums">{n}</p>
+    <div className="mb-10 border-t border-ink pt-5 md:mb-14">
       <h2
         id={id}
         className="font-display text-[clamp(34px,5vw,64px)] leading-[1] tracking-[-0.04em]"
@@ -188,7 +177,7 @@ function SelectedWork() {
           tabIndex={-1}
           className="scroll-mt-20 outline-none"
         />
-        <SectionHead n="01" id="work-heading" title="Selected work" />
+        <SectionHead id="work-heading" title="Selected work" />
         <ol className="grid gap-x-8 gap-y-14 md:grid-cols-2">
           {items.map(({ study, ...f }) => (
             <li key={f.slug}>
@@ -226,49 +215,6 @@ function SelectedWork() {
             All {work.length} case studies
           </a>
         </p>
-      </Container>
-    </section>
-  );
-}
-
-function Services() {
-  return (
-    <section aria-labelledby="services-heading" className="pb-20 md:pb-28">
-      <Container>
-        <SectionHead n="02" id="services-heading" title="What I do" />
-        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {services.map((s) => (
-            <li key={s.title}>
-              <h3 className="font-display text-[26px] leading-tight">
-                {s.title}
-              </h3>
-              <p className="mt-3 text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
-
-function HowIWork() {
-  return (
-    <section aria-labelledby="how-heading" className="pb-20 md:pb-28">
-      <Container>
-        <SectionHead n="03" id="how-heading" title="How I work" />
-        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {principles.map((p, i) => (
-            <li key={p.title}>
-              <p className="label text-accent tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-2 font-display text-[26px] leading-tight text-balance">
-                {p.title}
-              </h3>
-              <p className="mt-3 text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ol>
       </Container>
     </section>
   );
@@ -318,8 +264,6 @@ export function HomePage() {
       <Hero />
       <ProofSection />
       <SelectedWork />
-      <Services />
-      <HowIWork />
       <ContactSection />
     </>
   );

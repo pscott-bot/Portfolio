@@ -6,13 +6,13 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-paper: #ffffff;
-  --color-surface: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #5c5c5c;
-  --color-rule: #e4e4e4;
-  --color-accent: #2a44c9;
-  --color-accent-soft: #eceffc;
+  --color-paper: #0e0a1c;
+  --color-surface: #161127;
+  --color-ink: #eeeaf8;
+  --color-muted: #aaa3c4;
+  --color-rule: #2b2445;
+  --color-accent: #b3a4ff;
+  --color-accent-soft: #231b45;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
 }
@@ -114,8 +114,36 @@
     @apply font-semibold;
   }
   & code {
-    @apply rounded bg-black/5 px-1 py-0.5 text-[0.9em];
+    @apply rounded bg-white/10 px-1 py-0.5 text-[0.9em];
   }
+}
+
+/* Dark blue to purple banner: the colours drift slowly and a soft sheen crosses now and then. */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(115deg, #0a1238 0%, #18268a 32%, #3d1a86 64%, #170b38 100%);
+  background-size: 260% 260%;
+  animation: shimmer-drift 16s ease-in-out infinite alternate;
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.07) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: shimmer-sheen 9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shimmer-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes shimmer-sheen {
+  0%, 30% { background-position: 150% 0; }
+  70%, 100% { background-position: -50% 0; }
 }
 
 /* No movement for people who ask for less: hover zooms and lifts become instant. */
@@ -126,6 +154,10 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .shimmer,
+  .shimmer::after {
+    animation: none !important;
   }
   .group:hover img {
     transform: none !important;

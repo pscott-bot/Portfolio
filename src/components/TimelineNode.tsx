@@ -24,7 +24,7 @@ export function TimelineNode({ kind, className = '' }: { kind: Milestone['kind']
     <span
       aria-hidden="true"
       className={`absolute grid size-9 place-items-center rounded-full ring-4 ring-paper ${
-        isWork ? 'bg-accent text-white' : 'border-2 border-accent bg-surface text-accent'
+        isWork ? 'bg-accent text-paper' : 'border-2 border-accent bg-surface text-accent'
       } ${className}`}
     >
       {isWork ? <BriefcaseIcon /> : <CapIcon />}

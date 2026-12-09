@@ -40,7 +40,7 @@ function EntryImage({ m, className }: { m: Milestone; className: string }) {
         alt=""
         loading="lazy"
         decoding="async"
-        className={`${box} border border-rule object-contain p-2 md:p-4 ${m.logo.dark ? 'bg-ink' : 'bg-white'}`}
+        className={`${box} border border-rule object-contain p-2 md:p-4 ${m.logo.dark ? 'bg-[#0a0714]' : 'bg-white'}`}
       />
     )
   }

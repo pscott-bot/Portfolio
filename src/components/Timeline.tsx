@@ -30,7 +30,7 @@ function EntryImage({ m, className }: { m: Milestone; className: string }) {
   // `className` sets the size, position and display (flex or hidden).
   const box = ` ${className}`
   if (m.image) {
-    return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} object-cover`} />
+    return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} hex-image object-cover`} />
   }
   if (m.logo) {
     return (
@@ -90,7 +90,7 @@ function Entry({ m }: { m: Milestone }) {
             alt={m.figure.alt}
             loading="lazy"
             decoding="async"
-            className="mt-5 h-auto w-full border border-rule bg-white"
+            className="hex-image mt-5 h-auto w-full bg-white"
           />
         )}
         {m.highlights && (

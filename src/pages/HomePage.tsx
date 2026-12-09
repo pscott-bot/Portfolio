@@ -193,7 +193,7 @@ function SelectedWork() {
           {items.map(({ study, ...f }) => (
             <li key={f.slug}>
               <a href={href.work(f.slug)} className="group block">
-                <div className="aspect-[4/3] overflow-hidden bg-rule/40">
+                <div className="hex-image aspect-[4/3] overflow-hidden bg-rule/40">
                   {study!.cover && (
                     <img
                       src={study!.cover}

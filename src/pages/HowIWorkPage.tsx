@@ -53,7 +53,7 @@ export function HowIWorkPage() {
   return (
     <Container className="pt-12 md:pt-16">
       <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">{page.title}</h1>
-      {image && <img src={image} alt="" className="mt-10 aspect-[21/9] w-full object-cover" />}
+      {image && <img src={image} alt="" className="hex-image mt-10 aspect-[21/9] w-full object-cover" />}
       <ol className="mt-16">
         {steps.map((s, i) => (
           <li key={s.title} className="grid gap-4 border-t border-rule py-10 md:grid-cols-[12rem_1fr] md:py-14">

@@ -23,7 +23,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
         aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
         className="block w-full cursor-zoom-in"
       >
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="mx-auto h-auto max-h-[80vh] w-auto max-w-full" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="hex-image mx-auto h-auto max-h-[80vh] w-auto max-w-full" />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="absolute inset-0 min-h-dvh bg-black/85 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />

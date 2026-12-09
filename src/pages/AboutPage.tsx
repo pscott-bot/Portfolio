@@ -45,7 +45,7 @@ export function AboutPage({ section }: { section?: string }) {
         <img
           src={photo}
           alt="Piers Scott giving a talk on content design"
-          className="mt-10 aspect-[21/9] w-full object-cover"
+          className="hex-image mt-10 aspect-[21/9] w-full object-cover"
         />
       )}
       <div className="mt-12 max-w-[44rem]">

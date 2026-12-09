@@ -52,7 +52,7 @@ function WorkRow({ study }: { study: CaseStudy }) {
           <span className="sr-only">: {title}</span>
         </a>
       </div>
-      <a href={href.work(study.slug)} tabIndex={-1} aria-hidden="true" className="block aspect-[16/10] overflow-hidden bg-rule/50 md:order-none">
+      <a href={href.work(study.slug)} tabIndex={-1} aria-hidden="true" className="hex-image block aspect-[16/10] overflow-hidden bg-rule/50 md:order-none">
         {study.cover && <img src={study.cover} alt="" loading="lazy" decoding="async" className="size-full object-cover" />}
       </a>
     </li>

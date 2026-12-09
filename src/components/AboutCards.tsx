@@ -122,7 +122,7 @@ export function AboutCards({
       ) : (
         <Title className="mb-8 font-display text-[clamp(30px,4vw,40px)] leading-tight tracking-[-0.04em]">{title}</Title>
       )}
-      {hero && <img src={hero} alt="" className="mb-12 aspect-[21/9] w-full object-cover" />}
+      {hero && <img src={hero} alt="" className="hex-image mb-12 aspect-[21/9] w-full object-cover" />}
       {groups.map((g) => (
         <section key={g.heading ?? 'cards'} className="mb-12 last:mb-0">
           {g.heading && <GroupHeading className="mb-6 font-display text-[26px] leading-tight">{g.heading}</GroupHeading>}
@@ -156,7 +156,7 @@ export function AboutCards({
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[3/2] w-full object-cover"
+                        className="hex-image aspect-[3/2] w-full object-cover"
                       />
                     </div>
                   )}

@@ -268,3 +268,19 @@
     background: var(--color-accent);
   }
 }
+
+/*
+ * Photos and screenshots with hexagon ends, like the buttons. The point grows with the
+ * image but stays small (5% of the width, at most 36px), so little of the picture is lost.
+ */
+@utility hex-image {
+  --hex-tip: min(5%, 36px);
+  clip-path: polygon(
+    var(--hex-tip) 0,
+    calc(100% - var(--hex-tip)) 0,
+    100% 50%,
+    calc(100% - var(--hex-tip)) 100%,
+    var(--hex-tip) 100%,
+    0 50%
+  );
+}

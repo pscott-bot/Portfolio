@@ -8,18 +8,19 @@ import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { ExperiencePage } from './pages/ExperiencePage'
 import { HomePage } from './pages/HomePage'
+import { HowIWorkPage } from './pages/HowIWorkPage'
 import { WorkIndexPage } from './pages/WorkIndexPage'
 import { href, useRoute } from './router'
 
 export default function App() {
   const route = useRoute()
   const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
-  // Every old About page (How I work, Piers as a colleague…) now opens About Piers.
+  // How I work is its own page; the other old About pages open About Piers.
   const isAbout = route.name === 'about' && about.some((p) => p.slug === route.slug)
 
   let title = `${site.name} · Product Design Portfolio`
   if (study) title = `${study.client ?? study.headline} · ${site.name}`
-  if (isAbout) title = `About Piers · ${site.name}`
+  if (isAbout) title = `${route.slug === 'how-i-work' ? 'How I work' : 'About Piers'} · ${site.name}`
   if (route.name === 'experience') title = `Experience · ${site.name}`
   if (route.name === 'contact') title = `Contact · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
@@ -33,6 +34,7 @@ export default function App() {
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
+  else if (isAbout && route.slug === 'how-i-work') page = <HowIWorkPage />
   else if (isAbout) page = <AboutPage section={route.slug} />
   else
     page = (

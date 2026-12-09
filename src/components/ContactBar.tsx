@@ -1,12 +1,14 @@
 import { site } from '../content'
+import { href } from '../router'
 import { Container } from './Container'
+import { Icon } from './Icon'
 
 /**
- * Contact details, stuck to the bottom of the screen on every page. Contact is not in the
+ * Contact links, stuck to the bottom of the screen on every page. Contact is not in the
  * nav; this is how to reach Piers from anywhere.
  */
 export function ContactBar() {
-  const link = 'underline-offset-4 hover:text-accent hover:underline'
+  const link = 'inline-flex items-center gap-2 underline-offset-4 hover:text-accent hover:underline'
   return (
     <aside
       aria-label="Contact"
@@ -14,13 +16,19 @@ export function ContactBar() {
     >
       <Container className="flex h-12 items-center justify-between gap-4 text-sm">
         <p className="label text-muted max-sm:sr-only">Get in touch</p>
-        <p className="flex items-center gap-5 max-sm:w-full max-sm:justify-between">
+        <p className="flex items-center gap-6 max-sm:w-full max-sm:justify-between">
           <a href={`mailto:${site.email}`} className={link}>
-            {site.email}
+            <Icon name="mail" />
+            Email
           </a>
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
-            LinkedIn <span aria-hidden="true">↗</span>
+            <Icon name="open_in_new" />
+            LinkedIn
             <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={href.cv} className={link}>
+            <Icon name="description" />
+            CV
           </a>
         </p>
       </Container>

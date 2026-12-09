@@ -13,6 +13,7 @@ import {
   services,
 } from "../featured";
 import { href } from "../router";
+import { Icon } from "../components/Icon";
 
 /** Section label in the agency style: a small numbered kicker above a large heading. */
 function SectionHead({
@@ -49,7 +50,7 @@ function Hero() {
         <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-ink/85 md:mt-10 md:text-[21px]">
           {hero.support}
         </p>
-        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[17px] font-medium">
+        <p className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5 text-[17px] font-medium">
           <a
             href="#selected-work"
             onClick={scrollTo("selected-work")}
@@ -58,15 +59,10 @@ function Hero() {
             See selected work
           </a>
           <a
-            href={`mailto:${site.email}`}
-            className="underline underline-offset-4 hover:text-accent"
-          >
-            Get in touch
-          </a>
-          <a
             href={href.cv}
-            className="underline underline-offset-4 hover:text-accent"
+            className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-paper transition-colors hover:bg-accent"
           >
+            <Icon name="description" />
             View or download my CV
           </a>
         </p>

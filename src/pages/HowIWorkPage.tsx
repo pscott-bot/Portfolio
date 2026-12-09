@@ -54,21 +54,7 @@ export function HowIWorkPage() {
     <Container className="pt-12 md:pt-16">
       <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">{page.title}</h1>
       {image && <img src={image} alt="" className="hex-image mt-10 aspect-[21/9] w-full object-cover" />}
-      <ol className="mt-16">
-        {steps.map((s, i) => (
-          <li key={s.title} className="grid gap-4 border-t border-rule py-10 md:grid-cols-[12rem_1fr] md:py-14">
-            <p className="hex-outline label grid size-11 place-items-center text-accent tabular-nums">
-              {String(i + 1).padStart(2, '0')}
-            </p>
-            <div className="max-w-[44rem]">
-              <h2 className="font-display text-[clamp(28px,3.4vw,42px)] leading-[1.08]">{s.title}</h2>
-              <Markdown className="mt-4 text-muted">{s.text}</Markdown>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <section aria-labelledby="principles" className="mt-16 border-t border-rule pt-16 pb-8 md:mt-20 md:pt-20">
+      <section aria-labelledby="principles" className="mt-16 md:mt-20">
         <h2 id="principles" className="font-display text-[clamp(32px,4.5vw,52px)] leading-none tracking-[-0.04em]">
           Principles
         </h2>
@@ -85,6 +71,20 @@ export function HowIWorkPage() {
           ))}
         </ul>
       </section>
+
+      <ol className="mt-16">
+        {steps.map((s, i) => (
+          <li key={s.title} className="grid gap-4 border-t border-rule py-10 md:grid-cols-[12rem_1fr] md:py-14">
+            <p className="hex-outline label grid size-11 place-items-center text-accent tabular-nums">
+              {String(i + 1).padStart(2, '0')}
+            </p>
+            <div className="max-w-[44rem]">
+              <h2 className="font-display text-[clamp(28px,3.4vw,42px)] leading-[1.08]">{s.title}</h2>
+              <Markdown className="mt-4 text-muted">{s.text}</Markdown>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Container>
   )
 }

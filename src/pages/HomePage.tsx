@@ -5,6 +5,7 @@ import { milestones } from "../experience";
 import { HiveField } from "../components/HiveField";
 import {
   clients,
+  companyFromUrl,
   featured,
   hero,
   principles,
@@ -37,12 +38,13 @@ function SectionHead({
 }
 
 function Hero() {
+  const company = companyFromUrl();
   return (
     <section className="shimmer mb-20 md:mb-28">
       <HiveField />
       <Container className="relative pt-16 pb-20 md:pt-28 md:pb-32">
         <h1 className="max-w-5xl font-display text-[clamp(46px,8vw,116px)] leading-[0.95] tracking-[-0.04em] text-balance">
-          {hero.line}
+          {company ? hero.greeting(company) : hero.line}
         </h1>
         <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-ink/85 md:mt-10 md:text-[21px]">
           {hero.support}

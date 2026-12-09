@@ -7,9 +7,23 @@
 
 export const hero = {
   line: 'Product, service and content design, grounded in research.',
+  /** With ?c=Name in the link, the headline greets that company instead. */
+  greeting: (company: string) =>
+    `Hello ${company}, looking for product, service and content design, grounded in research?`,
   // From the HubSpot entry in src/experience.ts.
   support:
     "Over a decade of turning complex problems into clear products and services: first in agencies, for public sector, financial services and healthcare clients, and now at HubSpot, designing AI-powered tools for partners and sales teams.",
+}
+
+/**
+ * The company named in the link, as in ?c=Revolut, for a personalised headline. Only
+ * letters, numbers, spaces and a little punctuation, up to 40 characters; anything
+ * else means no greeting.
+ */
+export function companyFromUrl(search = window.location.search): string | null {
+  const raw = new URLSearchParams(search).get('c')?.trim().replace(/\s+/g, ' ')
+  if (!raw || raw.length > 40 || !/^[\p{L}\p{N} &.'’-]+$/u.test(raw)) return null
+  return raw
 }
 
 export interface Proof {

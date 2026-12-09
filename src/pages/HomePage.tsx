@@ -1,6 +1,7 @@
 import { Container } from "../components/Container";
 import { Todo } from "../components/Todo";
 import { site, work } from "../content";
+import { milestones } from "../experience";
 import {
   clients,
   featured,
@@ -74,6 +75,38 @@ function scrollTo(id: string) {
   };
 }
 
+/** One logo per employer, from the Experience timeline (newest first). */
+const employers = milestones
+  .filter((m) => m.kind === 'work')
+  .map((m) => ({ name: m.organisation, src: m.logo?.src ?? (m.image?.startsWith('logos/') ? m.image : undefined) }))
+  .filter((e, i, all): e is { name: string; src: string } => !!e.src && all.findIndex((x) => x.name === e.name) === i)
+
+const OPAQUE_LOGOS = new Set(["logos/the-sociable.webp"]);
+
+function EmployerLogos() {
+  return (
+    <div className="mt-12 border-t border-rule pt-8">
+      <h3 className="label text-muted">Where I have worked</h3>
+      <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+        {employers.map((e) => (
+          <li key={e.name} className="flex h-12 items-center">
+            <img
+              src={e.src}
+              alt={e.name}
+              loading="lazy"
+              decoding="async"
+              className={`max-h-full max-w-[150px] object-contain ${
+                // A logo on its own solid background can't be turned white, so it keeps its colours.
+                OPAQUE_LOGOS.has(e.src) ? "" : "opacity-80 brightness-0 invert"
+              }`}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function ProofSection() {
   return (
     <section aria-labelledby="proof-heading" className="pb-20 md:pb-28">
@@ -109,6 +142,7 @@ function ProofSection() {
             Full experience
           </a>
         </p>
+        <EmployerLogos />
       </Container>
     </section>
   );

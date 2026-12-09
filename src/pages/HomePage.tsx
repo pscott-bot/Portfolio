@@ -133,7 +133,7 @@ function ProofSection() {
             {clients.names.map((name) => {
               const logo = clients.logos[name];
               return (
-                <li key={name} className="flex h-12 items-center">
+                <li key={name} className={`flex h-12 items-center ${logo?.center ? "justify-center" : ""}`}>
                   {logo ? (
                     <img
                       src={logo.src}

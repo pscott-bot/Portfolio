@@ -1,5 +1,5 @@
 import { Container } from "../components/Container";
-import { site, work } from "../content";
+import { work } from "../content";
 import { milestones } from "../experience";
 import { HiveField } from "../components/HiveField";
 import {
@@ -220,51 +220,12 @@ function SelectedWork() {
   );
 }
 
-function ContactSection() {
-  return (
-    <section
-      aria-labelledby="contact-heading"
-      className="shimmer py-20 md:py-28"
-    >
-      <HiveField />
-      <Container className="relative">
-        <h2
-          id="contact-heading"
-          className="max-w-4xl font-display text-[clamp(36px,5.5vw,72px)] leading-[1.02] tracking-[-0.04em]"
-        >
-          Hiring for a senior product design role?
-        </h2>
-        <p className="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-[clamp(20px,2.4vw,28px)]">
-          <a
-            href={`mailto:${site.email}`}
-            className="underline underline-offset-[6px] hover:text-accent"
-          >
-            {site.email}
-          </a>
-          <a
-            href={site.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-[6px] hover:text-accent"
-          >
-            LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </p>
-        <p className="mt-16 text-sm text-ink/75 md:mt-24">
-          © {new Date().getFullYear()} {site.name}
-        </p>
-      </Container>
-    </section>
-  );
-}
-
 export function HomePage() {
   return (
     <>
       <Hero />
       <ProofSection />
       <SelectedWork />
-      <ContactSection />
     </>
   );
 }

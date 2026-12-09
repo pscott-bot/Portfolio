@@ -48,9 +48,11 @@ export const clients = {
    * box). `center` centres a small square logo in its cell.
    */
   logos: {
-    AIB: { src: 'logos/aib.svg', colour: true, center: true },
+    // Supplied by Piers (purple on white), converted to white on transparent like the others.
+    AIB: { src: 'logos/aib.png', center: true },
     'Dublin City Council': { src: 'logos/dublin-city-council.svg' },
-    NHS: { src: 'logos/nhs.svg', colour: true },
+    // Reversed: a white box with the letters cut out.
+    NHS: { src: 'logos/nhs.svg' },
     Revolut: { src: 'logos/revolut.svg' },
     'Aer Lingus': { src: 'logos/aer-lingus.svg' },
     'Houses of the Oireachtas': { src: 'logos/oireachtas.svg' },

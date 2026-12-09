@@ -46,6 +46,7 @@ export const clients = {
   names: ['AIB', 'Dublin City Council', 'NHS', 'Revolut', 'Aer Lingus', 'Houses of the Oireachtas'],
   /** From Wikimedia, in public/logos/. `colour` keeps a logo that can't be turned white (a solid box). */
   logos: {
+    AIB: { src: 'logos/aib.svg', colour: true },
     'Dublin City Council': { src: 'logos/dublin-city-council.svg' },
     NHS: { src: 'logos/nhs.svg', colour: true },
     Revolut: { src: 'logos/revolut.svg' },

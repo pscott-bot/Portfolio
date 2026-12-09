@@ -85,8 +85,6 @@ const employers = milestones
   .map((m) => ({ name: m.organisation, src: m.logo?.src ?? (m.image?.startsWith('logos/') ? m.image : undefined) }))
   .filter((e, i, all): e is { name: string; src: string } => !!e.src && all.findIndex((x) => x.name === e.name) === i)
 
-const OPAQUE_LOGOS = new Set(["logos/the-sociable.webp"]);
-
 function EmployerLogos() {
   return (
     <div className="mt-12 border-t border-rule pt-8">
@@ -99,10 +97,7 @@ function EmployerLogos() {
               alt={e.name}
               loading="lazy"
               decoding="async"
-              className={`max-h-full max-w-[150px] object-contain ${
-                // A logo on its own solid background can't be turned white, so it keeps its colours.
-                OPAQUE_LOGOS.has(e.src) ? "" : "opacity-80 brightness-0 invert"
-              }`}
+              className="max-h-full max-w-[150px] object-contain opacity-80 brightness-0 invert"
             />
           </li>
         ))}

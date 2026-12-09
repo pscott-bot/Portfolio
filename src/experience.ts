@@ -161,8 +161,8 @@ const items: Milestone[] = [
     start: '2010-09',
     end: '2016-01',
     organisation: 'The Sociable',
-    // A full square tile, so it's shown like a photo rather than padded like the other logos.
-    image: 'logos/the-sociable.webp',
+    // White speech bubble, supplied by Piers: shown on a dark tile.
+    logo: { src: 'logos/the-sociable.svg', dark: true },
     figure: {
       src: 'photos/the-sociable-press.webp',
       alt: 'Logos of outlets that covered its stories: the Daily Business Post, The Irish Times, TechCrunch, The Next Web, Silicon Republic, VentureBeat and RTÉ',

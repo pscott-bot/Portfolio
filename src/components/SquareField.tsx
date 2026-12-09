@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 
 const CELL = 18 // grid pitch in px
-const RADIUS = 130 // how far the cursor's push reaches
-const PUSH = 16 // the most a square moves, in px
+const RADIUS = 260 // how far the cursor's push reaches
+const PUSH = 22 // the most a square moves, in px
+const SETTLE = 180 // ms without movement before the squares go back
 
 /**
  * A grid of touching squares behind the banner's content, hidden until the cursor is
  * near: squares around it appear and drift away from it, then spring back and fade
- * when the cursor leaves. It listens on its
+ * when the cursor stops or leaves. It listens on its
  * parent, so the banner's links stay clickable, and stays still for reduced motion.
  */
 export function SquareField() {
@@ -36,6 +37,7 @@ export function SquareField() {
     const cy = squares.map((_, i) => Math.floor(i / grid.cols) * CELL + CELL / 2)
     let lit = new Set<number>()
     let frame = 0
+    let idle = 0
     let x = 0
     let y = 0
 
@@ -74,8 +76,11 @@ export function SquareField() {
       y = e.clientY - r.top
       el.dataset.active = ''
       if (!frame) frame = requestAnimationFrame(apply)
+      clearTimeout(idle)
+      idle = window.setTimeout(leave, SETTLE)
     }
     const leave = () => {
+      clearTimeout(idle)
       cancelAnimationFrame(frame)
       frame = 0
       delete el.dataset.active

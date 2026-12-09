@@ -8,7 +8,7 @@ export function SiteHeader({ route }: { route: Route }) {
       active ? 'underline decoration-2' : 'text-ink hover:text-accent hover:underline'
     }`
   return (
-    <header className="sticky top-0 z-10 border-b border-rule bg-paper/95 backdrop-blur">
+    <header className="shimmer sticky! top-0 z-10 border-b border-rule">
       <Container className="flex h-16 items-center justify-between gap-4">
         <a href={href.home} className="leading-tight">
           <span className="label block text-[13px]! font-semibold! whitespace-nowrap">{site.name}</span>

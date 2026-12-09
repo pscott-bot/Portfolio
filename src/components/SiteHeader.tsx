@@ -1,59 +1,133 @@
+import { useEffect, useId, useRef, useState } from 'react'
 import { site, WORKING_WITH_ME } from '../content'
 import { href, type Route } from '../router'
 import { Container } from './Container'
 import { Icon } from './Icon'
 
+/** The nav's links, in order, and when each is the current page. */
+function links(route: Route) {
+  const about = route.name === 'about' ? route.slug : undefined
+  const workingWithMe = route.name === 'working-with-me' || (about !== undefined && WORKING_WITH_ME.includes(about))
+  return [
+    { label: 'Home', href: href.home, icon: true, active: route.name === 'home' },
+    { label: 'Work', href: href.workIndex, active: route.name === 'work-index' || route.name === 'work' },
+    { label: 'How I work', href: href.about('how-i-work'), active: about === 'how-i-work' },
+    { label: 'Working with me', href: href.workingWithMe, active: workingWithMe },
+    {
+      label: 'About',
+      href: href.about('about-piers'),
+      active: (about !== undefined && about !== 'how-i-work' && !workingWithMe) || route.name === 'experience',
+    },
+  ]
+}
+
+/**
+ * The name and the nav. From tablet width up the links are in a row (under the name until
+ * laptop width); on phones they're behind a Menu button that opens a dropdown.
+ */
 export function SiteHeader({ route }: { route: Route }) {
-  const linkClass = (active: boolean) =>
-    `label px-[3px] py-2 text-[11px]! sm:px-1 tracking-[0.02em]! sm:text-[12px]! underline-offset-[6px] transition-colors sm:px-3 sm:tracking-[0.08em]! ${
+  // The menu is open on the page it was opened on, so going to another page closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === window.location.hash
+  const setOpen = (next: boolean) => setOpenOn(next ? window.location.hash : null)
+  const menuId = useId()
+  const header = useRef<HTMLElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const items = links(route)
+
+  // Close the menu on Escape (returning focus to the button) or on a tap outside.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpenOn(null)
+      button.current?.focus()
+    }
+    const onPointer = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setOpenOn(null)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+    }
+  }, [open])
+
+  const rowLink = (active: boolean) =>
+    `label px-1 py-2 text-[12px]! underline-offset-[6px] transition-colors sm:px-3 ${
       active ? 'underline decoration-2' : 'text-ink hover:text-accent hover:underline'
     }`
+
   return (
-    <header className="shimmer sticky! top-0 z-10 border-b border-rule">
-      <Container className="flex flex-col gap-1 py-3 lg:h-16 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-0">
+    <header ref={header} className="shimmer sticky! top-0 z-20 border-b border-rule">
+      <Container className="flex items-center justify-between gap-4 max-sm:h-14 sm:flex-col sm:items-start sm:gap-1 sm:py-3 lg:h-16 lg:flex-row lg:items-center lg:py-0">
         <a href={href.home} className="leading-tight">
           <span className="label block text-[12px]! font-semibold! whitespace-nowrap sm:text-[13px]!">{site.name}</span>
           <span className="label hidden text-muted sm:block">{site.role}</span>
         </a>
-        {/* Below laptop width the nav is its own row under the name. */}
-        <nav aria-label="Main" className="-mx-1 flex items-center gap-0 sm:gap-1 lg:mx-0">
-          <a
-            href={href.home}
-            aria-label="Home"
-            aria-current={route.name === 'home' ? 'page' : undefined}
-            className={`${linkClass(route.name === 'home')} inline-flex items-center`}
-          >
-            {/* Text links get an underline when current; the icon gets a matching rule. */}
-            <span className={`border-b-2 pb-[3px] ${route.name === 'home' ? 'border-current' : 'border-transparent'}`}>
-              <Icon name="home" className="size-[18px] sm:size-5" />
-            </span>
-          </a>
-          <a href={href.workIndex} className={linkClass(route.name === 'work-index' || route.name === 'work')}>
-            Work
-          </a>
-          <a href={href.about('how-i-work')} className={`${linkClass(route.name === 'about' && route.slug === 'how-i-work')} whitespace-nowrap`}>
-            How I work
-          </a>
-          <a
-            href={href.workingWithMe}
-            className={`${linkClass(
-              route.name === 'working-with-me' ||
-                (route.name === 'about' && WORKING_WITH_ME.includes(route.slug)),
-            )} whitespace-nowrap`}
-          >
-            Working with me
-          </a>
-          <a
-            href={href.about('about-piers')}
-            className={linkClass(
-              (route.name === 'about' && route.slug !== 'how-i-work' && !WORKING_WITH_ME.includes(route.slug)) ||
-                route.name === 'experience',
-            )}
-          >
-            About
-          </a>
+
+        {/* Tablet and up: the links in a row. */}
+        <nav aria-label="Main" className="-mx-3 items-center gap-1 max-sm:hidden sm:flex lg:mx-0">
+          {items.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              aria-current={l.active ? 'page' : undefined}
+              aria-label={l.icon ? l.label : undefined}
+              className={`${rowLink(l.active)} whitespace-nowrap ${l.icon ? 'inline-flex items-center' : ''}`}
+            >
+              {l.icon ? (
+                // Text links get an underline when current; the icon gets a matching rule.
+                <span className={`border-b-2 pb-[3px] ${l.active ? 'border-current' : 'border-transparent'}`}>
+                  <Icon name="home" />
+                </span>
+              ) : (
+                l.label
+              )}
+            </a>
+          ))}
         </nav>
+
+        {/* Phones: a Menu button and a dropdown. */}
+        <button
+          ref={button}
+          type="button"
+          aria-expanded={open}
+          aria-controls={menuId}
+          onClick={() => setOpen(!open)}
+          className="label -mr-2 inline-flex items-center gap-2 px-2 py-2 sm:hidden"
+        >
+          {open ? 'Close' : 'Menu'}
+          <Icon name={open ? 'close' : 'menu'} className="size-6" />
+        </button>
       </Container>
+
+      <nav
+        id={menuId}
+        aria-label="Main"
+        hidden={!open}
+        className="fixed inset-x-0 top-14 border-b border-rule bg-paper shadow-2xl shadow-black/50 sm:hidden"
+      >
+        <Container>
+          <ul className="py-2">
+            {items.map((l) => (
+              <li key={l.label} className="border-b border-rule last:border-b-0">
+                <a
+                  href={l.href}
+                  aria-current={l.active ? 'page' : undefined}
+                  // A link to the page you're on doesn't change the address, so close here too.
+                  onClick={() => setOpenOn(null)}
+                  className={`flex items-center gap-3 py-4 font-display text-[22px] ${l.active ? 'text-accent' : 'hover:text-accent'}`}
+                >
+                  {l.icon && <Icon name="home" className="size-6" />}
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
     </header>
   )
 }

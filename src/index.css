@@ -229,3 +229,42 @@
     display: none !important;
   }
 }
+
+/*
+ * Buttons with hexagon ends, like the hive: `hex-button` for solid buttons, plus
+ * `hex-button-outline` for outlined ones (a 1px accent edge, drawn as a slightly smaller
+ * hexagon in the page colour over an accent one, since borders don't follow a clip-path).
+ */
+@utility hex-button {
+  --hex-tip: 14px;
+  position: relative;
+  isolation: isolate;
+  padding-inline: calc(var(--hex-tip) + 14px);
+  clip-path: polygon(
+    var(--hex-tip) 0,
+    calc(100% - var(--hex-tip)) 0,
+    100% 50%,
+    calc(100% - var(--hex-tip)) 100%,
+    var(--hex-tip) 100%,
+    0 50%
+  );
+}
+@utility hex-button-outline {
+  background: var(--color-accent);
+  color: var(--color-accent);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--color-paper);
+    clip-path: inherit;
+    transition: background-color 150ms;
+  }
+  &:hover {
+    color: var(--color-paper);
+  }
+  &:hover::before {
+    background: var(--color-accent);
+  }
+}

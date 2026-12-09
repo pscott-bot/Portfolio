@@ -46,7 +46,7 @@ function WorkRow({ study }: { study: CaseStudy }) {
         )}
         <a
           href={href.work(study.slug)}
-          className="label mt-7 inline-flex items-center gap-2 border border-accent px-5 py-3 text-accent transition-colors hover:bg-accent hover:text-paper"
+          className="hex-button hex-button-outline label mt-7 inline-flex items-center gap-2 py-3 transition-colors"
         >
           View case <span aria-hidden="true">→</span>
           <span className="sr-only">: {title}</span>

@@ -60,7 +60,7 @@ function Hero() {
           </a>
           <a
             href={href.cv}
-            className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-paper transition-colors hover:bg-accent"
+            className="hex-button inline-flex items-center gap-2 bg-ink py-3 text-paper transition-colors hover:bg-accent"
           >
             <Icon name="description" />
             View or download my CV

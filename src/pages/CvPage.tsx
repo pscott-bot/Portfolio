@@ -39,7 +39,7 @@ export function CvPage() {
           <a
             href={CV_PDF}
             download="Piers Scott - Product Designer - CV.pdf"
-            className="label inline-flex items-center gap-2 self-start border border-accent px-5 py-3 text-accent transition-colors hover:bg-accent hover:text-paper sm:self-auto print:hidden"
+            className="hex-button hex-button-outline label inline-flex items-center gap-2 self-start py-3 transition-colors sm:self-auto print:hidden"
           >
             Download PDF <span aria-hidden="true">↓</span>
           </a>

@@ -52,7 +52,6 @@ export const clients = {
     'Aer Lingus': { src: 'logos/aer-lingus.svg' },
     'Houses of the Oireachtas': { src: 'logos/oireachtas.svg' },
   } as Record<string, { src: string; colour?: boolean }>,
-  todo: 'Confirm each client can be named.',
 }
 
 export interface Metric {

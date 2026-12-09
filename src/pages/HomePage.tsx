@@ -154,7 +154,6 @@ function ProofSection() {
             })}
           </ul>
         </div>
-        <Todo className="mt-4">{clients.todo} Say it was agency work.</Todo>
         <p className="mt-8">
           <a
             href={href.experience}

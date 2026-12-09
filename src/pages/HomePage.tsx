@@ -83,10 +83,15 @@ function scrollTo(id: string) {
 /** Employers left out of the logo row (they stay on the Experience page). */
 const HIDDEN_EMPLOYER_LOGOS = new Set(['Enterprise Ireland'])
 
+/** Extra logos for the row (from Wikimedia, in public/logos/). */
+const EXTRA_EMPLOYER_LOGOS = [{ name: 'Workday', src: 'logos/workday.svg', after: 'Accenture Song' }]
+
 const employers = milestones
   .filter((m) => m.kind === 'work' && !HIDDEN_EMPLOYER_LOGOS.has(m.organisation))
   .map((m) => ({ name: m.organisation, src: m.logo?.src ?? (m.image?.startsWith('logos/') ? m.image : undefined) }))
   .filter((e, i, all): e is { name: string; src: string } => !!e.src && all.findIndex((x) => x.name === e.name) === i)
+  // Logos not on the Experience timeline, placed after a given employer.
+  .flatMap((e) => [e, ...EXTRA_EMPLOYER_LOGOS.filter((x) => x.after === e.name)])
 
 function EmployerLogos() {
   return (

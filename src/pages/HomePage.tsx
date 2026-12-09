@@ -92,9 +92,10 @@ function EmployerLogos() {
   return (
     <div className="mt-12 border-t border-rule pt-8">
       <h3 className="label text-muted">Where I have worked</h3>
-      <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+      {/* Wraps like a grid of fifths (thirds, halves), with a short last row centred. */}
+      <ul className="mt-8 flex flex-wrap justify-center gap-y-10">
         {employers.map((e) => (
-          <li key={e.name} className="flex h-12 items-center">
+          <li key={e.name} className="flex h-12 w-1/2 items-center pr-10 sm:w-1/3 lg:w-1/5">
             <img
               src={e.src}
               alt={e.name}

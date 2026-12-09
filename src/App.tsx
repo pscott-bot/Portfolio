@@ -6,23 +6,28 @@ import { about, site, work } from './content'
 import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
-import { ExperiencePage } from './pages/ExperiencePage'
 import { CvPage } from './pages/CvPage'
 import { HomePage } from './pages/HomePage'
 import { HowIWorkPage } from './pages/HowIWorkPage'
+import { WORKING_WITH_ME, WorkingWithMePage } from './pages/WorkingWithMePage'
 import { WorkIndexPage } from './pages/WorkIndexPage'
 import { href, useRoute } from './router'
 
 export default function App() {
   const route = useRoute()
   const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
-  // How I work is its own page; the other old About pages open About Piers.
-  const isAbout = route.name === 'about' && about.some((p) => p.slug === route.slug)
+  // Old About addresses: How I work is its own page; Piers as a colleague and Talks &
+  // Speeches are sections of Working with me; About Piers is About.
+  const aboutSlug = route.name === 'about' && about.some((p) => p.slug === route.slug) ? route.slug : undefined
+  const isWorkingWithMe = route.name === 'working-with-me' || (aboutSlug !== undefined && WORKING_WITH_ME.includes(aboutSlug))
+  const isHowIWork = aboutSlug === 'how-i-work'
+  const isAbout = (aboutSlug !== undefined && !isWorkingWithMe && !isHowIWork) || route.name === 'experience'
 
   let title = `${site.name} · Product Design Portfolio`
   if (study) title = `${study.client ?? study.headline} · ${site.name}`
-  if (isAbout) title = `${route.slug === 'how-i-work' ? 'How I work' : 'About Piers'} · ${site.name}`
-  if (route.name === 'experience') title = `Experience · ${site.name}`
+  if (isAbout) title = `About · ${site.name}`
+  if (isHowIWork) title = `How I work · ${site.name}`
+  if (isWorkingWithMe) title = `Working with me · ${site.name}`
   if (route.name === 'contact') title = `Contact · ${site.name}`
   if (route.name === 'cv') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
@@ -32,13 +37,13 @@ export default function App() {
 
   let page
   if (route.name === 'home') page = <HomePage />
-  else if (route.name === 'experience') page = <ExperiencePage />
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
   else if (route.name === 'cv') page = <CvPage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
-  else if (isAbout && route.slug === 'how-i-work') page = <HowIWorkPage />
-  else if (isAbout) page = <AboutPage section={route.slug} />
+  else if (isHowIWork) page = <HowIWorkPage />
+  else if (isWorkingWithMe) page = <WorkingWithMePage section={aboutSlug} />
+  else if (isAbout) page = <AboutPage section={route.name === 'experience' ? 'experience' : undefined} />
   else
     page = (
       <Container className="py-24">

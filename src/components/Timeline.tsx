@@ -1,5 +1,4 @@
-import { Container } from '../components/Container'
-import { TimelineNode } from '../components/TimelineNode'
+import { TimelineNode } from './TimelineNode'
 import { work } from '../content'
 import { duration, initials, milestones, period, type Milestone } from '../experience'
 import { href } from '../router'
@@ -107,22 +106,15 @@ function Entry({ m }: { m: Milestone }) {
   )
 }
 
-export function ExperiencePage() {
+/** Work and education, current roles first. Shown on the About page. */
+export function Timeline() {
   return (
-    <Container className="pt-12 md:pt-16">
-      <div className="mx-auto max-w-4xl">
-        <header className="mb-12">
-          <h1 className="font-display text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.04em]">Experience</h1>
-          <p className="mt-3 text-muted">Work and education, starting with current roles.</p>
-        </header>
-        <ol aria-label="Work and education, current roles first" className="relative md:pl-40">
-          {/* The timeline's line runs through the centre of the 36px nodes. */}
-          <span aria-hidden="true" className="absolute top-2 bottom-2 left-[17px] w-0.5 bg-rule md:left-[calc(10rem+17px)]" />
-          {milestones.map((m) => (
-            <Entry key={`${m.organisation}-${m.role}`} m={m} />
-          ))}
-        </ol>
-      </div>
-    </Container>
+    <ol aria-label="Work and education, current roles first" className="relative md:pl-40">
+      {/* The timeline's line runs through the centre of the 36px nodes. */}
+      <span aria-hidden="true" className="absolute top-2 bottom-2 left-[17px] w-0.5 bg-rule md:left-[calc(10rem+17px)]" />
+      {milestones.map((m) => (
+        <Entry key={`${m.organisation}-${m.role}`} m={m} />
+      ))}
+    </ol>
   )
 }

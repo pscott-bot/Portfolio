@@ -115,8 +115,6 @@ export function AboutCards({
   const Title = level === 1 ? 'h1' : 'h2'
   const GroupHeading = level === 1 ? 'h2' : 'h3'
   const CardTitle = level === 1 ? 'h3' : 'h4'
-  /** Within another page, cards run full width, one per row. */
-  const wide = level === 2
   return (
     <>
       {level === 1 ? (
@@ -128,7 +126,7 @@ export function AboutCards({
       {groups.map((g) => (
         <section key={g.heading ?? 'cards'} className="mb-12 last:mb-0">
           {g.heading && <GroupHeading className="mb-6 font-display text-[26px] leading-tight">{g.heading}</GroupHeading>}
-          <ul className={`grid gap-6 ${wide ? '' : 'md:grid-cols-2'}`}>
+          <ul className="grid gap-6 md:grid-cols-2">
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
               return (

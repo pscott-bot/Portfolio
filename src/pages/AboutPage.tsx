@@ -51,20 +51,24 @@ export function AboutPage({ section }: { section?: string }) {
 
   return (
     <Container className="pt-12 md:pt-16">
-      <div className="mx-auto max-w-[42rem]">
-        <h1 className="mb-10 font-display text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.04em]">
-          {aboutPiers.title}
-        </h1>
-        {photo && <img src={photo} alt="Piers Scott giving a talk on content design" className="mb-10 h-auto w-full" />}
+      <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">{aboutPiers.title}</h1>
+      {photo && (
+        <img
+          src={photo}
+          alt="Piers Scott giving a talk on content design"
+          className="mt-10 aspect-[21/9] w-full object-cover"
+        />
+      )}
+      <div className="mt-12 max-w-[44rem]">
         <Markdown>{before}</Markdown>
       </div>
       {sections.map((p) => (
-        <section key={p.slug} id={p.slug} className="mx-auto mt-20 max-w-5xl scroll-mt-24">
+        <section key={p.slug} id={p.slug} className="mt-20 scroll-mt-24">
           <AboutCards title={p.title} body={p.body} level={2} hide={HIDDEN_CARDS[p.slug]} />
         </section>
       ))}
       {after && (
-        <div className="mx-auto mt-20 max-w-[42rem]">
+        <div className="mt-20 max-w-[44rem]">
           <Markdown>{after}</Markdown>
         </div>
       )}

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 const W = 20 // hexagon width (flat side to flat side), in px
 const H = (W * 2) / Math.sqrt(3) // point to point
 const ROW = H * 0.75 // rows interlock like a honeycomb
-const RADIUS = 260 // how far the cursor's push reaches
-const PUSH = 22 // the most a cell moves, in px
+const RADIUS = 140 // how far the cursor's push reaches
+const PUSH = 14 // the most a cell moves, in px
 const SETTLE = 180 // ms without movement before the cells go back
 
 /**

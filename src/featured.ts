@@ -85,7 +85,6 @@ export const featured: Featured[] = [
       { value: '2 personas', label: 'Decoupled from a single role, enabling bespoke design for each operating model' },
       { value: 'H1 2026', label: 'Expansion to Core and Strategic PDMs underway' },
     ],
-    todo: 'Check what HubSpot work can be shown publicly.',
   },
   {
     slug: 'delivering-24x-increase-in-product-adoption-in',
@@ -99,7 +98,6 @@ export const featured: Featured[] = [
       { value: '31%', label: 'Tool usage across all deals' },
       { value: '29%', label: 'Average increase in deal size when a partner is attached through the tool' },
     ],
-    todo: 'Check what HubSpot work can be shown publicly.',
   },
   {
     slug: 'nhs-helping-uk-citizens-safely-take-covid',

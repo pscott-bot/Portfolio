@@ -1,17 +1,24 @@
 import { useEffect } from 'react'
 import { AboutCards } from '../components/AboutCards'
 import { Container } from '../components/Container'
-import { about } from '../content'
-
-/** The Notion pages shown here, as sections, in this order. */
-export const WORKING_WITH_ME = ['piers-as-a-colleague', 'talks-and-speeches']
+import { about, WORKING_WITH_ME } from '../content'
 
 /** Cards left out of those sections, by title. */
 const HIDDEN_CARDS: Record<string, string[]> = {
   'talks-and-speeches': ['Xfunctional Design session'],
 }
 
-const sections = WORKING_WITH_ME.map((slug) => about.find((p) => p.slug === slug)).filter((p) => p !== undefined)
+/** Group headings left out, by page. Their cards stay. */
+const HIDDEN_HEADINGS: Record<string, string[]> = {
+  'piers-as-a-colleague': ['Culture Champion'],
+}
+
+const withoutHeadings = (slug: string, body: string) =>
+  (HIDDEN_HEADINGS[slug] ?? []).reduce((b, h) => b.replace(new RegExp(`^## ${h}\\s*$`, 'm'), ''), body)
+
+const sections = WORKING_WITH_ME.map((slug) => about.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined)
+  .map((p) => ({ ...p, body: withoutHeadings(p.slug, p.body) }))
 
 /** `section`: the slug of one of those pages (their old addresses), to scroll to it. */
 export function WorkingWithMePage({ section }: { section?: string }) {

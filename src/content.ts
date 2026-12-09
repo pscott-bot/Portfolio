@@ -72,3 +72,6 @@ export const site = {
   email: 'piers.scott@gmail.com',
   linkedin: 'https://www.linkedin.com/in/piers-scott-15115123/',
 }
+
+/** The Notion About pages shown on Working with me, as sections, in this order. */
+export const WORKING_WITH_ME = ['piers-as-a-colleague', 'talks-and-speeches']

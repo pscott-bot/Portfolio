@@ -2,14 +2,15 @@ import { useEffect } from 'react'
 import { Container } from './components/Container'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
-import { about, site, work } from './content'
+import { about, site, work, WORKING_WITH_ME } from './content'
 import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { CvPage } from './pages/CvPage'
 import { HomePage } from './pages/HomePage'
+import { ContactBar } from './components/ContactBar'
 import { HowIWorkPage } from './pages/HowIWorkPage'
-import { WORKING_WITH_ME, WorkingWithMePage } from './pages/WorkingWithMePage'
+import { WorkingWithMePage } from './pages/WorkingWithMePage'
 import { WorkIndexPage } from './pages/WorkIndexPage'
 import { href, useRoute } from './router'
 
@@ -71,6 +72,7 @@ export default function App() {
       <SiteHeader route={route} />
       <main id="main" tabIndex={-1} className="outline-none">{page}</main>
       {route.name !== 'home' && <SiteFooter />}
+      <ContactBar />
     </>
   )
 }

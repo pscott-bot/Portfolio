@@ -1,6 +1,5 @@
-import { site } from '../content'
+import { site, WORKING_WITH_ME } from '../content'
 import { href, type Route } from '../router'
-import { WORKING_WITH_ME } from '../pages/WorkingWithMePage'
 import { Container } from './Container'
 
 export function SiteHeader({ route }: { route: Route }) {
@@ -17,8 +16,7 @@ export function SiteHeader({ route }: { route: Route }) {
         </a>
         {/* Below laptop width the nav is its own row under the name. */}
         <nav aria-label="Main" className="-mx-1 flex items-center gap-0 sm:gap-1 lg:mx-0">
-          {/* On phones the name links home, so Home is left out to fit the nav. */}
-          <a href={href.home} className={`${linkClass(route.name === 'home')} max-sm:hidden`}>
+          <a href={href.home} className={linkClass(route.name === 'home')}>
             Home
           </a>
           <a href={href.workIndex} className={linkClass(route.name === 'work-index' || route.name === 'work')}>
@@ -44,9 +42,6 @@ export function SiteHeader({ route }: { route: Route }) {
             )}
           >
             About
-          </a>
-          <a href={href.contact} className={linkClass(route.name === 'contact')}>
-            Contact
           </a>
         </nav>
       </Container>

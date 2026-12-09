@@ -2,6 +2,7 @@ import { Container } from "../components/Container";
 import { Todo } from "../components/Todo";
 import { site, work } from "../content";
 import { milestones } from "../experience";
+import { SquareField } from "../components/SquareField";
 import {
   clients,
   featured,
@@ -38,7 +39,8 @@ function SectionHead({
 function Hero() {
   return (
     <section className="shimmer mb-20 md:mb-28">
-      <Container className="pt-16 pb-20 md:pt-28 md:pb-32">
+      <SquareField />
+      <Container className="relative pt-16 pb-20 md:pt-28 md:pb-32">
         <h1 className="max-w-5xl font-display text-[clamp(46px,8vw,116px)] leading-[0.95] tracking-[-0.04em] text-balance">
           {hero.line}
         </h1>

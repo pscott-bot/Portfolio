@@ -52,10 +52,10 @@ export function AboutPage({ section }: { section?: string }) {
   return (
     <Container className="pt-12 md:pt-16">
       <div className="mx-auto max-w-[42rem]">
-        <h1 className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">
+        <h1 className="mb-10 font-display text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.04em]">
           {aboutPiers.title}
         </h1>
-        {photo && <img src={photo} alt="Piers Scott giving a talk on content design" className="mb-10 h-auto w-full rounded-xl" />}
+        {photo && <img src={photo} alt="Piers Scott giving a talk on content design" className="mb-10 h-auto w-full" />}
         <Markdown>{before}</Markdown>
       </div>
       {sections.map((p) => (

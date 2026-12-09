@@ -15,7 +15,7 @@ export function WorkIndexPage() {
   return (
     <Container className="pt-12 md:pt-16">
       <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h1 className="font-serif text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.02em]">All work</h1>
+        <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">All work</h1>
         <ToggleGroup
           aria-label="Filter by discipline"
           value={[filter]}

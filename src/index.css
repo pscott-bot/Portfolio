@@ -1,21 +1,20 @@
-@import '@fontsource/newsreader/latin-400.css';
-@import '@fontsource/newsreader/latin-400-italic.css';
-@import '@fontsource/newsreader/latin-500.css';
+@import '@fontsource/inter-tight/latin-500.css';
+@import '@fontsource/inter-tight/latin-600.css';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-500.css';
 @import '@fontsource/inter/latin-600.css';
 @import 'tailwindcss';
 
 @theme {
-  --color-paper: #f6f4ef;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-ink: #16161a;
-  --color-muted: #5f5d58;
-  --color-rule: #dfdbd2;
-  --color-accent: #2f4bd8;
-  --color-accent-soft: #e6eafb;
+  --color-ink: #111111;
+  --color-muted: #5c5c5c;
+  --color-rule: #e4e4e4;
+  --color-accent: #2a44c9;
+  --color-accent-soft: #eceffc;
   --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
@@ -24,9 +23,23 @@
     position: relative;
     @apply bg-paper text-ink font-sans text-[17px] leading-relaxed antialiased;
   }
+  /* One grotesk family: headlines are Inter Tight, set heavy and tight. */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
+}
+
+/* Small uppercase label for nav, section numbers and project meta. */
+@utility label {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Base UI: keep portalled popups above page content. */
@@ -42,10 +55,10 @@
     @apply mt-5;
   }
   & h2 {
-    @apply mt-14 font-serif text-[30px] leading-tight font-normal tracking-[-0.01em];
+    @apply mt-14 font-display text-[30px] leading-tight;
   }
   & h3 {
-    @apply mt-10 font-serif text-[24px] leading-snug font-normal;
+    @apply mt-10 font-display text-[24px] leading-snug;
   }
   & h4 {
     @apply mt-8 text-[17px] font-semibold;
@@ -75,7 +88,7 @@
     @apply text-muted;
   }
   & blockquote {
-    @apply rounded-r-lg border-l-4 border-accent bg-accent-soft px-5 py-4 text-[17px];
+    @apply border-l-2 border-accent bg-accent-soft px-5 py-4 text-[17px];
   }
   & blockquote > * + * {
     @apply mt-3;

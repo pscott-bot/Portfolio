@@ -120,22 +120,22 @@ export function AboutCards({
   return (
     <>
       {level === 1 ? (
-        <Title className="mb-10 font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">{title}</Title>
+        <Title className="mb-10 font-display text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.04em]">{title}</Title>
       ) : (
-        <Title className="mb-8 font-serif text-[clamp(30px,4vw,40px)] leading-tight tracking-[-0.01em]">{title}</Title>
+        <Title className="mb-8 font-display text-[clamp(30px,4vw,40px)] leading-tight tracking-[-0.04em]">{title}</Title>
       )}
-      {hero && <img src={hero} alt="" className="mb-12 aspect-[21/9] w-full rounded-xl object-cover" />}
+      {hero && <img src={hero} alt="" className="mb-12 aspect-[21/9] w-full object-cover" />}
       {groups.map((g) => (
         <section key={g.heading ?? 'cards'} className="mb-12 last:mb-0">
-          {g.heading && <GroupHeading className="mb-6 font-serif text-[26px] leading-tight">{g.heading}</GroupHeading>}
+          {g.heading && <GroupHeading className="mb-6 font-display text-[26px] leading-tight">{g.heading}</GroupHeading>}
           <ul className={`grid gap-6 ${wide ? '' : 'md:grid-cols-2'}`}>
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
               return (
-                <li key={c.title} className="flex flex-col overflow-hidden rounded-xl border border-rule bg-surface">
+                <li key={c.title} className="flex flex-col overflow-hidden border border-rule bg-surface">
                   <div className="p-5 pb-4 md:p-8 md:pb-5">
                     {kicker && <p className="text-xs font-semibold tracking-wide text-accent uppercase">{kicker}</p>}
-                    <CardTitle className="mt-1 font-serif text-[24px] leading-snug text-balance">{c.title}</CardTitle>
+                    <CardTitle className="mt-1 font-display text-[24px] leading-snug text-balance">{c.title}</CardTitle>
                   </div>
                   {c.video && (
                     <div className="px-5 md:px-8">
@@ -146,7 +146,7 @@ export function AboutCards({
                         allow="encrypted-media; picture-in-picture; fullscreen"
                         allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"
-                        className="aspect-video w-full rounded-lg border-0 bg-black"
+                        className="aspect-video w-full border-0 bg-black"
                       />
                     </div>
                   )}
@@ -158,7 +158,7 @@ export function AboutCards({
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[3/2] w-full rounded-lg object-cover"
+                        className="aspect-[3/2] w-full object-cover"
                       />
                     </div>
                   )}

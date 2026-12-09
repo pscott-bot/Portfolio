@@ -13,7 +13,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
         loop
         playsInline
         aria-label={alt || undefined}
-        className="w-full rounded-lg"
+        className="w-full"
       />
     )
   }
@@ -23,7 +23,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
         aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
         className="block w-full cursor-zoom-in"
       >
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-lg" />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className="mx-auto h-auto max-h-[80vh] w-auto max-w-full" />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="absolute inset-0 min-h-dvh bg-black/85 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -33,7 +33,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
             <Dialog.Close className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white hover:bg-white/20">
               Close
             </Dialog.Close>
-            <img src={src} alt={alt} className="max-h-[calc(100dvh-7rem)] w-auto max-w-full rounded-lg object-contain" />
+            <img src={src} alt={alt} className="max-h-[calc(100dvh-7rem)] w-auto max-w-full object-contain" />
           </Dialog.Popup>
         </Dialog.Viewport>
       </Dialog.Portal>

@@ -87,7 +87,7 @@ function MetricsTable({ metrics }: { metrics: Metric[] }) {
       <tbody>
         {metrics.map((m) => (
           <tr key={m.label} className="border-t border-rule last:border-b">
-            <th scope="row" className="w-[40%] py-4 pr-6 align-top font-serif text-[clamp(28px,3.5vw,40px)] leading-none font-normal">
+            <th scope="row" className="w-[40%] py-4 pr-6 align-top font-display text-[clamp(28px,3.5vw,40px)] leading-none">
               {m.value}
             </th>
             <td className="py-4 align-top text-[17px] text-muted">{m.label}</td>
@@ -109,7 +109,7 @@ function Section({ label, children, highlight = false }: { label: string; childr
         {label}
       </h2>
       <div
-        className={`max-w-[42rem] min-w-0 ${highlight ? 'rounded-lg border-l-4 border-accent bg-accent-soft/60 p-5 md:p-6 [&_.prose]:text-[17px]' : ''}`}
+        className={`max-w-[42rem] min-w-0 ${highlight ? 'border-l-2 border-accent bg-accent-soft/60 p-5 md:p-6 [&_.prose]:text-[17px]' : ''}`}
       >
         {children}
       </div>
@@ -133,7 +133,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           {study.client && (
             <p className="mb-3 text-sm font-semibold tracking-wide text-accent uppercase">{study.client}</p>
           )}
-          <h1 className="font-serif text-[clamp(36px,5.5vw,68px)] leading-[1.02] tracking-[-0.02em] text-balance">
+          <h1 className="font-display text-[clamp(36px,5.5vw,68px)] leading-[1.02] tracking-[-0.04em] text-balance">
             {feature?.name ?? study.headline}
           </h1>
           {feature ? (
@@ -200,7 +200,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           className="group block border-t border-ink pt-6 pb-4"
         >
           <p className="text-sm font-medium text-muted">Next case study</p>
-          <p className="mt-2 font-serif text-[clamp(28px,4vw,48px)] leading-tight group-hover:text-accent">
+          <p className="mt-2 font-display text-[clamp(28px,4vw,48px)] leading-tight group-hover:text-accent">
             {featured.find((f) => f.slug === next.slug)?.name ?? `${next.client ? `${next.client}: ` : ''}${next.headline}`} →
           </p>
         </a>

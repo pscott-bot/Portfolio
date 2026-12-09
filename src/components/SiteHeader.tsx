@@ -4,15 +4,15 @@ import { Container } from './Container'
 
 export function SiteHeader({ route }: { route: Route }) {
   const linkClass = (active: boolean) =>
-    `rounded-full px-2 py-1.5 text-[13px] font-medium sm:px-3 sm:text-sm transition-colors ${
-      active ? 'bg-ink text-paper' : 'text-ink hover:bg-black/5'
+    `label px-2 py-2 underline-offset-[6px] transition-colors sm:px-3 ${
+      active ? 'underline decoration-2' : 'text-ink hover:text-accent hover:underline'
     }`
   return (
-    <header className="sticky top-0 z-10 border-b border-rule bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-rule bg-paper/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <a href={href.home} className="leading-tight">
-          <span className="block font-serif text-[18px] whitespace-nowrap sm:text-[21px]">{site.name}</span>
-          <span className="hidden text-xs text-muted sm:block">{site.role}</span>
+          <span className="label block text-[13px]! font-semibold! whitespace-nowrap">{site.name}</span>
+          <span className="label hidden text-muted sm:block">{site.role}</span>
         </a>
         <nav aria-label="Main" className="flex items-center gap-0 sm:gap-1">
           <a href={href.workIndex} className={linkClass(route.name === 'work-index' || route.name === 'work')}>

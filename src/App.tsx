@@ -37,7 +37,7 @@ export default function App() {
   else
     page = (
       <Container className="py-24">
-        <h1 className="font-serif text-4xl">Page not found</h1>
+        <h1 className="font-display text-4xl">Page not found</h1>
         <p className="mt-4">
           <a href={href.home} className="text-accent underline">
             Back to all work

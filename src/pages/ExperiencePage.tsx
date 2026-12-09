@@ -29,7 +29,7 @@ function CaseStudyLinks({ m }: { m: Milestone }) {
 /** A photo from the site, else the organisation's logo, else its initials. */
 function EntryImage({ m, className }: { m: Milestone; className: string }) {
   // `className` sets the size, position and display (flex or hidden).
-  const box = `rounded-lg ${className}`
+  const box = ` ${className}`
   if (m.image) {
     return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} object-cover`} />
   }
@@ -47,7 +47,7 @@ function EntryImage({ m, className }: { m: Milestone; className: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`${box} items-center justify-center bg-accent-soft font-serif text-[20px] text-accent md:text-[30px]`}
+      className={`${box} items-center justify-center bg-accent-soft font-display text-[20px] text-accent md:text-[30px]`}
     >
       {initials(m)}
     </div>
@@ -70,10 +70,10 @@ function Entry({ m }: { m: Milestone }) {
           <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Current</span>
         )}
       </p>
-      <div className="mt-3 rounded-xl border border-rule bg-surface p-5 md:p-6">
+      <div className="mt-3 border border-rule bg-surface p-5 md:p-6">
         {/* Phones: no room beside the line, so at the top of the card. */}
         <EntryImage m={m} className="mb-4 flex size-16 md:hidden" />
-        <h2 className="font-serif text-[26px] leading-tight">{m.role}</h2>
+        <h2 className="font-display text-[26px] leading-tight">{m.role}</h2>
         <p className="mt-1 font-medium">
           {m.organisation}
           {[m.employment, m.location].filter(Boolean).map((x) => (
@@ -91,7 +91,7 @@ function Entry({ m }: { m: Milestone }) {
             alt={m.figure.alt}
             loading="lazy"
             decoding="async"
-            className="mt-5 h-auto w-full rounded-lg border border-rule bg-white"
+            className="mt-5 h-auto w-full border border-rule bg-white"
           />
         )}
         {m.highlights && (
@@ -112,7 +112,7 @@ export function ExperiencePage() {
     <Container className="pt-12 md:pt-16">
       <div className="mx-auto max-w-4xl">
         <header className="mb-12">
-          <h1 className="font-serif text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.02em]">Experience</h1>
+          <h1 className="font-display text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.04em]">Experience</h1>
           <p className="mt-3 text-muted">Work and education, starting with current roles.</p>
         </header>
         <ol aria-label="Work and education, current roles first" className="relative md:pl-40">

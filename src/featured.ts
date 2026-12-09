@@ -1,8 +1,8 @@
 /**
  * Homepage copy for the agency-style layout (see the design brief). Every line here is
  * taken from Piers' own content: the case studies in Notion, src/experience.ts (from
- * LinkedIn) and the Notion "How I work" page. Gaps are marked with `todo` and only show
- * on localhost.
+ * LinkedIn) and the Notion "How I work" page.
+ * Gaps are left out rather than filled.
  */
 
 export const hero = {
@@ -29,7 +29,6 @@ export function companyFromUrl(search = window.location.search): string | null {
 export interface Proof {
   label: string
   detail: string
-  todo?: string
 }
 
 export const proof: Proof[] = [
@@ -69,7 +68,6 @@ export interface Featured {
   result: string
   /** The case study's result metrics, shown as a table on its page. */
   metrics: Metric[]
-  todo?: string
 }
 
 /** Shown on the homepage in this order, and first in the full list. */
@@ -117,7 +115,6 @@ export const featured: Featured[] = [
     tension: 'A cautious bank needed proof that a UX-led redesign would work before committing to one.',
     result: "The homepage redesign launched publicly, and its strategy and principles are being used to redesign AIB's digital services.",
     metrics: [],
-    todo: 'No result metrics in the case study yet.',
   },
 ]
 
@@ -142,16 +139,13 @@ export const principles = [
   {
     title: 'Work with stakeholders, not for them.',
     text: 'I work closely with product, engineering and leadership to align on strategy, scope and intent.',
-    todo: 'Add a real example.',
   },
   {
     title: 'Design for the reasonable extreme.',
     text: 'I deliberately explore edge cases and boundary conditions to pressure-test concepts and avoid downstream failure.',
-    todo: 'Add a real example.',
   },
   {
     title: 'Test the risk, lead with the opportunity.',
     text: 'I use prototyping as a decision-making tool, validating critical assumptions before committing to build.',
-    todo: 'Add a real example.',
   },
 ]

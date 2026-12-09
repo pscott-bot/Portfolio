@@ -1,5 +1,4 @@
 import { Container } from "../components/Container";
-import { Todo } from "../components/Todo";
 import { site, work } from "../content";
 import { milestones } from "../experience";
 import { HiveField } from "../components/HiveField";
@@ -211,7 +210,6 @@ function SelectedWork() {
                   {f.result}
                 </p>
               </a>
-              {f.todo && <Todo className="mt-3">{f.todo}</Todo>}
             </li>
           ))}
         </ol>
@@ -263,7 +261,6 @@ function HowIWork() {
                 {p.title}
               </h3>
               <p className="mt-3 text-muted">{p.text}</p>
-              {p.todo && <Todo className="mt-3">{p.todo}</Todo>}
             </li>
           ))}
         </ol>

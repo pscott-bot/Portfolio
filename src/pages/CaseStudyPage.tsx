@@ -1,6 +1,5 @@
 import { Container } from '../components/Container'
 import { Markdown } from '../components/Markdown'
-import { Todo } from '../components/Todo'
 import type { CaseStudy } from '../content'
 import { work } from '../content'
 import { featured, type Metric } from '../featured'
@@ -136,10 +135,8 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           <h1 className="font-display text-[clamp(36px,5.5vw,68px)] leading-[1.02] tracking-[-0.04em] text-balance">
             {feature?.name ?? study.headline}
           </h1>
-          {feature ? (
+          {feature && (
             <p className="mt-6 max-w-3xl text-[clamp(20px,2.2vw,26px)] leading-snug">{feature.tension}</p>
-          ) : (
-            parsed && <Todo className="mt-6 max-w-3xl">Add a one-line tension for this case study.</Todo>
           )}
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-5 text-sm">
             {study.year && (
@@ -171,17 +168,10 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               let text = parsed.sections[key]
               const metrics = key === 'result' && feature?.metrics.length ? feature.metrics : null
               if (metrics) text = withoutMetrics(text)
-              if (!text && !metrics) {
-                return (
-                  <Section key={key} label={label}>
-                    <Todo>Add the {label.toLowerCase()} for this case study.</Todo>
-                  </Section>
-                )
-              }
+              if (!text && !metrics) return null
               return (
                 <Section key={key} label={label} highlight={key === 'constraints'}>
                   {metrics && <MetricsTable metrics={metrics} />}
-                  {key === 'result' && !metrics && <Todo className="mb-6">Add result metrics for the table.</Todo>}
                   {text && <Markdown>{text}</Markdown>}
                 </Section>
               )

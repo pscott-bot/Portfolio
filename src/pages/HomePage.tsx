@@ -243,6 +243,9 @@ function ContactSection() {
             LinkedIn<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
+        <p className="mt-16 text-sm text-ink/75 md:mt-24">
+          © {new Date().getFullYear()} {site.name}
+        </p>
       </Container>
     </section>
   );

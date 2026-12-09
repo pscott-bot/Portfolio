@@ -6,7 +6,7 @@
  */
 
 export const hero = {
-  line: 'Senior product designer for complex B2B workflows.',
+  line: 'Product, service and content design, grounded in research.',
   // From the HubSpot entry in src/experience.ts.
   support:
     "At HubSpot I design AI-powered B2B experiences for 5,000+ agency partners and internal sales teams, end to end from discovery to execution.",

@@ -60,7 +60,7 @@ export default function App() {
       </a>
       <SiteHeader route={route} />
       <main id="main" tabIndex={-1} className="outline-none">{page}</main>
-      <SiteFooter />
+      {route.name !== 'home' && <SiteFooter />}
     </>
   )
 }

@@ -3,20 +3,24 @@ import { href } from '../router'
 import { Container } from './Container'
 import { Icon } from './Icon'
 
+const YEAR = new Date().getFullYear()
+
 /**
- * Contact links, stuck to the bottom of the screen on every page. Contact is not in the
- * nav; this is how to reach Piers from anywhere.
+ * Copyright and contact links, stuck to the bottom of the screen on every page. Contact
+ * is not in the nav, and there's no footer: this bar does both jobs.
  */
 export function ContactBar() {
-  const link = 'inline-flex items-center gap-2 underline-offset-4 hover:text-accent hover:underline'
+  const link = 'inline-flex items-center gap-1.5 sm:gap-2 underline-offset-4 hover:text-accent hover:underline'
   return (
     <aside
       aria-label="Contact"
       className="sticky bottom-0 z-10 border-t border-rule bg-paper/90 pb-[env(safe-area-inset-bottom)] backdrop-blur print:hidden"
     >
-      <Container className="flex h-12 items-center justify-between gap-4 text-sm">
-        <p className="label text-muted max-sm:sr-only">Get in touch</p>
-        <p className="flex items-center gap-6 max-sm:w-full max-sm:justify-between">
+      <Container className="flex h-12 items-center justify-between gap-3 text-sm sm:gap-4">
+        <p className="whitespace-nowrap text-muted max-sm:text-xs max-[359px]:hidden">
+          © {YEAR} {site.name}
+        </p>
+        <p className="flex items-center gap-6 max-sm:gap-3 max-sm:text-[13px]">
           <a href={`mailto:${site.email}`} className={link}>
             <Icon name="mail" />
             Email

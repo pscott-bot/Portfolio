@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Container } from './components/Container'
-import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
 import { about, site, work, WORKING_WITH_ME } from './content'
 import { AboutPage } from './pages/AboutPage'
@@ -71,7 +70,6 @@ export default function App() {
       </a>
       <SiteHeader route={route} />
       <main id="main" tabIndex={-1} className="outline-none">{page}</main>
-      {route.name !== 'home' && <SiteFooter />}
       <ContactBar />
     </>
   )

@@ -1,6 +1,7 @@
 import { site, WORKING_WITH_ME } from '../content'
 import { href, type Route } from '../router'
 import { Container } from './Container'
+import { Icon } from './Icon'
 
 export function SiteHeader({ route }: { route: Route }) {
   const linkClass = (active: boolean) =>
@@ -16,8 +17,16 @@ export function SiteHeader({ route }: { route: Route }) {
         </a>
         {/* Below laptop width the nav is its own row under the name. */}
         <nav aria-label="Main" className="-mx-1 flex items-center gap-0 sm:gap-1 lg:mx-0">
-          <a href={href.home} className={linkClass(route.name === 'home')}>
-            Home
+          <a
+            href={href.home}
+            aria-label="Home"
+            aria-current={route.name === 'home' ? 'page' : undefined}
+            className={`${linkClass(route.name === 'home')} inline-flex items-center`}
+          >
+            {/* Text links get an underline when current; the icon gets a matching rule. */}
+            <span className={`border-b-2 pb-[3px] ${route.name === 'home' ? 'border-current' : 'border-transparent'}`}>
+              <Icon name="home" className="size-[18px] sm:size-5" />
+            </span>
           </a>
           <a href={href.workIndex} className={linkClass(route.name === 'work-index' || route.name === 'work')}>
             Work

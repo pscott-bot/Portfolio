@@ -80,8 +80,11 @@ function scrollTo(id: string) {
 }
 
 /** One logo per employer, from the Experience timeline (newest first). */
+/** Employers left out of the logo row (they stay on the Experience page). */
+const HIDDEN_EMPLOYER_LOGOS = new Set(['Enterprise Ireland'])
+
 const employers = milestones
-  .filter((m) => m.kind === 'work')
+  .filter((m) => m.kind === 'work' && !HIDDEN_EMPLOYER_LOGOS.has(m.organisation))
   .map((m) => ({ name: m.organisation, src: m.logo?.src ?? (m.image?.startsWith('logos/') ? m.image : undefined) }))
   .filter((e, i, all): e is { name: string; src: string } => !!e.src && all.findIndex((x) => x.name === e.name) === i)
 
@@ -126,6 +129,7 @@ function ProofSection() {
             </li>
           ))}
         </ul>
+        <EmployerLogos />
         <div className="mt-12 border-t border-rule pt-8">
           <h3 className="label text-muted">{clients.label}</h3>
           <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
@@ -157,7 +161,6 @@ function ProofSection() {
             Full experience
           </a>
         </p>
-        <EmployerLogos />
       </Container>
     </section>
   );

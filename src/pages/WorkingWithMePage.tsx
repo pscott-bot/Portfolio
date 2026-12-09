@@ -16,9 +16,17 @@ const HIDDEN_HEADINGS: Record<string, string[]> = {
 const withoutHeadings = (slug: string, body: string) =>
   (HIDDEN_HEADINGS[slug] ?? []).reduce((b, h) => b.replace(new RegExp(`^## ${h}\\s*$`, 'm'), ''), body)
 
+/** Card titles changed here rather than in Notion, so a fresh import keeps them. */
+const RENAMED_CARDS: Record<string, string> = {
+  'HubSpot’s largest LGBTQIA+': 'HubSpot’s largest LGBTQIA+ event',
+}
+
+const renameCards = (body: string) =>
+  Object.entries(RENAMED_CARDS).reduce((b, [from, to]) => b.replaceAll(`### ${from}\n`, `### ${to}\n`), body)
+
 const sections = WORKING_WITH_ME.map((slug) => about.find((p) => p.slug === slug))
   .filter((p) => p !== undefined)
-  .map((p) => ({ ...p, body: withoutHeadings(p.slug, p.body) }))
+  .map((p) => ({ ...p, body: renameCards(withoutHeadings(p.slug, p.body)) }))
 
 /** `section`: the slug of one of those pages (their old addresses), to scroll to it. */
 export function WorkingWithMePage({ section }: { section?: string }) {

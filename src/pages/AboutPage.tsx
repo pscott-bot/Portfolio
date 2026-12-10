@@ -40,7 +40,7 @@ export function AboutPage({ section }: { section?: string }) {
 
   return (
     <Container className="pt-12 md:pt-16">
-      <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">{aboutPiers.title}</h1>
+      <h1 className="page-title">{aboutPiers.title}</h1>
       {photo && (
         <img
           src={photo}
@@ -51,8 +51,8 @@ export function AboutPage({ section }: { section?: string }) {
       <div className="mt-12 max-w-[44rem]">
         <Markdown>{text}</Markdown>
       </div>
-      <section id="experience" aria-labelledby="experience-title" className="mt-20 scroll-mt-24 border-t border-rule pt-16">
-        <h2 id="experience-title" className="font-display text-[clamp(32px,4.5vw,52px)] leading-none tracking-[-0.04em]">
+      <section id="experience" aria-labelledby="experience-title" className="mt-20 scroll-mt-24 border-t border-ink pt-5">
+        <h2 id="experience-title" className="section-title">
           Experience
         </h2>
         <p className="mt-3 mb-12 text-muted">Work and education, starting with current roles.</p>

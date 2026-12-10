@@ -52,17 +52,17 @@ const { image, steps } = parse(page.body)
 export function HowIWorkPage() {
   return (
     <Container className="pt-12 md:pt-16">
-      <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">{page.title}</h1>
+      <h1 className="page-title">{page.title}</h1>
       {image && <img src={image} alt="" className="hex-image mt-10 aspect-[21/9] w-full object-cover" />}
-      <section aria-labelledby="principles" className="mt-16 md:mt-20">
-        <h2 id="principles" className="font-display text-[clamp(32px,4.5vw,52px)] leading-none tracking-[-0.04em]">
+      <section aria-labelledby="principles" className="mt-16 border-t border-ink pt-5 md:mt-20">
+        <h2 id="principles" className="section-title">
           Principles
         </h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {PRINCIPLES.map((p) => (
-            <li key={p.title} className="border border-rule bg-surface p-6 md:p-8">
-              <h3 className="font-display text-[24px] leading-snug">{p.title}</h3>
-              <ul className="hex-list mt-4 space-y-2 text-muted">
+            <li key={p.title} className="card">
+              <h3 className="card-title">{p.title}</h3>
+              <ul className="hex-list mt-4 space-y-2 pl-5 text-muted">
                 {p.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -79,7 +79,7 @@ export function HowIWorkPage() {
               {String(i + 1).padStart(2, '0')}
             </p>
             <div className="max-w-[44rem]">
-              <h2 className="font-display text-[clamp(28px,3.4vw,42px)] leading-[1.08]">{s.title}</h2>
+              <h2 className="subsection-title">{s.title}</h2>
               <Markdown className="mt-4 text-muted">{s.text}</Markdown>
             </div>
           </li>

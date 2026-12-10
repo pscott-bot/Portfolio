@@ -2,7 +2,8 @@ import { Container } from '../components/Container'
 import { Markdown } from '../components/Markdown'
 import type { CaseStudy } from '../content'
 import { work } from '../content'
-import { featured, type Metric } from '../featured'
+import { featured } from '../featured'
+import { MetricsTable } from '../components/MetricsTable'
 import { href } from '../router'
 
 type SectionKey = 'constraints' | 'situation' | 'task' | 'action' | 'result' | 'learnings'
@@ -73,30 +74,6 @@ function withoutMetrics(text: string) {
     .trim()
 }
 
-function MetricsTable({ metrics }: { metrics: Metric[] }) {
-  return (
-    <table className="mb-8 w-full border-collapse text-left">
-      <caption className="sr-only">Results in numbers</caption>
-      <thead className="sr-only">
-        <tr>
-          <th scope="col">Measure</th>
-          <th scope="col">What it means</th>
-        </tr>
-      </thead>
-      <tbody>
-        {metrics.map((m) => (
-          <tr key={m.label} className="border-t border-rule last:border-b">
-            <th scope="row" className="w-[40%] py-4 pr-6 align-top font-display text-[clamp(28px,3.5vw,40px)] leading-none">
-              {m.value}
-            </th>
-            <td className="py-4 align-top text-[17px] text-muted">{m.label}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )
-}
-
 function Section({ label, children, highlight = false }: { label: string; children: React.ReactNode; highlight?: boolean }) {
   const id = `section-${label.toLowerCase()}`
   return (
@@ -104,11 +81,11 @@ function Section({ label, children, highlight = false }: { label: string; childr
       aria-labelledby={id}
       className={`grid gap-4 border-t border-ink pt-5 pb-14 md:grid-cols-[12rem_1fr] md:gap-8`}
     >
-      <h2 id={id} className="text-sm font-semibold tracking-wide uppercase">
+      <h2 id={id} className="label">
         {label}
       </h2>
       <div
-        className={`max-w-[42rem] min-w-0 ${highlight ? 'border-l-2 border-accent bg-accent-soft/60 p-5 md:p-6 [&_.prose]:text-[17px]' : ''}`}
+        className={`max-w-[42rem] min-w-0 ${highlight ? 'callout [&_.prose]:text-[17px]' : ''}`}
       >
         {children}
       </div>
@@ -125,14 +102,14 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <article>
       <Container className="pt-12 md:pt-16">
-        <a href={href.workIndex} className="text-sm font-medium text-muted hover:text-ink">
+        <a href={href.workIndex} className="link-back">
           ← All work
         </a>
         <header className="mt-8 mb-12 max-w-5xl">
           {study.client && (
-            <p className="mb-3 text-sm font-semibold tracking-wide text-accent uppercase">{study.client}</p>
+            <p className="label mb-3 text-accent">{study.client}</p>
           )}
-          <h1 className="font-display text-[clamp(36px,5.5vw,68px)] leading-[1.02] tracking-[-0.04em] text-balance">
+          <h1 className="page-title">
             {feature?.name ?? study.headline}
           </h1>
           {feature && (
@@ -190,7 +167,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           className="group block border-t border-ink pt-6 pb-4"
         >
           <p className="text-sm font-medium text-muted">Next case study</p>
-          <p className="mt-2 font-display text-[clamp(28px,4vw,48px)] leading-tight group-hover:text-accent">
+          <p className="subsection-title mt-2 group-hover:text-accent">
             {featured.find((f) => f.slug === next.slug)?.name ?? `${next.client ? `${next.client}: ` : ''}${next.headline}`} →
           </p>
         </a>

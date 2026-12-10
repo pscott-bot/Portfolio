@@ -30,7 +30,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
         <Dialog.Viewport className="fixed inset-0 grid place-items-center p-4 md:p-10">
           <Dialog.Popup className="relative flex max-h-full max-w-full flex-col items-end gap-3 transition duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0">
             <Dialog.Title className="sr-only">{alt || 'Image'}</Dialog.Title>
-            <Dialog.Close className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white hover:bg-white/20">
+            <Dialog.Close className="chip bg-paper">
               Close
             </Dialog.Close>
             <img src={src} alt={alt} className="max-h-[calc(100dvh-7rem)] w-auto max-w-full object-contain" />

@@ -39,9 +39,9 @@ export function WorkingWithMePage({ section }: { section?: string }) {
 
   return (
     <Container className="pt-12 md:pt-16">
-      <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-none tracking-[-0.04em]">Working with me</h1>
+      <h1 className="page-title">Working with me</h1>
       {sections.map((p) => (
-        <section key={p.slug} id={p.slug} className="mt-16 scroll-mt-24 first-of-type:mt-12">
+        <section key={p.slug} id={p.slug} className="mt-16 scroll-mt-24 border-t border-ink pt-5 first-of-type:mt-12">
           <AboutCards title={p.title} body={p.body} level={2} hide={HIDDEN_CARDS[p.slug]} />
         </section>
       ))}

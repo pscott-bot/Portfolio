@@ -31,13 +31,25 @@ export interface Proof {
   detail: string
 }
 
+/**
+ * The skillset, under the banner. Drawn from the CV's skills and the case studies'
+ * results (Dublin City Council, AIB, Partner Matching, Partner Commissions).
+ */
 export const proof: Proof[] = [
-  { label: 'HubSpot', detail: 'Senior Product Designer, Partner Sales. 2021 to present.' },
   {
-    label: 'About a decade of agency work',
-    detail: 'Arekibo, Each & Other and Accenture Song, across public sector, financial services, FMCG and healthcare.',
+    label: 'Strategy',
+    detail:
+      "Discovery, planning and cross-functional alignment: from a five-year digital strategy for Dublin City Council to the principles AIB now uses to redesign its digital services.",
   },
-  { label: 'UX Design Institute', detail: 'Mentor to new and upskilling designers, 2019 to 2025.' },
+  {
+    label: 'Working at scale',
+    detail:
+      "Products for HubSpot's 5,000 partners and the sales teams who work with them, including Partner Matching: a 24x increase in usage on shared deals.",
+  },
+  {
+    label: 'Craft',
+    detail: 'Interaction, content and service design in Figma, with prototyping, design systems and usability testing.',
+  },
 ]
 
 export const clients = {
@@ -48,8 +60,9 @@ export const clients = {
    * box). `center` centres a small square logo in its cell.
    */
   logos: {
-    // Supplied by Piers (purple on white), converted to white on transparent like the others.
-    AIB: { src: 'logos/aib.png', center: true },
+    // Supplied by Piers (purple on white), converted to white on transparent like the others,
+    // then recomposed with "AIB" beside the mark rather than under it (aib.png is the original).
+    AIB: { src: 'logos/aib-horizontal.png' },
     'Dublin City Council': { src: 'logos/dublin-city-council.svg' },
     // Reversed: a white box with the letters cut out.
     NHS: { src: 'logos/nhs.svg' },
@@ -81,10 +94,20 @@ export const selectedWork = [
   'the-irish-parliament',
   'dublin-city-council-connecting-ireland-s-largest',
   'martell-designing-an-untouchable-experience-for-france',
+  'mater-hospital-supporting-patients-at-end-of',
 ]
 
 /** Card and case-study copy: a short name, the tension, the result and its metrics. */
 export const featured: Featured[] = [
+  {
+    // From the case study: the brief and its Results section. No metrics in the source.
+    slug: 'mater-hospital-supporting-patients-at-end-of',
+    name: 'Mater Hospital end-of-life care',
+    tension:
+      "The Mater's guidance on symptom control at the end of life was on the intranet, but poorly accessed and implemented day to day.",
+    result: "Handed to the Mater's Service Design team, who finalised it for use.",
+    metrics: [],
+  },
   {
     slug: 'enabling-partner-success-with-ai-co-pilots',
     name: 'PDM Workspace and AI Co-pilots',

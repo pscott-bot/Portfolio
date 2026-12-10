@@ -6,6 +6,7 @@ import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { CvPage } from './pages/CvPage'
+import { StyleguidePage } from './pages/StyleguidePage'
 import { HomePage } from './pages/HomePage'
 import { ContactBar } from './components/ContactBar'
 import { HowIWorkPage } from './pages/HowIWorkPage'
@@ -31,6 +32,7 @@ export default function App() {
   if (route.name === 'contact') title = `Contact · ${site.name}`
   if (route.name === 'cv') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
+  if (route.name === 'styleguide') title = `Styleguide · ${site.name}`
   useEffect(() => {
     document.title = title
   }, [title])
@@ -40,6 +42,7 @@ export default function App() {
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
   else if (route.name === 'cv') page = <CvPage />
+  else if (route.name === 'styleguide') page = <StyleguidePage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
   else if (isHowIWork) page = <HowIWorkPage />
   else if (isWorkingWithMe) page = <WorkingWithMePage section={aboutSlug} />
@@ -47,10 +50,10 @@ export default function App() {
   else
     page = (
       <Container className="py-24">
-        <h1 className="font-display text-4xl">Page not found</h1>
+        <h1 className="page-title">Page not found</h1>
         <p className="mt-4">
-          <a href={href.home} className="text-accent underline">
-            Back to all work
+          <a href={href.home} className="link-back">
+            ← Home
           </a>
         </p>
       </Container>

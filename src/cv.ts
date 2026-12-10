@@ -4,8 +4,14 @@
  * (missing full stops and words); otherwise as written. The CV page renders this, and
  * public/piers-scott-cv.pdf is printed from that page (`npm run cv-pdf`).
  */
+import type { Logo } from './components/LogoTile'
+
+/** An organisation's logo (from public/logos/), shown on the CV page but not in the PDF. */
+export type CvLogo = Logo
+
 export interface CvRole {
   organisation: string
+  logo?: CvLogo
   role: string
   years: string
   intro: string[]
@@ -14,6 +20,7 @@ export interface CvRole {
 
 export interface CvCourse {
   title: string
+  logo?: CvLogo
   detail?: string
   years: string
   text: string
@@ -24,12 +31,13 @@ export const cv = {
   title: 'Product Designer',
   location: 'Dublin, Ireland',
   summary:
-    'Piers is a Senior Product Designer, with 10+ years’ of experience designing B2B and B2C SaaS products for Irish, European and American organisations.',
+    'Piers is a Senior Product Designer, with 10+ years’ of experience designing B2B and B2C SaaS products for Irish, European and American organisations. He now designs AI-powered tools for HubSpot’s partners and sales teams.',
   portfolio: 'https://pscott-bot.github.io/Portfolio/',
 
   career: [
     {
       organisation: 'HubSpot',
+      logo: { src: 'logos/hubspot.svg' },
       role: 'Senior Product Designer',
       years: '2021 to present',
       intro: [
@@ -45,6 +53,7 @@ export const cv = {
     },
     {
       organisation: 'Rothco (Droga5/Accenture Dublin)',
+      logo: { src: 'logos/accenture.svg' },
       role: 'User Insights Lead',
       years: '2017 to 2021',
       intro: [
@@ -60,6 +69,7 @@ export const cv = {
     },
     {
       organisation: 'Each & Other',
+      logo: { src: 'logos/each-and-other.svg' },
       role: 'UX Designer',
       years: '2013 to 2017',
       intro: [
@@ -75,13 +85,29 @@ export const cv = {
 
   academic: [
     {
+      title: 'The National College of Art and Design, Ireland, Professional Certificate in AI for Design',
+      logo: { src: 'logos/ncad.webp' },
+      detail: 'First (1:1)',
+      years: '2026',
+      text: 'In 2026, I completed a professional certificate in AI for Design, covering the practical, exploratory and ethical integration of AI into the design process. Graduated with a First (1:1).',
+    },
+    {
+      title: 'The National College of Art and Design, Ireland, Professional Diploma in Service Design',
+      logo: { src: 'logos/ncad.webp' },
+      detail: 'First (1:1)',
+      years: '2023 to 2024',
+      text: 'In 2023, I continued my professional education by undertaking a professional diploma in Service Design. For my thesis project I initiated a national mentorship for laid-off tech talent with the community organisation Grow Remote, supporting 100+ laid-off tech workers and leading to 2 hires. Graduated with a First (1:1).',
+    },
+    {
       title: 'Dublin City University, M.Sc. in Journalism',
+      logo: { src: 'logos/dcu.webp' },
       detail: 'First (1:1)',
       years: '2009 to 2010',
       text: 'For my post-graduate studies, I undertook a Masters in Journalism from DCU, where I specialised in digital and social journalism, with a focus on integrating user-generated content in the reporting process.',
     },
     {
       title: 'Dublin City University, B.Sc. in Multimedia',
+      logo: { src: 'logos/dcu.webp' },
       detail: 'First (1:1)',
       years: '2005 to 2009',
       text: 'For my undergraduate studies I focused on digital media creation, production and editing, focusing on website design and development with an interest in user behaviour.',
@@ -91,19 +117,15 @@ export const cv = {
   professional: [
     {
       title: 'Shift Nudge, Advanced Interface Design & Visual Systems',
+      logo: { src: 'logos/shift-nudge.png', dark: true },
       years: '2026',
       text: 'I am currently taking the Shift Nudge course in systematic interface design, focusing on scalable aesthetics, accessibility-first colour systems, and advanced typographic hierarchies for complex B2B SaaS products.',
     },
     {
       title: 'Center Centre, UX & Design in an AI World: Strategic Fundamentals',
+      logo: { src: 'logos/center-centre.png' },
       years: '2025',
       text: 'I completed a professional cert in Product Design and AI led by Jared Spool.',
-    },
-    {
-      title: 'The National College of Art and Design, Ireland, Professional Diploma in Service Design',
-      detail: 'First (1:1)',
-      years: '2023 to 2024',
-      text: 'In 2023, I continued my professional education by undertaking a professional diploma in Service Design. For my thesis project I initiated a national mentorship for laid-off tech talent with the community organisation Grow Remote, supporting 100+ laid-off tech workers and leading to 2 hires. Graduated with a First (1:1).',
     },
   ] satisfies CvCourse[],
 
@@ -111,6 +133,11 @@ export const cv = {
     {
       name: 'Design',
       items: 'Figma, FigJam, prototyping, design systems, interaction design, UI patterns, service blueprinting, content strategy, technical writing, content review, agile methodologies',
+    },
+    {
+      name: 'AI',
+      items:
+        'Designing AI-powered products (partner matching, AI co-pilots), and the practical, exploratory and ethical integration of AI into the design process',
     },
     { name: 'Strategy', items: 'Project planning, cross-functional alignment, data analysis' },
     {

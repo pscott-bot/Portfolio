@@ -89,6 +89,17 @@ function parseCards(body: string): Parsed {
 }
 
 /**
+ * Screenshots, slides and posters: shown whole at their own shape, since cropping them to
+ * 3:2 cuts off text at the edges. Photos are still cropped to 3:2 so the cards line up.
+ */
+const UNCROPPED_IMAGES = new Set([
+  'media/piers-as-a-colleague/image.webp', // "Voice of the Customer" slide
+  'media/talks-and-speeches/screenshot-2024-11-08-at-11-37.webp', // presentation slide
+  'media/talks-and-speeches/content-designers-ireland-panel-discussion.webp', // video-call grid
+  'media/talks-and-speeches/idi-design-talk-series.webp', // event poster
+])
+
+/**
  * An About page as cards: kicker (year or step), title, then image, then description.
  * `level` 1 makes it a page of its own (cards in two columns); 2 makes it a section within
  * another page (cards full width, one per row).
@@ -154,7 +165,7 @@ export function AboutCards({
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="hex-image aspect-[3/2] w-full object-cover"
+                        className={`hex-image w-full ${UNCROPPED_IMAGES.has(c.image) ? 'h-auto' : 'aspect-[3/2] object-cover'}`}
                       />
                     </div>
                   )}

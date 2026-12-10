@@ -175,7 +175,7 @@ function ProofSection() {
         </div>
         <p className="mt-8">
           <a
-            href={href.experience}
+            href={href.cv}
             className="link-more"
           >
             Full experience <span aria-hidden="true">→</span>

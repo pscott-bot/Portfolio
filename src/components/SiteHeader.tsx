@@ -12,12 +12,8 @@ function links(route: Route) {
     { label: 'Home', href: href.home, icon: true, active: route.name === 'home' },
     { label: 'Work', href: href.workIndex, active: route.name === 'work-index' || route.name === 'work' },
     { label: 'How I work', href: href.about('how-i-work'), active: about === 'how-i-work' },
-    { label: 'Working with me', href: href.workingWithMe, active: workingWithMe },
-    {
-      label: 'About',
-      href: href.about('about-piers'),
-      active: (about !== undefined && about !== 'how-i-work' && !workingWithMe) || route.name === 'experience',
-    },
+    // Working with me is part of About.
+    { label: 'About', href: href.about('about-piers'), active: (about !== undefined && about !== 'how-i-work') || workingWithMe },
   ]
 }
 

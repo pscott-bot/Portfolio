@@ -52,7 +52,7 @@ export const cv = {
       ],
     },
     {
-      organisation: 'Rothco (Droga5/Accenture Dublin)',
+      organisation: 'Rothco/Accenture Interactive',
       logo: { src: 'logos/accenture.svg' },
       role: 'User Insights Lead',
       years: '2017 to 2021',

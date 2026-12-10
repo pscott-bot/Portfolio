@@ -92,7 +92,8 @@
   letter-spacing: -0.035em;
   font-size: 24px;
   line-height: 1.3;
-  text-wrap: balance;
+  /* Fill each line before wrapping (balance broke longer titles near the middle); pretty only avoids a lone last word. */
+  text-wrap: pretty;
 }
 @utility callout {
   @apply border-l-2 border-accent bg-accent-soft px-5 py-4 md:px-6 md:py-5;

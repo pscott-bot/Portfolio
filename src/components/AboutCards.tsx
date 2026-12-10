@@ -94,10 +94,33 @@ function parseCards(body: string): Parsed {
  */
 const UNCROPPED_IMAGES = new Set([
   'media/piers-as-a-colleague/image.webp', // "Voice of the Customer" slide
-  'media/talks-and-speeches/screenshot-2024-11-08-at-11-37.webp', // presentation slide
   'media/talks-and-speeches/content-designers-ireland-panel-discussion.webp', // video-call grid
+  'media/talks-and-speeches/screenshot-2024-11-08-at-11-37.webp', // its crop: the room video
   'media/talks-and-speeches/idi-design-talk-series.webp', // event poster
 ])
+
+/**
+ * Images cropped to another shape than 3:2 (and, where set, to one side), so the two images
+ * in each row of cards are the same height. If cards are reordered, recheck the pairs.
+ */
+const IMAGE_CROP: Record<string, string> = {
+  // Matches the "Voice of the Customer" slide beside it (1800×1028).
+  'media/piers-as-a-colleague/20240507-144455.webp': 'aspect-[1800/1028]',
+  // Matches the presentation video beside it (436×244), cutting from the bottom.
+  'media/talks-and-speeches/product-summit-fireside.webp': 'aspect-[436/244] object-top',
+  // Matches the DublinUX video-call grid beside it (800×500).
+  'media/talks-and-speeches/hubspot-ai.webp': 'aspect-[800/500]',
+  // Matches the IDI poster beside it (800×450).
+  'media/talks-and-speeches/c8d41fd9-fbe4-4c3e-aaf2-92303cd53ab9.webp': 'aspect-[800/450]',
+}
+
+/**
+ * Images swapped for a crop of themselves. The presentation recording shows the slide, a video
+ * of the room and the transcript: the crop is the video on the right, Piers presenting.
+ */
+const IMAGE_SRC: Record<string, string> = {
+  'media/talks-and-speeches/screenshot-2024-11-08-at-11-37.webp': 'media/talks-and-speeches/presentation-video.jpg',
+}
 
 /**
  * An About page as cards: kicker (year or step), title, then image, then description.
@@ -141,9 +164,15 @@ export function AboutCards({
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
               return (
-                <li key={c.title} className="card flex flex-col">
-                  {kicker && <p className="label text-accent">{kicker}</p>}
-                  <CardTitle className={`card-title ${kicker ? 'mt-1' : ''}`}>{c.title}</CardTitle>
+                // Two columns up: each card's heading, media and text sit in rows shared with the
+                // card beside it (subgrid), so images and text start level even when one
+                // title wraps to more lines than the other.
+                <li key={c.title} className="card flex flex-col md:row-span-3 md:grid md:grid-rows-subgrid md:gap-0">
+                  <div>
+                    {kicker && <p className="label text-accent">{kicker}</p>}
+                    <CardTitle className={`card-title ${kicker ? 'mt-1' : ''}`}>{c.title}</CardTitle>
+                  </div>
+                  <div>
                   {c.video && (
                     <div className="mt-5">
                       <iframe
@@ -161,14 +190,16 @@ export function AboutCards({
                     // Inset from the card's edges, with the text below.
                     <div className="mt-5">
                       <img
-                        src={c.image}
+                        src={IMAGE_SRC[c.image] ?? c.image}
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className={`hex-image w-full ${UNCROPPED_IMAGES.has(c.image) ? 'h-auto' : 'aspect-[3/2] object-cover'}`}
+                        className={`hex-image w-full ${UNCROPPED_IMAGES.has(c.image) ? 'h-auto' : `${IMAGE_CROP[c.image] ?? 'aspect-[3/2]'} object-cover`}`}
                       />
                     </div>
                   )}
+                  </div>
+                  <div>
                   {c.description && (
                     <Markdown
                       className="mt-4 max-w-none! leading-relaxed [&>*+*]:mt-3"
@@ -176,6 +207,7 @@ export function AboutCards({
                       {c.description}
                     </Markdown>
                   )}
+                  </div>
                 </li>
               )
             })}

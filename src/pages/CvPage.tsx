@@ -3,17 +3,56 @@ import { site } from '../content'
 import { cv, CV_PDF, type CvCourse, type CvLogo } from '../cv'
 import { Icon } from '../components/Icon'
 import { LogoTile } from '../components/LogoTile'
+import { TimelineNode } from '../components/TimelineNode'
 
 /**
- * The organisation's logo (or initials): in the margin left of the card where there's room,
- * else at the top of the card. Screen only: left out of the PDF.
+ * Entries as a timeline, in the same structure as the Experience timeline: a line with a
+ * node per entry, the logo in a column left of the line, the dates above each card. On
+ * phones the logo moves to the top of the card. The PDF leaves out the line, nodes, logos
+ * and the dates above the card (each card carries its own dates in print).
  */
-function Logo({ logo, name }: { logo?: CvLogo; name: string }) {
+function CvTimeline({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <>
-      <LogoTile logo={logo} name={name} className="absolute top-0 -left-20 hidden lg:flex print:hidden" />
-      <LogoTile logo={logo} name={name} className="mb-4 flex lg:hidden print:hidden" />
-    </>
+    <ol aria-label={label} className="relative mt-8 md:pl-40 print:mt-0 print:pl-0">
+      <span
+        aria-hidden="true"
+        className="absolute top-2 bottom-2 left-[17px] w-0.5 bg-rule md:left-[calc(10rem+17px)] print:hidden"
+      />
+      {children}
+    </ol>
+  )
+}
+
+function CvEntry({
+  kind,
+  logo,
+  name,
+  years,
+  printGap,
+  children,
+}: {
+  kind: 'work' | 'education'
+  logo?: CvLogo
+  name: string
+  years: string
+  /** The space above the entry in the PDF (and, for short entries, keeping it on one page), as before the timeline. */
+  printGap: string
+  children: React.ReactNode
+}) {
+  return (
+    <li className={`relative pb-12 pl-14 last:pb-0 md:pl-16 print:p-0 ${printGap}`}>
+      <TimelineNode kind={kind} className="top-0 left-0 print:hidden" />
+      <LogoTile logo={logo} name={name} size="lg" className="absolute top-0 -left-40 hidden md:flex print:hidden" />
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm print:hidden">
+        <span className="font-semibold">{years.charAt(0).toUpperCase() + years.slice(1)}</span>
+        <span className="text-muted">{kind === 'work' ? 'Work' : 'Education'}</span>
+        {/to present$/.test(years) && <span className="badge">Current</span>}
+      </p>
+      <div className="card mt-3 print:mt-0">
+        <LogoTile logo={logo} name={name} className="mb-4 flex md:hidden print:hidden" />
+        {children}
+      </div>
+    </li>
   )
 }
 
@@ -28,15 +67,16 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Course({ c }: { c: CvCourse }) {
   return (
-    <div className="card relative mt-6 break-inside-avoid print:static">
-      <Logo logo={c.logo} name={c.title.split(',')[0]!} />
+    <CvEntry kind="education" logo={c.logo} name={c.title.split(',')[0]!} years={c.years} printGap="print:mt-6 break-inside-avoid">
       <h3 className="card-title print:text-xl">{c.title}</h3>
-      <p className="label mt-1 text-muted">
+      {/* The grade on screen (the dates are above the card); grade and dates in the PDF. */}
+      {c.detail && <p className="label mt-1 text-muted print:hidden">{c.detail}</p>}
+      <p className="label mt-1 hidden text-muted print:block">
         {c.detail ? `${c.detail}, ` : ''}
         {c.years}
       </p>
       <p className="mt-3 text-muted print:mt-2">{c.text}</p>
-    </div>
+    </CvEntry>
   )
 }
 
@@ -44,7 +84,8 @@ function Course({ c }: { c: CvCourse }) {
 export function CvPage() {
   return (
     <Container className="cv pt-12 pb-20 md:pt-16 print:p-0">
-      <div className="mx-auto max-w-[46rem]">
+      {/* Wide enough for the timeline's logo column; the PDF keeps its narrower measure. */}
+      <div className="mx-auto max-w-4xl print:max-w-[46rem]">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="page-title print:text-[40px] print:leading-none">
@@ -87,13 +128,13 @@ export function CvPage() {
         </dl>
 
         <Section title="Experience">
+          <CvTimeline label="Experience, current role first">
           {cv.career.map((r) => (
-            <div key={r.organisation} className="card relative mt-8 print:static">
-              <Logo logo={r.logo} name={r.organisation} />
+            <CvEntry key={r.organisation} kind="work" logo={r.logo} name={r.organisation} years={r.years} printGap="print:mt-8">
               <h3 className="card-title print:text-2xl">
                 {r.organisation}, {r.role}
               </h3>
-              <p className="label mt-1 text-muted">{r.years}</p>
+              <p className="label mt-1 hidden text-muted print:block">{r.years}</p>
               {r.intro.map((t) => (
                 <p key={t} className="mt-3 text-muted">
                   {t}
@@ -104,20 +145,25 @@ export function CvPage() {
                   <li key={h}>{h}</li>
                 ))}
               </ul>
-            </div>
+            </CvEntry>
           ))}
+          </CvTimeline>
         </Section>
 
         <Section title="Academic education">
-          {cv.academic.map((c) => (
-            <Course key={c.title} c={c} />
-          ))}
+          <CvTimeline label="Academic education, most recent first">
+            {cv.academic.map((c) => (
+              <Course key={c.title} c={c} />
+            ))}
+          </CvTimeline>
         </Section>
 
         <Section title="Recent professional education">
-          {cv.professional.map((c) => (
-            <Course key={c.title} c={c} />
-          ))}
+          <CvTimeline label="Recent professional education, most recent first">
+            {cv.professional.map((c) => (
+              <Course key={c.title} c={c} />
+            ))}
+          </CvTimeline>
         </Section>
 
         <Section title="Skills">

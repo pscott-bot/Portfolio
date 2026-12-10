@@ -10,7 +10,6 @@ import { StyleguidePage } from './pages/StyleguidePage'
 import { HomePage } from './pages/HomePage'
 import { ContactBar } from './components/ContactBar'
 import { HowIWorkPage } from './pages/HowIWorkPage'
-import { WorkingWithMePage } from './pages/WorkingWithMePage'
 import { WorkIndexPage } from './pages/WorkIndexPage'
 import { href, useRoute } from './router'
 
@@ -18,19 +17,19 @@ export default function App() {
   const route = useRoute()
   const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
   // Old About addresses: How I work is its own page; Piers as a colleague and Talks &
-  // Speeches are sections of Working with me; About Piers is About.
+  // Speeches (and the old Working with me page) are sections of About; About Piers is About.
   const aboutSlug = route.name === 'about' && about.some((p) => p.slug === route.slug) ? route.slug : undefined
   const isWorkingWithMe = route.name === 'working-with-me' || (aboutSlug !== undefined && WORKING_WITH_ME.includes(aboutSlug))
   const isHowIWork = aboutSlug === 'how-i-work'
-  const isAbout = (aboutSlug !== undefined && !isWorkingWithMe && !isHowIWork) || route.name === 'experience'
+  const isAbout = aboutSlug !== undefined && !isWorkingWithMe && !isHowIWork
 
   let title = `${site.name} · Product Design Portfolio`
   if (study) title = `${study.client ?? study.headline} · ${site.name}`
-  if (isAbout) title = `About · ${site.name}`
+  if (isAbout || isWorkingWithMe) title = `About · ${site.name}`
   if (isHowIWork) title = `How I work · ${site.name}`
-  if (isWorkingWithMe) title = `Working with me · ${site.name}`
   if (route.name === 'contact') title = `Contact · ${site.name}`
-  if (route.name === 'cv') title = `CV · ${site.name}`
+  // The old Experience address shows the CV, where the history now is.
+  if (route.name === 'cv' || route.name === 'experience') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
   if (route.name === 'styleguide') title = `Styleguide · ${site.name}`
   useEffect(() => {
@@ -41,12 +40,13 @@ export default function App() {
   if (route.name === 'home') page = <HomePage />
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
-  else if (route.name === 'cv') page = <CvPage />
+  else if (route.name === 'cv' || route.name === 'experience') page = <CvPage />
   else if (route.name === 'styleguide') page = <StyleguidePage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />
   else if (isHowIWork) page = <HowIWorkPage />
-  else if (isWorkingWithMe) page = <WorkingWithMePage section={aboutSlug} />
-  else if (isAbout) page = <AboutPage section={route.name === 'experience' ? 'experience' : undefined} />
+  // The old Working with me page opens About at its first section.
+  else if (isWorkingWithMe) page = <AboutPage section={aboutSlug ?? WORKING_WITH_ME[0]} />
+  else if (isAbout) page = <AboutPage />
   else
     page = (
       <Container className="py-24">

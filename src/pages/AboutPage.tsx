@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import { Container } from '../components/Container'
 import { Markdown } from '../components/Markdown'
-import { Timeline } from '../components/Timeline'
+import { WorkingWithMeSections, workingWithMeSections } from '../components/WorkingWithMeSections'
 import { about } from '../content'
+import { href, jumpTo } from '../router'
 
 const IMAGE = /^!\[[^\]]*\]\(([^)]+)\)\s*$/m
 
@@ -24,23 +25,40 @@ function splitAboutPiers(body: string) {
 
 const { photo, text } = splitAboutPiers(aboutPiers.body)
 
+/** The intro in two columns: the story, then "Core Competencies" onwards. */
+const COLUMN_2 = '**Core Competencies:**'
+/** A title for column 1, styled like "Core Competencies:" (a bold first line). */
+const COLUMN_1_TITLE = '**Background:**'
+const [intro, competencies] = text.includes(COLUMN_2)
+  ? [`${COLUMN_1_TITLE}\n\n${text.slice(0, text.indexOf(COLUMN_2)).trim()}`, text.slice(text.indexOf(COLUMN_2))]
+  : [text, '']
+
 /**
- * About: Piers' intro and photo, then his work and education history. "Piers as a
- * colleague" and "Talks & Speeches" are on Working with me.
+ * About: jump links to its sections, Piers' intro and photo, then the Working with me
+ * sections ("Piers as a colleague", "Talks & Speeches"). His work and education history is
+ * on the CV page (the Experience timeline that was here is hidden; components/Timeline.tsx
+ * still has it).
  *
- * `section`: "experience" to scroll to the history (the old Experience page's address).
+ * `section`: the slug of a Working with me section, to scroll to it (their old addresses).
  */
 export function AboutPage({ section }: { section?: string }) {
   useEffect(() => {
-    if (section !== 'experience') return
+    if (!section) return
     // Wait a frame: the router scrolls to the top on every route change, after this runs.
-    const frame = requestAnimationFrame(() => document.getElementById('experience')?.scrollIntoView())
+    const frame = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView())
     return () => cancelAnimationFrame(frame)
   }, [section])
 
   return (
-    <Container className="pt-12 md:pt-16">
+    <Container className="pt-12 pb-20 md:pt-16">
       <h1 className="page-title">{aboutPiers.title}</h1>
+      <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
+        {workingWithMeSections.map((s) => (
+          <a key={s.slug} href={href.about(s.slug)} onClick={jumpTo(s.slug)} className="chip">
+            {s.title}
+          </a>
+        ))}
+      </nav>
       {photo && (
         <img
           src={photo}
@@ -48,18 +66,11 @@ export function AboutPage({ section }: { section?: string }) {
           className="hex-image mt-10 aspect-[21/9] w-full object-cover"
         />
       )}
-      <div className="mt-12 max-w-[44rem]">
-        <Markdown>{text}</Markdown>
+      <div className="mt-12 grid gap-x-16 gap-y-8 md:grid-cols-2">
+        <Markdown>{intro}</Markdown>
+        {competencies && <Markdown>{competencies}</Markdown>}
       </div>
-      <section id="experience" aria-labelledby="experience-title" className="mt-20 scroll-mt-24 border-t border-ink pt-5">
-        <h2 id="experience-title" className="section-title">
-          Experience
-        </h2>
-        <p className="mt-3 mb-12 text-muted">Work and education, starting with current roles.</p>
-        <div className="max-w-4xl">
-          <Timeline />
-        </div>
-      </section>
+      <WorkingWithMeSections />
     </Container>
   )
 }

@@ -5,7 +5,7 @@ import { LogoTile } from '../components/LogoTile'
 import { Markdown } from '../components/Markdown'
 import { MetricsTable } from '../components/MetricsTable'
 import { TimelineNode } from '../components/TimelineNode'
-import { href } from '../router'
+import { href, jumpTo } from '../router'
 
 /**
  * Every pattern used on the site, live, from the site's own classes (src/index.css) and
@@ -138,7 +138,7 @@ const GROUPS: Group[] = [
           </>
         ),
         use: 'A point on the timeline: filled with a briefcase for work, outlined with a cap for education.',
-        usedOn: 'About timeline.',
+        usedOn: 'CV timeline.',
       },
     ],
   },
@@ -166,7 +166,7 @@ const GROUPS: Group[] = [
           </div>
         ),
         use: 'An item with its own content: a role, a principle, a story. In order: media, kicker, title, meta, body, list, footer. Each part is optional.',
-        usedOn: 'About timeline, About and Working with me cards, How I work, CV.',
+        usedOn: 'CV timeline, About cards, How I work, CV.',
         avoid: 'Boxes inside boxes, and cards for one-line items (use ruled rows).',
       },
       {
@@ -194,7 +194,7 @@ const GROUPS: Group[] = [
           </>
         ),
         use: 'An organisation beside its entry: a white tile, a dark one for logos drawn in white, or initials where there’s no logo.',
-        usedOn: 'About timeline, CV.',
+        usedOn: 'CV timeline.',
       },
       {
         name: 'Badge',
@@ -487,7 +487,7 @@ const GROUPS: Group[] = [
           </>
         ),
         use: 'Small choices: filters (filled when selected) and short lists of related links.',
-        usedOn: 'Work page filters, case-study links on the About timeline.',
+        usedOn: 'Work page filters, About and Styleguide section jumps, dialog close.',
         avoid: 'A single main action: use a button.',
       },
     ],
@@ -548,7 +548,7 @@ const GROUPS: Group[] = [
           </Markdown>
         ),
         use: 'Long-form text: headings, paragraphs, lists, quotes, tables and images.',
-        usedOn: 'Case studies, About, How I work, Working with me.',
+        usedOn: 'Case studies, About, How I work.',
       },
     ],
   },
@@ -559,14 +559,6 @@ const NAV = [
   { id: 'type', title: 'Type' },
   ...GROUPS.map((g) => ({ id: g.id, title: g.title })),
 ]
-
-/** Jump to a section without touching the hash, which drives the routes. */
-function jump(id: string) {
-  return (e: React.MouseEvent) => {
-    e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-}
 
 function GroupHead({ id, title, intro }: { id: string; title: string; intro: string }) {
   return (
@@ -615,7 +607,7 @@ export function StyleguidePage() {
       </p>
       <nav aria-label="Styleguide sections" className="mt-8 flex flex-wrap gap-2">
         {NAV.map((n) => (
-          <a key={n.id} href={href.styleguide} onClick={jump(n.id)} className="chip">
+          <a key={n.id} href={href.styleguide} onClick={jumpTo(n.id)} className="chip">
             {n.title}
           </a>
         ))}

@@ -45,6 +45,17 @@ export function useRoute(): Route {
   return parseRoute(hash)
 }
 
+/**
+ * A click handler that scrolls to a section on the page, for in-page jump links. It leaves
+ * the hash alone, since the hash drives the routes.
+ */
+export function jumpTo(id: string) {
+  return (e: { preventDefault(): void }) => {
+    e.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
 export const href = {
   home: '#/',
   workIndex: '#/work',

@@ -6,6 +6,8 @@
  * Dates are "YYYY-MM". Education only has years, so those entries are marked
  * `yearsOnly` and use September–June as an approximate academic year.
  */
+import type { Logo } from './components/LogoTile'
+
 export interface Milestone {
   kind: 'work' | 'education'
   start: string
@@ -25,7 +27,7 @@ export interface Milestone {
   /** A photo, shown beside the entry instead of a logo. Only where there's no logo. */
   image?: string
   /** The organisation's logo (from public/logos/). Without a logo or photo, initials. */
-  logo?: { src: string; /** For logos drawn in white. */ dark?: boolean }
+  logo?: Logo
   /** An image inside the card, after the summary. */
   figure?: { src: string; alt: string }
 }
@@ -67,17 +69,6 @@ const items: Milestone[] = [
     summary:
       'Supported hundreds of new and upskilling designers with UX research and design fundamentals, helping them move beyond screens toward systems thinking and confident design rationale.',
     caseStudies: ['ux-design-institute-product-design-and-content'],
-  },
-  {
-    kind: 'work',
-    start: '2017-04',
-    end: '2018-08',
-    organisation: 'Accenture Song',
-    logo: { src: 'logos/accenture.svg' },
-    role: 'Lead UX Designer and Content Strategist',
-    location: 'Dublin',
-    summary:
-      "Helped build Rothco's Strategic Design department, driving digital product strategy and user research for global brands.",
   },
   {
     kind: 'work',
@@ -290,9 +281,9 @@ export function duration(m: Milestone): string | null {
 }
 
 /** "Dublin City University" → "DCU"; names already in capitals (NCAD) stay as they are. */
-export function initials(m: Milestone): string {
-  if (/^[A-Z]{2,5}$/.test(m.organisation)) return m.organisation
-  const words = m.organisation.split(/\s+/).filter((w) => /^[A-Z]/.test(w))
+export function initials(name: string): string {
+  if (/^[A-Z]{2,5}$/.test(name)) return name
+  const words = name.split(/\s+/).filter((w) => /^[A-Z]/.test(w))
   return words
     .slice(0, 3)
     .map((w) => w[0])

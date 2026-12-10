@@ -19,7 +19,7 @@ function SectionHead({ id, title }: { id: string; title: string }) {
     <div className="mb-10 border-t border-ink pt-5 md:mb-14">
       <h2
         id={id}
-        className="font-display text-[clamp(34px,5vw,64px)] leading-[1] tracking-[-0.04em]"
+        className="section-title"
       >
         {title}
       </h2>
@@ -33,7 +33,7 @@ function Hero() {
     <section className="shimmer mb-20 md:mb-28">
       <HiveField />
       <Container className="relative pt-16 pb-20 md:pt-28 md:pb-32">
-        <h1 className="max-w-5xl font-display text-[clamp(46px,8vw,116px)] leading-[0.95] tracking-[-0.04em] text-balance">
+        <h1 className="hero-title max-w-5xl">
           {company ? hero.greeting(company) : hero.line}
         </h1>
         <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-ink/85 md:mt-10 md:text-[21px]">
@@ -43,13 +43,13 @@ function Hero() {
           <a
             href="#selected-work"
             onClick={scrollTo("selected-work")}
-            className="underline underline-offset-4 hover:text-accent"
+            className="link-more"
           >
-            See selected work
+            See selected work <span aria-hidden="true">↓</span>
           </a>
           <a
             href={href.cv}
-            className="hex-button inline-flex items-center gap-2 bg-ink py-3 text-paper transition-colors hover:bg-accent"
+            className="btn-primary"
           >
             <Icon name="description" />
             View or download my CV
@@ -84,6 +84,27 @@ const employers = milestones
   // Logos not on the Experience timeline, placed after a given employer.
   .flatMap((e) => [e, ...EXTRA_EMPLOYER_LOGOS.filter((x) => x.after === e.name)])
 
+/**
+ * Optical nudges, as a share of each logo's own height. The logos are centred by their
+ * boxes, but a mark above or below a wordmark pulls the wordmark off centre (Accenture's
+ * ">" sits above it, Workday's arc above, The Sociable's speech marks below). Measured
+ * from where each logo's ink actually sits; negative moves it up.
+ */
+const OPTICAL_NUDGE: Record<string, number> = {
+  // Where I have worked
+  'Accenture Song': -22,
+  Workday: -6,
+  'The Sociable': 12,
+  // Selected clients: Dublin City Council's crest sits high, AIB's and Revolut's weight low.
+  'Dublin City Council': 6,
+  AIB: -5,
+  Revolut: -7,
+}
+
+/** The nudge as an inline style, for logos that need one. */
+const nudge = (name: string) =>
+  OPTICAL_NUDGE[name] ? { transform: `translateY(${OPTICAL_NUDGE[name]}%)` } : undefined
+
 function EmployerLogos() {
   return (
     <div className="mt-12 border-t border-rule pt-8">
@@ -98,6 +119,7 @@ function EmployerLogos() {
               loading="lazy"
               decoding="async"
               className="max-h-full max-w-[150px] object-contain opacity-80 brightness-0 invert"
+              style={nudge(e.name)}
             />
           </li>
         ))}
@@ -111,17 +133,16 @@ function ProofSection() {
     <section aria-labelledby="proof-heading" className="pb-20 md:pb-28">
       <Container>
         <h2 id="proof-heading" className="sr-only">
-          Experience at a glance
+          Skills and experience
         </h2>
-        <ul className="grid border-t border-rule md:grid-cols-3">
+        {/* The skillset: three fact columns, ruled apart. */}
+        <ul className="grid md:grid-cols-3">
           {proof.map((p) => (
             <li
               key={p.label}
               className="border-b border-rule py-6 md:border-r md:border-b-0 md:px-6 md:first:pl-0 md:last:border-r-0"
             >
-              <p className="font-display text-[26px] leading-tight">
-                {p.label}
-              </p>
+              <p className="font-display text-[26px] leading-tight">{p.label}</p>
               <p className="mt-2 text-muted">{p.detail}</p>
             </li>
           ))}
@@ -129,7 +150,8 @@ function ProofSection() {
         <EmployerLogos />
         <div className="mt-12 border-t border-rule pt-8">
           <h3 className="label text-muted">{clients.label}</h3>
-          <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+          {/* One row on wide screens, spaced so the gaps between logos are equal; a grid below that. */}
+          <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between">
             {clients.names.map((name) => {
               const logo = clients.logos[name];
               return (
@@ -141,6 +163,7 @@ function ProofSection() {
                       loading="lazy"
                       decoding="async"
                       className={`max-h-full max-w-[140px] object-contain ${logo.colour ? "" : "opacity-80 brightness-0 invert"}`}
+                      style={nudge(name)}
                     />
                   ) : (
                     <span className="font-display text-[19px]">{name}</span>
@@ -153,9 +176,9 @@ function ProofSection() {
         <p className="mt-8">
           <a
             href={href.experience}
-            className="font-medium underline underline-offset-4 hover:text-accent"
+            className="link-more"
           >
-            Full experience
+            Full experience <span aria-hidden="true">→</span>
           </a>
         </p>
       </Container>
@@ -182,7 +205,7 @@ function SelectedWork() {
           {items.map(({ study, ...f }) => (
             <li key={f.slug}>
               <a href={href.work(f.slug)} className="group block">
-                <div className="hex-image aspect-[4/3] overflow-hidden bg-rule/40">
+                <div className="hex-image aspect-[4/3] overflow-hidden bg-rule/50">
                   {study!.cover && (
                     <img
                       src={study!.cover}
@@ -196,7 +219,7 @@ function SelectedWork() {
                 <p className="label mt-5 text-muted">
                   {study!.client ?? study!.year ?? ""}
                 </p>
-                <h3 className="mt-1 font-display text-[clamp(26px,3vw,34px)] leading-tight underline-offset-[5px] group-hover:text-accent group-hover:underline">
+                <h3 className="mt-1 font-display text-[clamp(26px,3vw,34px)] leading-tight card-link-title">
                   {f.name}
                 </h3>
                 <p className="mt-3 text-[17px] leading-relaxed">{f.tension}</p>
@@ -210,9 +233,9 @@ function SelectedWork() {
         <p className="mt-14">
           <a
             href={href.workIndex}
-            className="text-[19px] font-medium underline underline-offset-4 hover:text-accent"
+            className="link-more"
           >
-            All {work.length} case studies
+            All {work.length} case studies <span aria-hidden="true">→</span>
           </a>
         </p>
       </Container>

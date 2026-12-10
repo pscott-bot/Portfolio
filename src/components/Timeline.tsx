@@ -1,6 +1,7 @@
 import { TimelineNode } from './TimelineNode'
 import { work } from '../content'
-import { duration, initials, milestones, period, type Milestone } from '../experience'
+import { duration, milestones, period, type Milestone } from '../experience'
+import { LogoTile } from './LogoTile'
 import { href } from '../router'
 
 function CaseStudyLinks({ m }: { m: Milestone }) {
@@ -8,13 +9,13 @@ function CaseStudyLinks({ m }: { m: Milestone }) {
   if (related.length === 0) return null
   return (
     <div className="mt-5 border-t border-rule pt-4">
-      <p className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Case studies</p>
+      <p className="label mb-2 text-muted">Case studies</p>
       <ul className="flex flex-wrap gap-2">
         {related.map((w) => (
           <li key={w.slug}>
             <a
               href={href.work(w.slug)}
-              className="inline-block rounded-full border border-rule px-3 py-1 text-sm hover:border-accent hover:text-accent"
+              className="chip"
             >
               {w.client ?? w.headline}
             </a>
@@ -26,31 +27,13 @@ function CaseStudyLinks({ m }: { m: Milestone }) {
 }
 
 /** A photo from the site, else the organisation's logo, else its initials. */
-function EntryImage({ m, className }: { m: Milestone; className: string }) {
-  // `className` sets the size, position and display (flex or hidden).
-  const box = ` ${className}`
+function EntryImage({ m, size, className }: { m: Milestone; size: 'sm' | 'lg'; className: string }) {
+  // `className` sets the position and display (flex or hidden).
   if (m.image) {
-    return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} hex-image object-cover`} />
+    const box = size === 'lg' ? 'size-32' : 'size-14'
+    return <img src={m.image} alt="" loading="lazy" decoding="async" className={`${box} ${className} hex-image object-cover`} />
   }
-  if (m.logo) {
-    return (
-      <img
-        src={m.logo.src}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className={`${box} border border-rule object-contain p-2 md:p-4 ${m.logo.dark ? 'bg-[#0a0714]' : 'bg-white'}`}
-      />
-    )
-  }
-  return (
-    <div
-      aria-hidden="true"
-      className={`${box} items-center justify-center bg-accent-soft font-display text-[20px] text-accent md:text-[30px]`}
-    >
-      {initials(m)}
-    </div>
-  )
+  return <LogoTile logo={m.logo} name={m.organisation} size={size} className={className} />
 }
 
 function Entry({ m }: { m: Milestone }) {
@@ -58,7 +41,7 @@ function Entry({ m }: { m: Milestone }) {
     <li className="relative pb-12 pl-14 last:pb-0 md:pl-16">
       <TimelineNode kind={m.kind} className="top-0 left-0" />
       {/* Wider screens: in the column left of the timeline line. */}
-      <EntryImage m={m} className="absolute top-0 -left-40 hidden size-32 md:flex" />
+      <EntryImage m={m} size="lg" className="absolute top-0 -left-40 hidden md:flex" />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm">
         <span>
           <span className="font-semibold">{period(m)}</span>
@@ -66,13 +49,13 @@ function Entry({ m }: { m: Milestone }) {
         </span>
         <span className="text-muted">{m.kind === 'work' ? 'Work' : 'Education'}</span>
         {m.end === null && (
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Current</span>
+          <span className="badge">Current</span>
         )}
       </p>
-      <div className="mt-3 border border-rule bg-surface p-5 md:p-6">
+      <div className="card mt-3">
         {/* Phones: no room beside the line, so at the top of the card. */}
-        <EntryImage m={m} className="mb-4 flex size-16 md:hidden" />
-        <h2 className="font-display text-[26px] leading-tight">{m.role}</h2>
+        <EntryImage m={m} size="sm" className="mb-4 flex md:hidden" />
+        <h2 className="card-title">{m.role}</h2>
         <p className="mt-1 font-medium">
           {m.organisation}
           {[m.employment, m.location].filter(Boolean).map((x) => (
@@ -94,7 +77,7 @@ function Entry({ m }: { m: Milestone }) {
           />
         )}
         {m.highlights && (
-          <ul className="mt-4 max-w-[40rem] hex-list space-y-1.5 pl-5 text-[16px]">
+          <ul className="mt-4 max-w-[40rem] hex-list space-y-2 pl-5">
             {m.highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}

@@ -118,9 +118,9 @@ export function AboutCards({
   return (
     <>
       {level === 1 ? (
-        <Title className="mb-10 font-display text-[clamp(36px,5vw,58px)] leading-[1.05] tracking-[-0.04em]">{title}</Title>
+        <Title className="page-title mb-10">{title}</Title>
       ) : (
-        <Title className="mb-8 font-display text-[clamp(30px,4vw,40px)] leading-tight tracking-[-0.04em]">{title}</Title>
+        <Title className="section-title mb-8">{title}</Title>
       )}
       {hero && <img src={hero} alt="" className="hex-image mb-12 aspect-[21/9] w-full object-cover" />}
       {groups.map((g) => (
@@ -130,13 +130,11 @@ export function AboutCards({
             {g.cards.map((c) => {
               const kicker = numbered ? `Step ${c.n}` : c.year
               return (
-                <li key={c.title} className="flex flex-col overflow-hidden border border-rule bg-surface">
-                  <div className="p-5 pb-4 md:p-8 md:pb-5">
-                    {kicker && <p className="text-xs font-semibold tracking-wide text-accent uppercase">{kicker}</p>}
-                    <CardTitle className="mt-1 font-display text-[24px] leading-snug text-balance">{c.title}</CardTitle>
-                  </div>
+                <li key={c.title} className="card flex flex-col">
+                  {kicker && <p className="label text-accent">{kicker}</p>}
+                  <CardTitle className={`card-title ${kicker ? 'mt-1' : ''}`}>{c.title}</CardTitle>
                   {c.video && (
-                    <div className="px-5 md:px-8">
+                    <div className="mt-5">
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${c.video}`}
                         title={`${c.title}, on YouTube`}
@@ -150,7 +148,7 @@ export function AboutCards({
                   )}
                   {c.image && !c.video && (
                     // Inset from the card's edges, with the text below.
-                    <div className="px-5 md:px-8">
+                    <div className="mt-5">
                       <img
                         src={c.image}
                         alt=""
@@ -162,7 +160,7 @@ export function AboutCards({
                   )}
                   {c.description && (
                     <Markdown
-                      className={`max-w-none! p-5 text-[16px] leading-relaxed md:p-8 [&>*+*]:mt-3 ${c.image || c.video ? 'pt-5 md:pt-6' : 'pt-0 md:pt-0'}`}
+                      className="mt-4 max-w-none! leading-relaxed [&>*+*]:mt-3"
                     >
                       {c.description}
                     </Markdown>

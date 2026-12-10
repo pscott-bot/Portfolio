@@ -1,7 +1,21 @@
 import { Container } from '../components/Container'
 import { site } from '../content'
-import { cv, CV_PDF, type CvCourse } from '../cv'
+import { cv, CV_PDF, type CvCourse, type CvLogo } from '../cv'
 import { Icon } from '../components/Icon'
+import { LogoTile } from '../components/LogoTile'
+
+/**
+ * The organisation's logo (or initials): in the margin left of the card where there's room,
+ * else at the top of the card. Screen only: left out of the PDF.
+ */
+function Logo({ logo, name }: { logo?: CvLogo; name: string }) {
+  return (
+    <>
+      <LogoTile logo={logo} name={name} className="absolute top-0 -left-20 hidden lg:flex print:hidden" />
+      <LogoTile logo={logo} name={name} className="mb-4 flex lg:hidden print:hidden" />
+    </>
+  )
+}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -14,13 +28,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Course({ c }: { c: CvCourse }) {
   return (
-    <div className="mt-6 break-inside-avoid">
-      <h3 className="font-display text-xl leading-snug">{c.title}</h3>
+    <div className="card relative mt-6 break-inside-avoid print:static">
+      <Logo logo={c.logo} name={c.title.split(',')[0]!} />
+      <h3 className="card-title print:text-xl">{c.title}</h3>
       <p className="label mt-1 text-muted">
         {c.detail ? `${c.detail}, ` : ''}
         {c.years}
       </p>
-      <p className="mt-2 text-muted">{c.text}</p>
+      <p className="mt-3 text-muted print:mt-2">{c.text}</p>
     </div>
   )
 }
@@ -32,7 +47,7 @@ export function CvPage() {
       <div className="mx-auto max-w-[46rem]">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-[clamp(40px,6vw,64px)] leading-none tracking-[-0.04em] print:text-[40px]">
+            <h1 className="page-title print:text-[40px] print:leading-none">
               {cv.name}
             </h1>
             <p className="mt-3 font-display text-xl text-muted">{cv.title}</p>
@@ -40,7 +55,7 @@ export function CvPage() {
           <a
             href={CV_PDF}
             download="Piers Scott - Product Designer - CV.pdf"
-            className="hex-button hex-button-outline label inline-flex items-center gap-2 self-start py-3 transition-colors sm:self-auto print:hidden"
+            className="btn-secondary self-start sm:self-auto print:hidden"
           >
             <Icon name="picture_as_pdf" />
             Download PDF
@@ -53,19 +68,19 @@ export function CvPage() {
           <dd>{cv.location}</dd>
           <dt className="text-muted">Portfolio</dt>
           <dd>
-            <a href={cv.portfolio} className="underline underline-offset-4 hover:text-accent">
+            <a href={cv.portfolio} className="link">
               {cv.portfolio.replace(/^https:\/\//, '').replace(/\/$/, '')}
             </a>
           </dd>
           <dt className="text-muted">Email</dt>
           <dd>
-            <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-accent">
+            <a href={`mailto:${site.email}`} className="link">
               {site.email}
             </a>
           </dd>
           <dt className="text-muted">LinkedIn</dt>
           <dd>
-            <a href={site.linkedin} className="underline underline-offset-4 hover:text-accent">
+            <a href={site.linkedin} className="link">
               {site.linkedin.replace(/^https:\/\/www\./, '').replace(/\/$/, '')}
             </a>
           </dd>
@@ -73,8 +88,9 @@ export function CvPage() {
 
         <Section title="Experience">
           {cv.career.map((r) => (
-            <div key={r.organisation} className="mt-8">
-              <h3 className="font-display text-2xl leading-snug">
+            <div key={r.organisation} className="card relative mt-8 print:static">
+              <Logo logo={r.logo} name={r.organisation} />
+              <h3 className="card-title print:text-2xl">
                 {r.organisation}, {r.role}
               </h3>
               <p className="label mt-1 text-muted">{r.years}</p>
@@ -83,7 +99,7 @@ export function CvPage() {
                   {t}
                 </p>
               ))}
-              <ul className="hex-list mt-4 space-y-3">
+              <ul className="hex-list mt-4 space-y-2 pl-5 print:space-y-3 print:pl-0">
                 {r.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}

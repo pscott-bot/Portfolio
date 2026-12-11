@@ -6,6 +6,7 @@ import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { CvPage } from './pages/CvPage'
+import { ExperimentsPage } from './pages/ExperimentsPage'
 import { StyleguidePage } from './pages/StyleguidePage'
 import { HomePage } from './pages/HomePage'
 import { ContactBar } from './components/ContactBar'
@@ -31,6 +32,7 @@ export default function App() {
   // The old Experience address shows the CV, where the history now is.
   if (route.name === 'cv' || route.name === 'experience') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
+  if (route.name === 'experiments') title = `Experiments · ${site.name}`
   if (route.name === 'styleguide') title = `Styleguide · ${site.name}`
   useEffect(() => {
     document.title = title
@@ -40,6 +42,7 @@ export default function App() {
   if (route.name === 'home') page = <HomePage />
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
+  else if (route.name === 'experiments') page = <ExperimentsPage />
   else if (route.name === 'cv' || route.name === 'experience') page = <CvPage />
   else if (route.name === 'styleguide') page = <StyleguidePage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />

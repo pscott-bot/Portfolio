@@ -14,6 +14,7 @@ function links(route: Route) {
     { label: 'How I work', href: href.about('how-i-work'), active: about === 'how-i-work' },
     // Working with me is part of About.
     { label: 'About', href: href.about('about-piers'), active: (about !== undefined && about !== 'how-i-work') || workingWithMe },
+    { label: 'Experiments', href: href.experiments, active: route.name === 'experiments' },
   ]
 }
 

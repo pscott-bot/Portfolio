@@ -336,7 +336,7 @@ const GROUPS: Group[] = [
         block: true,
         example: (
           <p className="text-muted">
-            Images on their own line in a case study become wide media blocks, and open full screen when clicked.
+            A single image in a case study is the width of the text; images placed one after another become a two-column grid of tiles. Both open full screen when clicked.
           </p>
         ),
         use: 'Pictures in case studies and Notion text.',

@@ -18,10 +18,16 @@ const ORDER: { key: SectionKey; label: string }[] = [
   { key: 'learnings', label: 'Learnings' },
 ]
 
-/** Notion headings and the template section they belong to. "Context" adds to the situation. */
+/**
+ * Notion headings that start a template section. These name the section itself (or say the
+ * same thing), so the heading is dropped: the section's label replaces it. "Context" adds to
+ * the situation.
+ */
 const NAMES: Record<string, SectionKey> = {
   situation: 'situation',
   context: 'situation',
+  'project overview': 'situation',
+  overview: 'situation',
   task: 'task',
   constraint: 'constraints',
   constraints: 'constraints',
@@ -29,18 +35,42 @@ const NAMES: Record<string, SectionKey> = {
   actions: 'action',
   result: 'result',
   results: 'result',
+  outcome: 'result',
   learning: 'learnings',
   learnings: 'learnings',
   'key learnings': 'learnings',
 }
 
+/**
+ * Notion headings from the older case study template, and their STAR section. These start
+ * the section but keep their heading, as a subheading, since they say more than the label.
+ * The wording is Piers' own: nothing is rewritten, only placed.
+ */
+const ALIASES: Record<string, SectionKey> = {
+  'key facts': 'situation',
+  'lockdown/shutdown': 'situation',
+  'my role': 'task',
+  'design process': 'action',
+  design: 'action',
+  'research phase': 'action',
+  'research process': 'action',
+  findings: 'action',
+  'key insight': 'action',
+  'understanding dublin': 'action',
+  'emergency support': 'action',
+  'recent work': 'action',
+  'the core engine: strategic tab management': 'action',
+  'five year strategy': 'result',
+  'what i learned creating and maintaining this app': 'learnings',
+}
+
 /** "## Situation", "**Task**", "## **Context**": a section heading on a line of its own. */
-const HEADING = /^(#{1,4}\s+)?(\*\*)?\s*([A-Za-z ]+?)\s*:?\s*(\*\*)?\s*$/
+const HEADING = /^(#{1,4}\s+)?(\*\*)?\s*([A-Za-z][A-Za-z /,:'’&-]*?)\s*:?\s*(\*\*)?\s*$/
 
 /**
- * Splits a Notion case study into the template's sections. Returns null when the case
- * study doesn't follow the Situation, Task, Action, Result structure, so it keeps the
- * plain layout.
+ * Splits a Notion case study into the template's sections (Situation, Task, Action, Result,
+ * with Constraints and Learnings). Text before the first section heading is the intro; text
+ * under a heading the template doesn't know stays in the section it follows.
  */
 function parseSections(body: string) {
   const intro: string[] = []
@@ -49,15 +79,21 @@ function parseSections(body: string) {
   for (const line of body.split('\n')) {
     const m = HEADING.exec(line.trim())
     const isHeading = m && (m[1] || (m[2] && m[4]))
-    const key = isHeading ? NAMES[m[3]!.toLowerCase()] : undefined
+    const name = isHeading ? m[3]!.toLowerCase().replace(/[’]/g, "'").trim() : ''
+    const key = name ? NAMES[name] : undefined
+    const alias = name && !key ? ALIASES[name] : undefined
     if (key) {
       current = sections[key] ??= []
       continue
     }
+    if (alias) {
+      current = sections[alias] ??= []
+      // Kept as a subheading, without the trailing colon.
+      current.push('', `### ${m![3]!.trim()}`, '')
+      continue
+    }
     current.push(line)
   }
-  const star = (['situation', 'task', 'action', 'result'] as const).filter((k) => sections[k]).length
-  if (star < 3) return null
   const text = (lines: string[] | undefined) => (lines ?? []).join('\n').trim()
   return {
     intro: text(intro),
@@ -74,6 +110,12 @@ function withoutMetrics(text: string) {
     .trim()
 }
 
+/**
+ * The width of the case study text (intro and sections alike), about 85 characters a line.
+ * The text inside fills it: `.prose` has its own narrower default, lifted here.
+ */
+const TEXT_MEASURE = 'max-w-[48rem] [&_.prose]:max-w-none!'
+
 function Section({ label, children, highlight = false }: { label: string; children: React.ReactNode; highlight?: boolean }) {
   const id = `section-${label.toLowerCase()}`
   return (
@@ -85,11 +127,23 @@ function Section({ label, children, highlight = false }: { label: string; childr
         {label}
       </h2>
       <div
-        className={`max-w-[42rem] min-w-0 ${highlight ? 'callout [&_.prose]:text-[17px]' : ''}`}
+        className={`${TEXT_MEASURE} min-w-0 ${highlight ? 'callout [&_.prose]:text-[17px]' : ''}`}
       >
         {children}
       </div>
     </section>
+  )
+}
+
+/**
+ * Body text without a section label: in the same column as the sections' text, so every
+ * paragraph, list and image on the page starts at the same left edge.
+ */
+function TextColumn({ className = '', children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className={`md:grid md:grid-cols-[12rem_1fr] md:gap-8 ${className}`}>
+      <div className={`${TEXT_MEASURE} min-w-0 md:col-start-2`}>{children}</div>
+    </div>
   )
 }
 
@@ -105,7 +159,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <a href={href.workIndex} className="link-back">
           ← All work
         </a>
-        <header className="mt-8 mb-12 max-w-5xl">
+        <header className="mt-8 mb-12">
           {study.client && (
             <p className="label mb-3 text-accent">{study.client}</p>
           )}
@@ -113,7 +167,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
             {feature?.name ?? study.headline}
           </h1>
           {feature && (
-            <p className="mt-6 max-w-3xl text-[clamp(20px,2.2vw,26px)] leading-snug">{feature.tension}</p>
+            <p className="mt-6 max-w-5xl text-[clamp(20px,2.2vw,26px)] leading-snug">{feature.tension}</p>
           )}
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-5 text-sm">
             {study.year && (
@@ -129,36 +183,28 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               </div>
             )}
           </dl>
-          {!parsed && study.overview && (
-            <p className="mt-8 max-w-3xl text-[21px] leading-relaxed text-muted">{study.overview}</p>
+          {!feature && study.overview && (
+            <p className="mt-8 max-w-5xl text-[21px] leading-relaxed text-muted">{study.overview}</p>
           )}
         </header>
 
-        {parsed ? (
-          <>
-            {parsed.intro && (
-              <div className="mb-16 max-w-4xl">
-                <Markdown className="max-w-none!">{parsed.intro}</Markdown>
-              </div>
-            )}
-            {ORDER.map(({ key, label }) => {
-              let text = parsed.sections[key]
-              const metrics = key === 'result' && feature?.metrics.length ? feature.metrics : null
-              if (metrics) text = withoutMetrics(text)
-              if (!text && !metrics) return null
-              return (
-                <Section key={key} label={label} highlight={key === 'constraints'}>
-                  {metrics && <MetricsTable metrics={metrics} />}
-                  {text && <Markdown>{text}</Markdown>}
-                </Section>
-              )
-            })}
-          </>
-        ) : (
-          <div className="mx-auto max-w-[42rem]">
-            <Markdown>{study.body}</Markdown>
-          </div>
-        )}
+          {parsed.intro && (
+            <TextColumn className="mb-16">
+              <Markdown>{parsed.intro}</Markdown>
+            </TextColumn>
+          )}
+          {ORDER.map(({ key, label }) => {
+            let text = parsed.sections[key]
+            const metrics = key === 'result' && feature?.metrics.length ? feature.metrics : null
+            if (metrics) text = withoutMetrics(text)
+            if (!text && !metrics) return null
+            return (
+              <Section key={key} label={label} highlight={key === 'constraints'}>
+                {metrics && <MetricsTable metrics={metrics} />}
+                {text && <Markdown>{text}</Markdown>}
+              </Section>
+            )
+          })}
       </Container>
 
       <Container className="mt-12">

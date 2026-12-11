@@ -3,7 +3,12 @@ import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { work } from '../content'
 
-function Media({ src, alt }: { src: string; alt: string }) {
+/**
+ * An image (or looping video) that opens full size when clicked. `thumb`: a uniform tile for
+ * the image grid, cropped from the top so screenshots keep their headers; the full image is
+ * one click away.
+ */
+function Media({ src, alt, thumb = false }: { src: string; alt: string; thumb?: boolean }) {
   if (src.endsWith('.mp4')) {
     return (
       <video
@@ -13,7 +18,7 @@ function Media({ src, alt }: { src: string; alt: string }) {
         loop
         playsInline
         aria-label={alt || undefined}
-        className="w-full"
+        className={thumb ? 'hex-image aspect-[4/3] w-full object-cover object-top' : 'w-full'}
       />
     )
   }
@@ -23,7 +28,17 @@ function Media({ src, alt }: { src: string; alt: string }) {
         aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
         className="block w-full cursor-zoom-in"
       >
-        <img src={src} alt={alt} loading="lazy" decoding="async" className="hex-image mx-auto h-auto max-h-[80vh] w-auto max-w-full" />
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className={
+            thumb
+              ? 'hex-image aspect-[4/3] w-full bg-white/5 object-cover object-top transition-opacity hover:opacity-85'
+              : 'hex-image mx-auto h-auto max-h-[80vh] w-auto max-w-full'
+          }
+        />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="absolute inset-0 min-h-dvh bg-black/85 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -41,11 +56,53 @@ function Media({ src, alt }: { src: string; alt: string }) {
   )
 }
 
+/** A line holding only an image. */
+const IMAGE_LINE = /^!\[[^\]]*\]\([^)]+\)[ \t]*$/
+
+/**
+ * Images placed one after another (blank lines between them, no text) join into one
+ * paragraph, which renders as an image grid. Single images are left alone.
+ */
+function groupImages(markdown: string) {
+  const out: string[] = []
+  let run: string[] = []
+  const flush = () => {
+    if (run.length) out.push(run.join('\n'), '')
+    run = []
+  }
+  for (const line of markdown.split('\n')) {
+    if (IMAGE_LINE.test(line.trim())) run.push(line.trim())
+    else if (line.trim() === '' && run.length) continue
+    else {
+      flush()
+      out.push(line)
+    }
+  }
+  flush()
+  return out.join('\n')
+}
+
 const components: Components = {
-  // A paragraph holding only an image becomes a wide media block.
   p({ node, children }) {
-    const only = node?.children.length === 1 ? node.children[0] : undefined
-    if (only?.type === 'element' && only.tagName === 'img') return <div className="media">{children}</div>
+    const elements = (node?.children ?? []).filter((c) => c.type === 'element')
+    const onlyImages =
+      elements.length > 0 &&
+      elements.every((c) => c.tagName === 'img') &&
+      (node?.children ?? []).every((c) => c.type === 'element' || (c.type === 'text' && !c.value.trim()))
+    // One image: as wide as the text, in line with it.
+    if (onlyImages && elements.length === 1) return <div className="media">{children}</div>
+    // Several in a row: a grid of tiles, each opening full size.
+    if (onlyImages) {
+      return (
+        <div className="media-grid">
+          {elements.map((img, i) => {
+            const src = String(img.properties?.src ?? '')
+            const alt = String(img.properties?.alt ?? '')
+            return <Media key={`${src}-${i}`} src={src} alt={alt} thumb />
+          })}
+        </div>
+      )
+    }
     return <p>{children}</p>
   },
   img({ src, alt }) {
@@ -77,7 +134,7 @@ export function Markdown({ children, className = '' }: { children: string; class
   return (
     <div className={`prose ${className}`}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {children}
+        {groupImages(children)}
       </ReactMarkdown>
     </div>
   )

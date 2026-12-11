@@ -43,6 +43,16 @@ const COVERS: Record<string, string> = {
     'media/delivering-24x-increase-in-product-adoption-in/0-0-ai-partner-matching-landing-2.webp',
 }
 
+/** Images left out of a case study's text, by slug. The cover and thumbnails are unaffected. */
+const HIDDEN_IMAGES: Record<string, string[]> = {
+  'delivering-24x-increase-in-product-adoption-in': [
+    'media/delivering-24x-increase-in-product-adoption-in/2026-03-02-19-40-46.webp',
+  ],
+}
+
+const withoutImages = (slug: string, body: string) =>
+  (HIDDEN_IMAGES[slug] ?? []).reduce((b, src) => b.replace(new RegExp(`^!\\[[^\\]]*\\]\\(${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)[ \\t]*\\n?`, 'm'), ''), body)
+
 /** Notion tags left off the site: not on cards, case studies or the filter. */
 const HIDDEN_TAGS = ['Mentor']
 
@@ -58,6 +68,7 @@ export const work: CaseStudy[] = all
     toCaseStudy({
       ...p,
       cover: COVERS[p.slug] ?? p.cover,
+      body: withoutImages(p.slug, p.body),
       categories: p.categories.filter((c) => !HIDDEN_TAGS.includes(c)),
     }),
   )

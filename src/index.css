@@ -178,7 +178,8 @@
   font-size: clamp(40px, 6vw, 72px);
   line-height: 1.02;
   letter-spacing: -0.04em;
-  text-wrap: balance;
+  /* Fill each line before wrapping (balance broke long titles early); pretty avoids a lone last word. */
+  text-wrap: pretty;
 }
 @utility section-title {
   font-family: var(--font-display);
@@ -250,9 +251,15 @@
   & hr {
     @apply my-12 border-rule;
   }
+  /* A single image: the width of the text, so its edges line up with the paragraphs. */
   & figure,
   & .media {
-    @apply my-10 md:-mx-16 lg:-mx-32;
+    @apply my-10;
+  }
+  /* Images placed one after another: two columns of tiles, the width of the text like single
+     images. Each opens full size. */
+  & .media-grid {
+    @apply my-10 grid grid-cols-2 gap-3 md:gap-4;
   }
   & .table-wrap {
     @apply overflow-x-auto;

@@ -105,26 +105,68 @@ const OPTICAL_NUDGE: Record<string, number> = {
 const nudge = (name: string) =>
   OPTICAL_NUDGE[name] ? { transform: `translateY(${OPTICAL_NUDGE[name]}%)` } : undefined
 
-function EmployerLogos() {
+/** Where I have worked: its own section, straight after the banner, one logo per employer. */
+function EmployersSection() {
   return (
-    <div className="mt-12 border-t border-rule pt-8">
-      <h3 className="label text-muted">Where I have worked</h3>
-      {/* Wraps like a grid of fifths (thirds, halves), with a short last row centred. */}
-      <ul className="mt-8 flex flex-wrap justify-center gap-y-10">
-        {employers.map((e) => (
-          <li key={e.name} className="flex h-12 w-1/2 items-center pr-10 sm:w-1/3 lg:w-1/5">
-            <img
-              src={e.src}
-              alt={e.name}
-              loading="lazy"
-              decoding="async"
-              className="max-h-full max-w-[150px] object-contain opacity-80 brightness-0 invert"
-              style={nudge(e.name)}
-            />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section aria-labelledby="employers-heading" className="pb-20 md:pb-28">
+      <Container>
+        <SectionHead id="employers-heading" title="Where I have worked" />
+        {/* Wraps like a grid of fifths (thirds, halves), with a short last row centred. */}
+        <ul className="flex flex-wrap justify-center gap-y-10 md:gap-y-12">
+          {employers.map((e) => (
+            <li key={e.name} className="flex h-12 w-1/2 items-center pr-6 sm:w-1/3 sm:pr-10 md:h-14 lg:w-1/5">
+              <img
+                src={e.src}
+                alt={e.name}
+                loading="lazy"
+                decoding="async"
+                className="max-h-full max-w-[min(170px,100%)] object-contain opacity-80 brightness-0 invert"
+                style={nudge(e.name)}
+              />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  )
+}
+
+/** Selected clients: its own section after the employers, with the link to the CV. */
+function ClientsSection() {
+  return (
+    <section aria-labelledby="clients-heading" className="pb-20 md:pb-28">
+      <Container>
+        <SectionHead id="clients-heading" title="Selected clients" />
+        <p className="-mt-6 mb-10 text-muted md:-mt-8 md:mb-12">Through agency work</p>
+        {/* One row on wide screens, spaced so the gaps between logos are equal; a grid below that. */}
+        <ul className="grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between">
+          {clients.names.map((name) => {
+            const logo = clients.logos[name];
+            return (
+              <li key={name} className={`flex h-12 items-center ${logo?.center ? "justify-center" : ""}`}>
+                {logo ? (
+                  <img
+                    src={logo.src}
+                    alt={name}
+                    loading="lazy"
+                    decoding="async"
+                    className={`max-h-full max-w-[140px] object-contain ${logo.colour ? "" : "opacity-80 brightness-0 invert"}`}
+                    style={nudge(name)}
+                  />
+                ) : (
+                  <span className="font-display text-[19px]">{name}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-12">
+          <a href={href.cv} className="link-more">
+            Full experience <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </Container>
+    </section>
   )
 }
 
@@ -147,40 +189,6 @@ function ProofSection() {
             </li>
           ))}
         </ul>
-        <EmployerLogos />
-        <div className="mt-12 border-t border-rule pt-8">
-          <h3 className="label text-muted">{clients.label}</h3>
-          {/* One row on wide screens, spaced so the gaps between logos are equal; a grid below that. */}
-          <ul className="mt-8 grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between">
-            {clients.names.map((name) => {
-              const logo = clients.logos[name];
-              return (
-                <li key={name} className={`flex h-12 items-center ${logo?.center ? "justify-center" : ""}`}>
-                  {logo ? (
-                    <img
-                      src={logo.src}
-                      alt={name}
-                      loading="lazy"
-                      decoding="async"
-                      className={`max-h-full max-w-[140px] object-contain ${logo.colour ? "" : "opacity-80 brightness-0 invert"}`}
-                      style={nudge(name)}
-                    />
-                  ) : (
-                    <span className="font-display text-[19px]">{name}</span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <p className="mt-8">
-          <a
-            href={href.cv}
-            className="link-more"
-          >
-            Full experience <span aria-hidden="true">→</span>
-          </a>
-        </p>
       </Container>
     </section>
   );
@@ -247,6 +255,8 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <EmployersSection />
+      <ClientsSection />
       <ProofSection />
       <SelectedWork />
     </>

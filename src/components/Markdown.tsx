@@ -1,4 +1,6 @@
 import { Dialog } from '@base-ui/react/dialog'
+import { useState } from 'react'
+import { SLIDE_IN, SlideInScreen } from './SlideInScreen'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { work } from '../content'
@@ -9,6 +11,9 @@ import { work } from '../content'
  * one click away.
  */
 function Media({ src, alt, thumb = false }: { src: string; alt: string; thumb?: boolean }) {
+  // Screens that assemble themselves: a new key replays the animation.
+  const [run, setRun] = useState(0)
+  const slideIn = !thumb ? SLIDE_IN[src] : undefined
   if (src.endsWith('.mp4')) {
     return (
       <video
@@ -24,10 +29,18 @@ function Media({ src, alt, thumb = false }: { src: string; alt: string; thumb?: 
   }
   return (
     <Dialog.Root>
+      {slideIn && (
+        <button type="button" onClick={() => setRun((n) => n + 1)} className="chip mb-3 ml-auto flex motion-reduce:hidden">
+          Replay animation
+        </button>
+      )}
       <Dialog.Trigger
         aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
         className="block w-full cursor-zoom-in"
       >
+        {slideIn ? (
+          <SlideInScreen key={run} src={src} alt={alt} spec={slideIn} replay={run > 0} />
+        ) : (
         <img
           src={src}
           alt={alt}
@@ -39,6 +52,7 @@ function Media({ src, alt, thumb = false }: { src: string; alt: string; thumb?: 
               : 'hex-image mx-auto h-auto max-h-[80vh] w-auto max-w-full'
           }
         />
+        )}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="absolute inset-0 min-h-dvh bg-black/85 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />

@@ -53,6 +53,45 @@ const HIDDEN_IMAGES: Record<string, string[]> = {
 const withoutImages = (slug: string, body: string) =>
   (HIDDEN_IMAGES[slug] ?? []).reduce((b, src) => b.replace(new RegExp(`^!\\[[^\\]]*\\]\\(${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\)[ \\t]*\\n?`, 'm'), ''), body)
 
+/**
+ * Images swapped with each other in a case study, in place of a reorder in Notion. On Partner
+ * Matching the animated "Select a partner" screen leads, and the still version takes its place;
+ * the other featured case studies lead with their animated screen in the same way.
+ */
+const SWAPPED_IMAGES: Record<string, [string, string][]> = {
+  'delivering-24x-increase-in-product-adoption-in': [
+    [
+      'media/delivering-24x-increase-in-product-adoption-in/0-0-ai-partner-matching-landing.webp',
+      'media/delivering-24x-increase-in-product-adoption-in/0-0-ai-partner-matching-landing-2.webp',
+    ],
+  ],
+  // The other featured case studies lead with their animated screen too.
+  'dublin-city-council-connecting-ireland-s-largest': [
+    [
+      'media/dublin-city-council-connecting-ireland-s-largest/img-0987.webp',
+      'media/dublin-city-council-connecting-ireland-s-largest/screenshot-2024-11-03-at-22-48.webp',
+    ],
+  ],
+  'martell-designing-an-untouchable-experience-for-france': [
+    [
+      'media/martell-designing-an-untouchable-experience-for-france/martell-5.webp',
+      'media/martell-designing-an-untouchable-experience-for-france/product-explorer.webp',
+    ],
+  ],
+  'mater-hospital-supporting-patients-at-end-of': [
+    [
+      'media/mater-hospital-supporting-patients-at-end-of/1696857420057.webp',
+      'media/mater-hospital-supporting-patients-at-end-of/a4-2.webp',
+    ],
+  ],
+}
+
+const swapImages = (slug: string, body: string) =>
+  (SWAPPED_IMAGES[slug] ?? []).reduce((b, [a, c]) => {
+    const mark = '\u0000SWAP\u0000'
+    return b.split(`(${a})`).join(mark).split(`(${c})`).join(`(${a})`).split(mark).join(`(${c})`)
+  }, body)
+
 /** Notion tags left off the site: not on cards, case studies or the filter. */
 const HIDDEN_TAGS = ['Mentor']
 
@@ -68,7 +107,7 @@ export const work: CaseStudy[] = all
     toCaseStudy({
       ...p,
       cover: COVERS[p.slug] ?? p.cover,
-      body: withoutImages(p.slug, p.body),
+      body: swapImages(p.slug, withoutImages(p.slug, p.body)),
       categories: p.categories.filter((c) => !HIDDEN_TAGS.includes(c)),
     }),
   )

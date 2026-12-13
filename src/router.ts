@@ -13,6 +13,8 @@ export type Route =
   | { name: 'contact' }
   | { name: 'cv' }
   | { name: 'experiments' }
+  | { name: 'writing' }
+  | { name: 'article'; slug: string }
   | { name: 'working-with-me' }
   | { name: 'styleguide' }
   | { name: 'not-found' }
@@ -30,6 +32,8 @@ export function parseRoute(hash: string): Route {
   if (parts.length === 1 && parts[0] === 'contact') return { name: 'contact' }
   if (parts.length === 1 && parts[0] === 'cv') return { name: 'cv' }
   if (parts.length === 1 && parts[0] === 'experiments') return { name: 'experiments' }
+  if (parts.length === 1 && parts[0] === 'writing') return { name: 'writing' }
+  if (parts.length === 2 && parts[0] === 'writing') return { name: 'article', slug: decodeURIComponent(parts[1]!) }
   if (parts.length === 1 && parts[0] === 'working-with-me') return { name: 'working-with-me' }
   if (parts.length === 1 && parts[0] === 'styleguide') return { name: 'styleguide' }
   if (parts.length === 2 && (parts[0] === 'work' || parts[0] === 'about')) {
@@ -65,9 +69,11 @@ export const href = {
   contact: '#/contact',
   cv: '#/cv',
   experiments: '#/experiments',
+  writing: '#/writing',
   workingWithMe: '#/working-with-me',
   /** Not linked from the site. */
   styleguide: '#/styleguide',
   work: (slug: string) => `#/work/${slug}`,
   about: (slug: string) => `#/about/${slug}`,
+  article: (slug: string) => `#/writing/${slug}`,
 }

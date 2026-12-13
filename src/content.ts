@@ -20,7 +20,24 @@ export interface CaseStudy extends Page {
   headline: string
 }
 
-const all = pages as Page[]
+/**
+ * Titles in sentence case, in place of Notion's, keeping names (HubSpot, White Claw, Aer
+ * Lingus) and acronyms. Keyed by the title in Notion; a title changed there drops out.
+ */
+const TITLES: Record<string, string> = {
+  'HubSpot Partner Portfolio Overview (2021-2026)': 'HubSpot partner portfolio overview (2021-2026)',
+  'Enabling Partner success with AI co-pilots (2025-2026)': 'Enabling partner success with AI co-pilots (2025-2026)',
+  'Delivering 24x Increase in Product adoption in 7 months': 'Delivering 24x increase in product adoption in 7 months',
+  'HubSpot Partner Sales overview (2024+)': 'HubSpot partner sales overview (2024+)',
+  'UX Design Institute: Product Design and Content Design mentor (2019+)':
+    'UX Design Institute: Product design and content design mentor (2019+)',
+  'White Claw: Giving White Claw Some Bite (2021)': 'White Claw: Giving White Claw some bite (2021)',
+  'Aer Lingus Rebrand Expert Review(2016)': 'Aer Lingus rebrand expert review (2016)',
+  'The Irish Parliament (The Oireachtas) (2016)': 'The Irish Parliament (the Oireachtas) (2016)',
+  'Talks & Speeches': 'Talks & speeches',
+}
+
+const all = (pages as Page[]).map((p) => ({ ...p, title: TITLES[p.title] ?? p.title }))
 
 function toCaseStudy(page: Page): CaseStudy {
   const bare = page.title.replace(/\s*\([^)]*\d{4}[^)]*\)\s*$/, '').trim()

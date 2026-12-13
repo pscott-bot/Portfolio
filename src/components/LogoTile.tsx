@@ -12,8 +12,8 @@ const SIZES = {
 }
 
 /**
- * An organisation's logo on a square tile, or its initials where there's no logo. Decorative:
- * the name is always in the text beside it. `className` sets position and display (use flex,
+ * An organisation's logo on a square tile, or its initials where there's no logo. The logo's
+ * alt text is "<name> logo". `className` sets position and display (use flex,
  * so initials centre), and `print:hidden` where it should stay out of the CV PDF.
  */
 export function LogoTile({
@@ -31,7 +31,7 @@ export function LogoTile({
     return (
       <img
         src={logo.src}
-        alt=""
+        alt={`${name} logo`}
         loading="lazy"
         decoding="async"
         className={`${SIZES[size]} border border-rule object-contain ${logo.dark ? 'bg-paper' : 'bg-white'} ${className}`}

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Container } from "../components/Container";
 import { work } from "../content";
 import { milestones } from "../experience";
@@ -12,6 +13,47 @@ import {
 } from "../featured";
 import { href } from "../router";
 import { Icon } from "../components/Icon";
+
+/**
+ * Logos that fade in one after another, in reading order, once their list is in view above
+ * the contact bar pinned to the bottom of the window (all of it, or most of the window's
+ * height for a list taller than that). With reduced motion they're simply there.
+ */
+function useFadeIn<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    // The window, less the contact bar and a little space above it.
+    const bar = document.querySelector('aside[aria-label="Contact"]')?.getBoundingClientRect().height ?? 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        const room = entry.rootBounds?.height ?? window.innerHeight;
+        if (entry.intersectionRatio >= 0.95 || entry.intersectionRect.height >= room * 0.6) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: `0px 0px -${Math.round(bar + 24)}px 0px`, threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  /** The style for the logo at `index`: hidden and a little low until shown, then each in turn. */
+  const fade = (index: number): React.CSSProperties => ({
+    opacity: shown ? 1 : 0,
+    transform: shown ? "none" : "translateY(10px)",
+    transition: "opacity 1000ms ease-out, transform 1000ms ease-out",
+    transitionDelay: shown ? `${index * 200}ms` : "0ms",
+  });
+  return { ref, fade };
+}
 
 /** Section heading in the agency style: a rule above a large heading. */
 function SectionHead({ id, title }: { id: string; title: string }) {
@@ -105,16 +147,17 @@ const OPTICAL_NUDGE: Record<string, number> = {
 const nudge = (name: string) =>
   OPTICAL_NUDGE[name] ? { transform: `translateY(${OPTICAL_NUDGE[name]}%)` } : undefined
 
-/** Where I have worked: its own section, straight after the banner, one logo per employer. */
+/** Where I have worked: its own section, after the skills, one logo per employer. */
 function EmployersSection() {
+  const { ref, fade } = useFadeIn<HTMLUListElement>();
   return (
     <section aria-labelledby="employers-heading" className="pb-20 md:pb-28">
       <Container>
         <SectionHead id="employers-heading" title="Where I have worked" />
         {/* Wraps like a grid of fifths (thirds, halves), with a short last row centred. */}
-        <ul className="flex flex-wrap justify-center gap-y-10 md:gap-y-12">
-          {employers.map((e) => (
-            <li key={e.name} className="flex h-12 w-1/2 items-center pr-6 sm:w-1/3 sm:pr-10 md:h-14 lg:w-1/5">
+        <ul ref={ref} className="flex flex-wrap justify-center gap-y-10 md:gap-y-12">
+          {employers.map((e, i) => (
+            <li key={e.name} className="flex h-12 w-1/2 items-center pr-6 sm:w-1/3 sm:pr-10 md:h-14 lg:w-1/5" style={fade(i)}>
               <img
                 src={e.src}
                 alt={e.name}
@@ -133,17 +176,18 @@ function EmployersSection() {
 
 /** Selected clients: its own section after the employers, with the link to the CV. */
 function ClientsSection() {
+  const { ref, fade } = useFadeIn<HTMLUListElement>();
   return (
     <section aria-labelledby="clients-heading" className="pb-20 md:pb-28">
       <Container>
         <SectionHead id="clients-heading" title="Selected clients" />
         <p className="-mt-6 mb-10 text-muted md:-mt-8 md:mb-12">Through agency work</p>
         {/* One row on wide screens, spaced so the gaps between logos are equal; a grid below that. */}
-        <ul className="grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between">
-          {clients.names.map((name) => {
+        <ul ref={ref} className="grid grid-cols-2 items-center gap-x-10 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between">
+          {clients.names.map((name, i) => {
             const logo = clients.logos[name];
             return (
-              <li key={name} className={`flex h-12 items-center ${logo?.center ? "justify-center" : ""}`}>
+              <li key={name} className={`flex h-12 items-center ${logo?.center ? "justify-center" : ""}`} style={fade(i)}>
                 {logo ? (
                   <img
                     src={logo.src}
@@ -255,9 +299,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <ProofSection />
       <EmployersSection />
       <ClientsSection />
-      <ProofSection />
       <SelectedWork />
     </>
   );

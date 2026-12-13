@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "import-notion": "node scripts/import-notion.ts",
+    "import-writing": "node scripts/import-writing.ts",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",

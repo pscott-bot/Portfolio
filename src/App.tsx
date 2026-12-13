@@ -7,6 +7,9 @@ import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { CvPage } from './pages/CvPage'
 import { ExperimentsPage } from './pages/ExperimentsPage'
+import { ArticlePage } from './pages/ArticlePage'
+import { WritingPage } from './pages/WritingPage'
+import { articles } from './writing'
 import { StyleguidePage } from './pages/StyleguidePage'
 import { HomePage } from './pages/HomePage'
 import { ContactBar } from './components/ContactBar'
@@ -16,6 +19,7 @@ import { href, useRoute } from './router'
 
 export default function App() {
   const route = useRoute()
+  const article = route.name === 'article' ? articles.find((a) => a.slug === route.slug) : undefined
   const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
   // Old About addresses: How I work is its own page; Piers as a colleague and Talks &
   // Speeches (and the old Working with me page) are sections of About; About Piers is About.
@@ -33,6 +37,8 @@ export default function App() {
   if (route.name === 'cv' || route.name === 'experience') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
   if (route.name === 'experiments') title = `Experiments · ${site.name}`
+  if (route.name === 'writing') title = `Writing · ${site.name}`
+  if (article) title = `${article.title} · ${site.name}`
   if (route.name === 'styleguide') title = `Styleguide · ${site.name}`
   useEffect(() => {
     document.title = title
@@ -43,6 +49,8 @@ export default function App() {
   else if (route.name === 'work-index') page = <WorkIndexPage />
   else if (route.name === 'contact') page = <ContactPage />
   else if (route.name === 'experiments') page = <ExperimentsPage />
+  else if (route.name === 'writing') page = <WritingPage />
+  else if (article) page = <ArticlePage key={article.slug} article={article} />
   else if (route.name === 'cv' || route.name === 'experience') page = <CvPage />
   else if (route.name === 'styleguide') page = <StyleguidePage />
   else if (study) page = <CaseStudyPage key={study.slug} study={study} />

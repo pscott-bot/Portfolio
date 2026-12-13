@@ -21,7 +21,7 @@ const RENAMED_CARDS: Record<string, string> = {
   '2025 department user champion': 'Elected 2025 Partner Champion',
   'Team Events': 'Organised Team Events for Dublin on-sites',
   'HubSpot Queer HubQuiz': 'Created HubSpot’s first Queer HubQuiz',
-  // Talks & Speeches (Speaking & facilitating): likewise.
+  // Talks & speeches (Speaking & facilitating): likewise.
   'HubSpot Partner Fireside': 'Organized and hosted the first partner fireside and empathy session',
   'Award-winning HubSpot-wide product presentation': 'Won HubSpot’s company-wide product presentation award',
   'HubSpot AI Opportunities Workshop': 'Led an AI opportunities workshop for HubSpot’s Partner pillar',
@@ -56,7 +56,7 @@ const sections = WORKING_WITH_ME.map((slug) => about.find((p) => p.slug === slug
 export const workingWithMeSections = sections.map((p) => ({ slug: p.slug, title: p.title }))
 
 /**
- * "Piers as a colleague" and "Talks & Speeches" (once their own page, Working with me), as
+ * "Piers as a colleague" and "Talks & speeches" (once their own page, Working with me), as
  * sections of the About page. Each section's id is its slug, so links can jump to it.
  */
 export function WorkingWithMeSections() {

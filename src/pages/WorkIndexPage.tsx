@@ -23,40 +23,44 @@ function disciplines(categories: string[]) {
 }
 
 /**
- * One case study in the say.ie format: a large "Client – goal" title, one line on what
- * it set out to do, its result called out, a View case button, and the cover image beside it.
+ * A selected case study, two to a row: smaller than on the homepage (a shorter picture and
+ * smaller type), larger than the tiles for the rest of the work. Cover, year, "Client – goal"
+ * title, what it set out to do, its result called out, and a View case button.
  */
-function WorkRow({ study }: { study: CaseStudy }) {
+function WorkCard({ study }: { study: CaseStudy }) {
   const line = listing[study.slug]
   // The homepage card's result, else the listing line's.
   const result = featured.find((f) => f.slug === study.slug)?.result ?? line?.result
   const title = study.client ? `${study.client} – ${study.headline}` : study.headline
   return (
-    <li className="grid gap-8 border-t border-rule py-12 first:border-t-0 first:pt-2 md:first:pt-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-12 md:py-16">
-      <div>
-        {study.year && <p className="label text-muted">{study.year}</p>}
-        <h2 className="subsection-title mt-3">{title}</h2>
+    <li className="flex flex-col">
+      <a href={href.work(study.slug)} tabIndex={-1} aria-hidden="true" className="group hex-image block aspect-[16/10] overflow-hidden bg-rule/50">
+        {study.cover && <img src={study.cover} alt="" loading="lazy" decoding="async" className="size-full object-cover transition-opacity group-hover:opacity-85" />}
+      </a>
+      {/* Grows, so the buttons line up along a row. */}
+      <div className="flex-1">
+        {/* Kept when there's no year, so titles along a row line up. */}
+        <p className="label mt-5 text-muted">{study.year ?? '\u00a0'}</p>
+        <h3 className="mt-1 font-display text-[clamp(22px,2.2vw,27px)] leading-snug text-pretty">
+          <a href={href.work(study.slug)} className="hover:text-accent hover:underline underline-offset-4">
+            {title}
+          </a>
+        </h3>
         {line && (
-          <p className="mt-5 text-[17px] leading-relaxed text-muted">
+          <p className="mt-3 text-[16px] leading-relaxed text-muted">
             {disciplines(study.categories)} case study to {line.goal}.
           </p>
         )}
         {result && (
-          <div className="callout mt-6">
+          <div className="callout mt-5">
             <p className="label text-accent">Result</p>
-            <p className="mt-1 text-[19px] leading-snug font-medium">{result.charAt(0).toUpperCase() + result.slice(1)}</p>
+            <p className="mt-1 text-[17px] leading-snug font-medium">{result.charAt(0).toUpperCase() + result.slice(1)}</p>
           </div>
         )}
-        <a
-          href={href.work(study.slug)}
-          className="btn-secondary mt-7"
-        >
-          View case <span aria-hidden="true">→</span>
-          <span className="sr-only">: {title}</span>
-        </a>
       </div>
-      <a href={href.work(study.slug)} tabIndex={-1} aria-hidden="true" className="hex-image block aspect-[16/10] overflow-hidden bg-rule/50 md:order-none">
-        {study.cover && <img src={study.cover} alt="" loading="lazy" decoding="async" className="size-full object-cover" />}
+      <a href={href.work(study.slug)} className="btn-secondary mt-6 self-start">
+        View case <span aria-hidden="true">→</span>
+        <span className="sr-only">: {title}</span>
       </a>
     </li>
   )
@@ -99,7 +103,7 @@ function SectionHead({ id, title, children }: { id: string; title: string; child
 }
 
 /**
- * Every case study: the selected work (as on the homepage) in large rows first, then the
+ * Every case study: the selected work (as on the homepage) two to a row first, then the
  * rest as smaller tiles, with a discipline filter for those.
  */
 export function WorkIndexPage() {
@@ -115,9 +119,9 @@ export function WorkIndexPage() {
       <h1 className="page-title mb-10">All work</h1>
       <section aria-labelledby="selected-work">
         <SectionHead id="selected-work" title="Selected work" />
-        <ol>
+        <ol className="grid gap-x-8 gap-y-16 pb-8 md:grid-cols-2 md:pb-12">
           {selected.map((study) => (
-            <WorkRow key={study.slug} study={study} />
+            <WorkCard key={study.slug} study={study} />
           ))}
         </ol>
       </section>

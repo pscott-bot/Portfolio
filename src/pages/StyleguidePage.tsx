@@ -299,7 +299,7 @@ const GROUPS: Group[] = [
         example: (
           <>
             {['hubspot.svg', 'accenture.svg', 'each-and-other.svg'].map((l) => (
-              <img key={l} src={`logos/${l}`} alt="" className="h-8 max-w-[120px] object-contain opacity-80 brightness-0 invert" />
+              <img key={l} src={`logos/${l}`} alt={`${l.replace(/\.\w+$/, '').replace(/-/g, ' ')} logo`} className="h-8 max-w-[120px] object-contain opacity-80 brightness-0 invert" />
             ))}
           </>
         ),

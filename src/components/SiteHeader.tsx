@@ -1,3 +1,4 @@
+import { Menu } from '@base-ui/react/menu'
 import { useEffect, useId, useRef, useState } from 'react'
 import { site, WORKING_WITH_ME } from '../content'
 import { href, type Route } from '../router'
@@ -14,6 +15,13 @@ function links(route: Route) {
     { label: 'How I work', href: href.about('how-i-work'), active: about === 'how-i-work' },
     // Working with me is part of About.
     { label: 'About', href: href.about('about-piers'), active: (about !== undefined && about !== 'how-i-work') || workingWithMe },
+  ]
+}
+
+/** The links under More, after the main ones. */
+function moreLinks(route: Route) {
+  return [
+    { label: 'Writing', href: href.writing, active: route.name === 'writing' || route.name === 'article' },
     { label: 'Experiments', href: href.experiments, active: route.name === 'experiments' },
   ]
 }
@@ -31,6 +39,8 @@ export function SiteHeader({ route }: { route: Route }) {
   const header = useRef<HTMLElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const items = links(route)
+  const more = moreLinks(route)
+  const moreActive = more.some((l) => l.active)
 
   // Close the menu on Escape (returning focus to the button) or on a tap outside.
   useEffect(() => {
@@ -84,6 +94,36 @@ export function SiteHeader({ route }: { route: Route }) {
               )}
             </a>
           ))}
+          <Menu.Root modal={false}>
+            {/* The underline goes under the word only, not the arrow. */}
+            <Menu.Trigger
+              className={`${rowLink(false)} group inline-flex cursor-pointer items-center gap-1 whitespace-nowrap hover:no-underline! data-popup-open:text-accent`}
+            >
+              <span className={`underline-offset-[6px] ${moreActive ? 'underline decoration-2' : 'group-hover:underline'}`}>More</span>
+              <span aria-hidden="true" className="text-[10px] transition-transform in-data-popup-open:rotate-180">
+                ▾
+              </span>
+            </Menu.Trigger>
+            <Menu.Portal>
+              <Menu.Positioner side="bottom" align="end" sideOffset={6} className="z-30">
+                <Menu.Popup className="min-w-44 border border-rule bg-paper py-1 shadow-2xl shadow-black/50 outline-none transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0">
+                  {more.map((l) => (
+                    <Menu.LinkItem
+                      key={l.label}
+                      href={l.href}
+                      closeOnClick
+                      aria-current={l.active ? 'page' : undefined}
+                      className={`label block px-4 py-3 text-[12px]! outline-none data-highlighted:bg-white/5 data-highlighted:text-accent ${
+                        l.active ? 'text-accent' : 'text-ink'
+                      }`}
+                    >
+                      {l.label}
+                    </Menu.LinkItem>
+                  ))}
+                </Menu.Popup>
+              </Menu.Positioner>
+            </Menu.Portal>
+          </Menu.Root>
         </nav>
 
         {/* Phones: a Menu button and a dropdown. */}
@@ -107,7 +147,7 @@ export function SiteHeader({ route }: { route: Route }) {
         className="fixed inset-x-0 top-14 border-b border-rule bg-paper shadow-2xl shadow-black/50 sm:hidden"
       >
         <Container>
-          <ul className="py-2">
+          <ul className="pt-2">
             {items.map((l) => (
               <li key={l.label} className="border-b border-rule last:border-b-0">
                 <a
@@ -118,6 +158,23 @@ export function SiteHeader({ route }: { route: Route }) {
                   className={`flex items-center gap-3 py-4 font-display text-[22px] ${l.active ? 'text-accent' : 'hover:text-accent'}`}
                 >
                   {l.icon && <Icon name="home" className="size-6" />}
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="label pt-4 text-muted" id={`${menuId}-more`}>
+            More
+          </p>
+          <ul aria-labelledby={`${menuId}-more`} className="pb-2">
+            {more.map((l) => (
+              <li key={l.label} className="border-b border-rule last:border-b-0">
+                <a
+                  href={l.href}
+                  aria-current={l.active ? 'page' : undefined}
+                  onClick={() => setOpenOn(null)}
+                  className={`flex items-center gap-3 py-4 font-display text-[22px] ${l.active ? 'text-accent' : 'hover:text-accent'}`}
+                >
                   {l.label}
                 </a>
               </li>

@@ -35,7 +35,7 @@ const [intro, competencies] = text.includes(COLUMN_2)
 
 /**
  * About: jump links to its sections, Piers' intro and photo, then the Working with me
- * sections ("Piers as a colleague", "Talks & Speeches"). His work and education history is
+ * sections ("Piers as a colleague", "Talks & speeches"). His work and education history is
  * on the CV page (the Experience timeline that was here is hidden; components/Timeline.tsx
  * still has it).
  *

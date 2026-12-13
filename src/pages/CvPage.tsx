@@ -1,6 +1,8 @@
+import { useId, useState } from 'react'
 import { Container } from '../components/Container'
+import { milestones } from '../experience'
 import { site } from '../content'
-import { cv, CV_PDF, type CvCourse, type CvLogo } from '../cv'
+import { cv, CV_PDF, earlierRoles, type CvCourse, type CvLogo } from '../cv'
 import { Icon } from '../components/Icon'
 import { LogoTile } from '../components/LogoTile'
 import { TimelineNode } from '../components/TimelineNode'
@@ -75,8 +77,89 @@ function Course({ c }: { c: CvCourse }) {
         {c.detail ? `${c.detail}, ` : ''}
         {c.years}
       </p>
-      <p className="mt-3 text-muted print:mt-2">{c.text}</p>
+      {/* Fuller text on the page where there is some; the PDF keeps the short version. */}
+      <p className={`mt-3 text-muted print:mt-2 ${c.more ? 'hidden print:block' : ''}`}>{c.text}</p>
+      {c.more && (
+        <div className="print:hidden">
+          {c.more.intro.map((t) => (
+            <p key={t} className="mt-3 text-muted">
+              {t}
+            </p>
+          ))}
+          <ul className="hex-list mt-4 space-y-2 pl-5">
+            {c.more.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </CvEntry>
+  )
+}
+
+/**
+ * Work from before Each & Other, newest first: the roles and dates from the Experience
+ * history, the text from LinkedIn (src/cv.ts). On the page only, behind Show more; the PDF
+ * leaves it out.
+ */
+const EACH_AND_OTHER_START = milestones.find((m) => m.organisation === 'Each & Other')?.start ?? '2013-08'
+const earlier = milestones
+  .filter((m) => m.kind === 'work' && m.start < EACH_AND_OTHER_START)
+  .sort((a, b) => b.start.localeCompare(a.start))
+
+function EarlierWork() {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <>
+      <li className="relative pb-12 pl-14 last:pb-0 md:pl-16 print:hidden">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+          className="btn-secondary"
+        >
+          {open ? 'Show less' : 'Show more'}
+          <span className="sr-only"> earlier roles</span>
+          <span aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
+            ↓
+          </span>
+        </button>
+      </li>
+      {open && (
+        <li id={id} className="print:hidden">
+          <ol aria-label="Earlier roles">
+            {earlier.map((m) => (
+              <CvEntry
+                key={m.organisation}
+                kind="work"
+                logo={m.logo}
+                name={m.organisation}
+                years={`${m.start.slice(0, 4)} to ${m.end?.slice(0, 4) ?? 'present'}`}
+                printGap=""
+              >
+                <h3 className="card-title">
+                  {m.organisation}, {m.role}
+                </h3>
+                {(earlierRoles[m.organisation]?.intro ?? [m.summary]).map((t) => (
+                  <p key={t} className="mt-3 text-muted">
+                    {t}
+                  </p>
+                ))}
+                {earlierRoles[m.organisation] && (
+                  <ul className="hex-list mt-4 space-y-2 pl-5">
+                    {earlierRoles[m.organisation]!.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
+              </CvEntry>
+            ))}
+          </ol>
+        </li>
+      )}
+    </>
   )
 }
 
@@ -147,6 +230,7 @@ export function CvPage() {
               </ul>
             </CvEntry>
           ))}
+          <EarlierWork />
           </CvTimeline>
         </Section>
 

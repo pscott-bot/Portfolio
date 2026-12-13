@@ -23,7 +23,10 @@ export interface CvCourse {
   logo?: CvLogo
   detail?: string
   years: string
+  /** On the page and in the PDF, unless `more` replaces it on the page. */
   text: string
+  /** Fuller text for the page only, in place of `text` (the PDF keeps `text`). */
+  more?: Pick<CvRole, 'intro' | 'highlights'>
 }
 
 export const cv = {
@@ -99,11 +102,23 @@ export const cv = {
       text: 'In 2023, I continued my professional education by undertaking a professional diploma in Service Design. For my thesis project I initiated a national mentorship for laid-off tech talent with the community organisation Grow Remote, supporting 100+ laid-off tech workers and leading to 2 hires. Graduated with a First (1:1).',
     },
     {
-      title: 'Dublin City University, M.Sc. in Journalism',
+      title: 'Dublin City University, M.A. in Journalism',
       logo: { src: 'logos/dcu.webp' },
       detail: 'First (1:1)',
       years: '2009 to 2010',
       text: 'For my post-graduate studies, I undertook a Masters in Journalism from DCU, where I specialised in digital and social journalism, with a focus on integrating user-generated content in the reporting process.',
+      // From LinkedIn's education page (December 2026); small fixes only.
+      more: {
+        intro: [
+          'As I was finishing my degree I realised that I was missing an important skill, and one that I had a desire to develop: written content production. I realised that if I wanted to move up a strategic level I needed to understand how to write compelling copy, and produce scripts for digital media content.',
+          'I used this as my entry point to DCU’s M.A. in Journalism. In this course I specialised in producing content and copy for digital services and media. I graduated top of my class with a first class honours Masters in Journalism.',
+        ],
+        highlights: [
+          'I professionalised my copywriting and research skills with this Masters.',
+          'I rounded my skillset to include more strategic planning skills.',
+          'I focused exclusively on digital content planning and production.',
+        ],
+      },
     },
     {
       title: 'Dublin City University, B.Sc. in Multimedia',
@@ -111,6 +126,18 @@ export const cv = {
       detail: 'First (1:1)',
       years: '2005 to 2009',
       text: 'For my undergraduate studies I focused on digital media creation, production and editing, focusing on website design and development with an interest in user behaviour.',
+      // From LinkedIn's education page (December 2026); small fixes only.
+      more: {
+        intro: [
+          'DCU’s B.Sc. in Multimedia attracted me for a very simple reason: I knew it would give me a strong foundation in core digital skills that would set me up for an interesting career in digital media. During my time in this course I focused on digital media production and editing: web development, audio, video, image and photography editing.',
+          'Apart from those hard skills I learned and studied the importance of humans in the digital environment. These ‘soft skills’ were instrumental in my future career path. I graduated top of my class with a first class honours degree in Multimedia.',
+        ],
+        highlights: [
+          'I graduated with a 1:1 in Multimedia from Dublin City University.',
+          'I specialised in digital media production and editing for online media.',
+          'I focused on taking a human-centred approach to digital media production.',
+        ],
+      },
     },
   ] satisfies CvCourse[],
 
@@ -146,6 +173,66 @@ export const cv = {
     },
     { name: 'Stakeholder', items: 'Stakeholder management, strategy planning, expectation management' },
   ],
+}
+
+/**
+ * Earlier roles (before Each & Other), shown on the CV page behind Show more and left out of
+ * the PDF. From the LinkedIn experience page (December 2026): its "About" text as the intro,
+ * its "Synopsis" points as highlights. Small fixes only (typos, and lists of names run into
+ * sentences); otherwise as written. Logos and dates come from src/experience.ts.
+ */
+export const earlierRoles: Record<string, Pick<CvRole, 'intro' | 'highlights'>> = {
+  Epsilon: {
+    intro: [
+      'With Epsilon Dublin (then Acorn Marketing) I created eDM campaign content on the Google account for new AdWords users. Successfully onboarding these users is vital for their continued success with the product.',
+    ],
+    highlights: [
+      'Wrote educational eDM content for new AdWords users on the Google account.',
+      'Responsible for sharing technical and service updates among the copywriting team.',
+    ],
+  },
+  'Enterprise Ireland': {
+    intro: [
+      'New Frontiers is a six-month entrepreneurial training programme managed by Enterprise Ireland, Ireland’s business and trade development agency. The programme teaches entrepreneurial and business skills to high-potential startups. I was one of seven entrepreneurs to be given a place on the programme.',
+    ],
+    highlights: [
+      'Successfully pitched for The Sociable to be awarded a place on the exclusive programme.',
+      'Won two awards during this time.',
+    ],
+  },
+  'Dublin City University': {
+    intro: [
+      'Each year since graduating I have provided a guest lecture to DCU’s Public Relations Masters programme. With the course coordinator, Martin Molony, I have also designed and delivered a major assignment to this group, in which students produce a qualitative and quantitative analysis of the influence of PR material on Irish journalism.',
+    ],
+    highlights: [
+      'Designed and taught DCU’s first Digital Journalism module as part of its leading journalism course.',
+      'Delivered lessons and assignments to undergraduate and postgraduate students.',
+      'Helped design and facilitate academic research. Since 2010 I have helped produce the School of Communications’ annual research into the influence of public relations on print journalism.',
+    ],
+  },
+  'The Sociable': {
+    intro: [
+      'I left university during the worst of the recession. Work was scarce and I was not sure I could get a job in the digital industry. To hedge my bets I, along with university friend Darren McCarra, set up The Sociable, a blog about technology and culture. Our strategy was to use The Sociable to increase our profile in the digital industry by proving our passion and knowledge.',
+      'We won two awards for our content with The Sociable, and both secured jobs thanks to the profile the site gave us.',
+      'With The Sociable, I helped break technology and media stories in the Irish and international press, featured in Wired (US/UK), Forbes, Le Figaro, The Washington Post, The Next Web, Mashable, TechCrunch and other international publications.',
+    ],
+    highlights: [
+      'Co-founded technology site The Sociable during the recession.',
+      'Broke several news stories, later covered in major outlets.',
+      'Won several awards for copy and content.',
+      'Sold the site in January 2016.',
+    ],
+  },
+  'Arekibo Communications': {
+    intro: [
+      'I joined Arekibo as the agency was adopting a more human-centered design approach to its clientele. As Arekibo’s first Content Strategist I worked to bring the company’s clients closer to their customers by helping them create really effective brochureware content and eDM communications. I also worked with the sales department to ensure our sales materials were as effective as possible.',
+      'Clients included ESB/Electric Ireland, Microsoft Ireland, the Dublin Airport Authority and the Irish Government.',
+    ],
+    highlights: [
+      'Led content design and production for Arekibo’s clients.',
+      'Managed website content production for one of Ireland’s largest companies as they rebranded.',
+    ],
+  },
 }
 
 /** The PDF, printed from the CV page. */

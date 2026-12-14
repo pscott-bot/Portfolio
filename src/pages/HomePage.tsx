@@ -221,18 +221,29 @@ function ProofSection() {
         <h2 id="proof-heading" className="sr-only">
           Skills and experience
         </h2>
-        {/* The skillset: three fact columns, ruled apart. */}
-        <ul className="grid md:grid-cols-3">
-          {proof.map((p) => (
-            <li
-              key={p.label}
-              className="border-b border-rule py-6 md:border-r md:border-b-0 md:px-6 md:first:pl-0 md:last:border-r-0"
-            >
-              <p className="font-display text-[26px] leading-tight">{p.label}</p>
-              <p className="mt-2 text-muted">{p.detail}</p>
-            </li>
-          ))}
-        </ul>
+        {/* A photo of Piers at work, then the skillset stacked beside it as ruled rows. */}
+        <div className="grid gap-10 md:grid-cols-[2fr_3fr] md:items-stretch md:gap-12 lg:gap-16">
+          <div className="hex-image aspect-[4/5] overflow-hidden bg-rule/50 md:aspect-auto">
+            <img
+              src="photos/piers-in-conversation.webp"
+              alt="Piers Scott in conversation with a colleague"
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover object-[70%_30%]"
+            />
+          </div>
+          <ul className="flex flex-col justify-center">
+            {proof.map((p) => (
+              <li key={p.label} className="border-b border-rule py-6 first:pt-0 last:border-b-0 last:pb-0 md:py-8">
+                <p className="font-display text-[26px] leading-tight">{p.label}</p>
+                <p className="mt-2 text-muted">{p.detail}</p>
+                <a href={href.workTagged(p.label)} className="link-more mt-3 inline-block">
+                  See {p.label.toLowerCase()} work <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

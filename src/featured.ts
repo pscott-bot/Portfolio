@@ -6,13 +6,13 @@
  */
 
 export const hero = {
-  line: 'Product, service and content design, grounded in research.',
+  line: 'Product, strategy and service design, grounded in research.',
   /** With ?c=Name in the link, the headline greets that company instead. */
   greeting: (company: string) =>
-    `Hello ${company}, looking for product, service and content design, grounded in research?`,
-  // From the HubSpot entry in src/experience.ts.
+    `Hello ${company}, looking for product, strategy and service design, grounded in research?`,
+  // Breadth (many agency clients) and scale (HubSpot), kept high level: the boxes below give the detail.
   support:
-    "Over a decade of turning complex problems into clear products and services: first in agencies, for public sector, financial services and healthcare clients, and now at HubSpot, designing AI-powered tools for partners and sales teams.",
+    "A decade of bringing clarity and vision to ambitious problems, from start-ups to international brands. I shape product direction from discovery to launch, working closely with engineering, product and go-to-market teams to deliver measurable impact.",
 }
 
 /**
@@ -27,28 +27,31 @@ export function companyFromUrl(search = window.location.search): string | null {
 }
 
 export interface Proof {
+  /** Also the Work page tag the box links to, so the two always match. */
   label: string
   detail: string
 }
 
 /**
- * The skillset, under the banner. Drawn from the CV's skills and the case studies'
- * results (Dublin City Council, AIB, Partner Matching, Partner Commissions).
+ * The skillset, under the banner: one box per pillar in the header and headline
+ * (Product, Strategy, Service), each led by what it gives the reader. The proof lives
+ * in the case studies. Keep the three in step if any of them change.
  */
 export const proof: Proof[] = [
   {
+    label: 'Product Design',
+    detail:
+      'Products people choose to use. I turn complex workflows into tools that earn adoption, and show the difference in the numbers the business cares about.',
+  },
+  {
     label: 'Strategy',
     detail:
-      "Discovery, planning and cross-functional alignment: from a five-year digital strategy for Dublin City Council to the principles AIB now uses to redesign its digital services.",
+      'Direction teams can rally behind. I bring research, stakeholders and business goals together, so the right thing gets built and everyone knows why.',
   },
   {
-    label: 'Working at scale',
+    label: 'Service Design',
     detail:
-      "Products for HubSpot's 5,000 partners and the sales teams who work with them, including Partner Matching: a 24x increase in usage on shared deals.",
-  },
-  {
-    label: 'Craft',
-    detail: 'Interaction, content and service design in Figma, with prototyping, design systems and usability testing.',
+      'Experiences that hold together end to end. I look past the screen to the people, processes and handoffs behind it, so every part of the journey works.',
   },
 ]
 

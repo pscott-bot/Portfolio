@@ -112,6 +112,17 @@ const swapImages = (slug: string, body: string) =>
 /** Notion tags left off the site: not on cards, case studies or the filter. */
 const HIDDEN_TAGS = ['Mentor']
 
+/**
+ * Tags added here rather than in Notion. Strategy is one of the three pillars on the
+ * homepage (Product Design, Strategy, Service Design), and Notion has no tag for it.
+ */
+const EXTRA_TAGS: Record<string, string[]> = {
+  'dublin-city-council-connecting-ireland-s-largest': ['Strategy'],
+  'aib-proving-the-value-of-ux-to': ['Strategy'],
+  'supervalu-designing-an-omnichannel-strategy-for-one': ['Strategy'],
+  'google-helping-sme-retailers-recover-from-covid': ['Strategy'],
+}
+
 const rank = (slug: string) => {
   const i = FIRST_WORK.indexOf(slug)
   return i === -1 ? FIRST_WORK.length : i
@@ -125,7 +136,7 @@ export const work: CaseStudy[] = all
       ...p,
       cover: COVERS[p.slug] ?? p.cover,
       body: swapImages(p.slug, withoutImages(p.slug, p.body)),
-      categories: p.categories.filter((c) => !HIDDEN_TAGS.includes(c)),
+      categories: [...p.categories.filter((c) => !HIDDEN_TAGS.includes(c)), ...(EXTRA_TAGS[p.slug] ?? [])],
     }),
   )
   .sort((a, b) => rank(a.slug) - rank(b.slug))
@@ -135,7 +146,7 @@ export const categories = [...new Set(work.flatMap((w) => w.categories))].sort()
 
 export const site = {
   name: 'Piers Scott',
-  role: 'Product ⬡ Strategy ⬡ Content',
+  role: 'Design for product, strategy & services',
   email: 'piers.scott@gmail.com',
   linkedin: 'https://www.linkedin.com/in/piers-scott-15115123/',
 }

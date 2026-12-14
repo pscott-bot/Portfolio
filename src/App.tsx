@@ -46,7 +46,7 @@ export default function App() {
 
   let page
   if (route.name === 'home') page = <HomePage />
-  else if (route.name === 'work-index') page = <WorkIndexPage />
+  else if (route.name === 'work-index') page = <WorkIndexPage key={window.location.hash} />
   else if (route.name === 'contact') page = <ContactPage />
   else if (route.name === 'experiments') page = <ExperimentsPage />
   else if (route.name === 'writing') page = <WritingPage />

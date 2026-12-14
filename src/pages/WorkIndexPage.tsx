@@ -1,16 +1,16 @@
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Container } from '../components/Container'
 import { categories, work, type CaseStudy } from '../content'
 import { featured, selectedWork } from '../featured'
 import { listing } from '../listing'
-import { href } from '../router'
+import { hashParam, href } from '../router'
 
 const ALL = 'All'
 
 /** The two main disciplines, in this order of priority. */
-const PRIORITY = ['Product Design', 'Service Design', 'Content Design', 'Research', 'Data Analysis']
+const PRIORITY = ['Product Design', 'Service Design', 'Strategy', 'Content Design', 'Research', 'Data Analysis']
 
 /** "Product design and research", from the case study's tags, in sentence case. */
 function disciplines(categories: string[]) {
@@ -107,12 +107,29 @@ function SectionHead({ id, title, children }: { id: string; title: string; child
  * rest as smaller tiles, with a discipline filter for those.
  */
 export function WorkIndexPage() {
-  const [filter, setFilter] = useState<string>(ALL)
   const selected = selectedWork.map((slug) => work.find((w) => w.slug === slug)).filter((w) => w !== undefined)
   const others = work.filter((w) => !selectedWork.includes(w.slug))
   // Only the disciplines the rest of the work has, so no filter comes up empty.
   const filters = categories.filter((c) => others.some((w) => w.categories.includes(c)))
+  // A link can open the page filtered (#/work?tag=Strategy, from the homepage's skills).
+  const linked = hashParam('tag')
+  const [filter, setFilter] = useState<string>(linked && filters.includes(linked) ? linked : ALL)
   const shown = filter === ALL ? others : others.filter((w) => w.categories.includes(filter))
+
+  // Arriving filtered, go straight to More work: after the route's own scroll to the top.
+  useEffect(() => {
+    if (filter === ALL) return
+    const frame = requestAnimationFrame(() => document.getElementById('more-work-section')?.scrollIntoView())
+    return () => cancelAnimationFrame(frame)
+    // Only on arrival, not on each change of filter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Keep the filter in the address, so it can be shared, without a new history entry or route change.
+  const choose = (value: string) => {
+    setFilter(value)
+    history.replaceState(null, '', value === ALL ? href.workIndex : href.workTagged(value))
+  }
 
   return (
     <Container className="pt-12 md:pt-16">
@@ -125,12 +142,13 @@ export function WorkIndexPage() {
           ))}
         </ol>
       </section>
-      <section aria-labelledby="more-work" className="mt-8 md:mt-12">
+      {/* Clear of the sticky header when a filtered link scrolls here. */}
+      <section id="more-work-section" aria-labelledby="more-work" className="mt-8 scroll-mt-32 md:mt-12">
         <SectionHead id="more-work" title="More work">
           <ToggleGroup
             aria-label="Filter more work by discipline"
             value={[filter]}
-            onValueChange={(value) => setFilter(value[0] ?? ALL)}
+            onValueChange={(value) => choose(value[0] ?? ALL)}
             className="flex flex-wrap gap-2"
           >
             {[ALL, ...filters].map((c) => (

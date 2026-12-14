@@ -25,7 +25,8 @@ function subscribe(onChange: () => void) {
 }
 
 export function parseRoute(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
+  // A query after the path (#/work?tag=Strategy) is for the page itself, not the route.
+  const parts = hash.replace(/^#\/?/, '').split('?')[0]!.split('/').filter(Boolean)
   if (parts.length === 0) return { name: 'home' }
   if (parts.length === 1 && parts[0] === 'work') return { name: 'work-index' }
   if (parts.length === 1 && parts[0] === 'experience') return { name: 'experience' }
@@ -62,9 +63,17 @@ export function jumpTo(id: string) {
   }
 }
 
+/** A query value from the hash, as in #/work?tag=Strategy. */
+export function hashParam(name: string): string | null {
+  const query = window.location.hash.split('?')[1]
+  return query ? new URLSearchParams(query).get(name) : null
+}
+
 export const href = {
   home: '#/',
   workIndex: '#/work',
+  /** The Work page with More work filtered to one tag. */
+  workTagged: (tag: string) => `#/work?tag=${encodeURIComponent(tag)}`,
   experience: '#/experience',
   contact: '#/contact',
   cv: '#/cv',

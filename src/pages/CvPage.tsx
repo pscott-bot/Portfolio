@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { Container } from '../components/Container'
 import { milestones } from '../experience'
 import { site } from '../content'
-import { cv, CV_PDF, earlierRoles, type CvCourse, type CvLogo } from '../cv'
+import { cv, CV_PDF, earlierRoles, education, type CvCourse, type CvLogo } from '../cv'
 import { Icon } from '../components/Icon'
 import { LogoTile } from '../components/LogoTile'
 import { TimelineNode } from '../components/TimelineNode'
@@ -31,9 +31,12 @@ function CvEntry({
   name,
   years,
   printGap,
+  tag,
   children,
 }: {
   kind: 'work' | 'education'
+  /** Shown in place of the Work/Education label above the card. */
+  tag?: React.ReactNode
   logo?: CvLogo
   name: string
   years: string
@@ -47,7 +50,7 @@ function CvEntry({
       <LogoTile logo={logo} name={name} size="lg" className="absolute top-0 -left-40 hidden md:flex print:hidden" />
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-sm print:hidden">
         <span className="font-semibold">{years.charAt(0).toUpperCase() + years.slice(1)}</span>
-        <span className="text-muted">{kind === 'work' ? 'Work' : 'Education'}</span>
+        {tag ?? <span className="text-muted">{kind === 'work' ? 'Work' : 'Education'}</span>}
         {/to present$/.test(years) && <span className="badge">Current</span>}
       </p>
       <div className="card mt-3 print:mt-0">
@@ -67,14 +70,32 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   )
 }
 
+const COURSE_TYPE = { academic: 'Academic', training: 'Training' } as const
+
+/** Academic in the accent badge, training outlined, so the two read apart at a glance. */
+function CourseType({ type }: { type: CvCourse['type'] }) {
+  return (
+    <span className={type === 'academic' ? 'badge' : 'badge bg-transparent! text-muted! ring-1 ring-rule ring-inset'}>
+      {COURSE_TYPE[type]}
+    </span>
+  )
+}
+
 function Course({ c }: { c: CvCourse }) {
   return (
-    <CvEntry kind="education" logo={c.logo} name={c.title.split(',')[0]!} years={c.years} printGap="print:mt-6 break-inside-avoid">
+    <CvEntry
+      kind="education"
+      logo={c.logo}
+      name={c.title.split(',')[0]!}
+      years={c.years}
+      tag={<CourseType type={c.type} />}
+      printGap="print:mt-6 break-inside-avoid"
+    >
       <h3 className="card-title print:text-xl">{c.title}</h3>
       {/* The grade on screen (the dates are above the card); grade and dates in the PDF. */}
       {c.detail && <p className="label mt-1 text-muted print:hidden">{c.detail}</p>}
       <p className="label mt-1 hidden text-muted print:block">
-        {c.detail ? `${c.detail}, ` : ''}
+        {COURSE_TYPE[c.type]}, {c.detail ? `${c.detail}, ` : ''}
         {c.years}
       </p>
       {/* Fuller text on the page where there is some; the PDF keeps the short version. */}
@@ -234,17 +255,9 @@ export function CvPage() {
           </CvTimeline>
         </Section>
 
-        <Section title="Academic education">
-          <CvTimeline label="Academic education, most recent first">
-            {cv.academic.map((c) => (
-              <Course key={c.title} c={c} />
-            ))}
-          </CvTimeline>
-        </Section>
-
-        <Section title="Recent professional education">
-          <CvTimeline label="Recent professional education, most recent first">
-            {cv.professional.map((c) => (
+        <Section title="Education & training">
+          <CvTimeline label="Education and training, most recent first">
+            {education.map((c) => (
               <Course key={c.title} c={c} />
             ))}
           </CvTimeline>

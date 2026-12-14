@@ -135,7 +135,7 @@ export const categories = [...new Set(work.flatMap((w) => w.categories))].sort()
 
 export const site = {
   name: 'Piers Scott',
-  role: 'Senior Product Designer',
+  role: 'Product ⬡ Strategy ⬡ Content',
   email: 'piers.scott@gmail.com',
   linkedin: 'https://www.linkedin.com/in/piers-scott-15115123/',
 }

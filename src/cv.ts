@@ -20,6 +20,8 @@ export interface CvRole {
 
 export interface CvCourse {
   title: string
+  /** Academic (a degree, diploma or certificate from a college) or training (a course). */
+  type: 'academic' | 'training'
   logo?: CvLogo
   detail?: string
   years: string
@@ -88,6 +90,7 @@ export const cv = {
 
   academic: [
     {
+      type: 'academic',
       title: 'The National College of Art and Design, Ireland, Professional Certificate in AI for Design',
       logo: { src: 'logos/ncad.webp' },
       detail: 'First (1:1)',
@@ -95,6 +98,7 @@ export const cv = {
       text: 'In 2026, I completed a professional certificate in AI for Design, covering the practical, exploratory and ethical integration of AI into the design process. Graduated with a First (1:1).',
     },
     {
+      type: 'academic',
       title: 'The National College of Art and Design, Ireland, Professional Diploma in Service Design',
       logo: { src: 'logos/ncad.webp' },
       detail: 'First (1:1)',
@@ -102,6 +106,7 @@ export const cv = {
       text: 'In 2023, I continued my professional education by undertaking a professional diploma in Service Design. For my thesis project I initiated a national mentorship for laid-off tech talent with the community organisation Grow Remote, supporting 100+ laid-off tech workers and leading to 2 hires. Graduated with a First (1:1).',
     },
     {
+      type: 'academic',
       title: 'Dublin City University, M.A. in Journalism',
       logo: { src: 'logos/dcu.webp' },
       detail: 'First (1:1)',
@@ -121,6 +126,7 @@ export const cv = {
       },
     },
     {
+      type: 'academic',
       title: 'Dublin City University, B.Sc. in Multimedia',
       logo: { src: 'logos/dcu.webp' },
       detail: 'First (1:1)',
@@ -143,12 +149,14 @@ export const cv = {
 
   professional: [
     {
+      type: 'training',
       title: 'Shift Nudge, Advanced Interface Design & Visual Systems',
       logo: { src: 'logos/shift-nudge.png', dark: true },
       years: '2026',
       text: 'I am currently taking the Shift Nudge course in systematic interface design, focusing on scalable aesthetics, accessibility-first colour systems, and advanced typographic hierarchies for complex B2B SaaS products.',
     },
     {
+      type: 'training',
       title: 'Center Centre, UX & Design in an AI World: Strategic Fundamentals',
       logo: { src: 'logos/center-centre.png' },
       years: '2025',
@@ -174,6 +182,14 @@ export const cv = {
     { name: 'Stakeholder', items: 'Stakeholder management, strategy planning, expectation management' },
   ],
 }
+
+/**
+ * Academic education and training together, most recent first by the year each ended
+ * ("2023 to 2024" ends 2024). Training comes first in a tie, so a course in progress
+ * leads its year.
+ */
+const endYear = (c: CvCourse) => Number(c.years.match(/\d{4}(?!.*\d{4})/)?.[0] ?? 0)
+export const education: CvCourse[] = [...cv.professional, ...cv.academic].sort((a, b) => endYear(b) - endYear(a))
 
 /**
  * Earlier roles (before Each & Other), shown on the CV page behind Show more and left out of

@@ -22,7 +22,7 @@ function links(route: Route) {
 function moreLinks(route: Route) {
   return [
     { label: 'Writing', href: href.writing, active: route.name === 'writing' || route.name === 'article' },
-    { label: 'Experiments', href: href.experiments, active: route.name === 'experiments' },
+    { label: 'AI experiments', href: href.experiments, active: route.name === 'experiments' },
   ]
 }
 

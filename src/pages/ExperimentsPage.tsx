@@ -10,7 +10,7 @@ const mainLink = (e: Experiment) =>
 export function ExperimentsPage() {
   return (
     <Container className="pt-12 pb-20 md:pt-16">
-      <h1 className="page-title">Experiments</h1>
+      <h1 className="page-title">AI experiments</h1>
       <p className="mt-6 max-w-3xl text-[clamp(20px,2.2vw,26px)] leading-snug">
         Things I’ve built with AI, to try out new tools and ideas.
       </p>

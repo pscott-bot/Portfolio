@@ -239,7 +239,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
     <article>
       <Container className="pt-12 md:pt-16">
         <a href={experiment ? href.experiments : href.workIndex} className="link-back">
-          ← {experiment ? 'Experiments' : 'All work'}
+          ← {experiment ? 'AI experiments' : 'All work'}
         </a>
         <header className="mt-8 mb-12">
           {study.client && (

@@ -54,6 +54,12 @@ const HIDDEN_WORK = ['hubspot-partner-portfolio-overview']
 /** Case studies to show first, in this order (the homepage selection); the rest follow in Notion's order. */
 const FIRST_WORK = selectedWork
 
+/** Years set here where Notion has none (its title has no year in brackets). */
+const YEARS: Record<string, string> = {
+  // From the case study's subtitle.
+  'delivering-24x-increase-in-product-adoption-in': '2025-2026',
+}
+
 /** Thumbnails chosen here rather than Notion's first image. */
 const COVERS: Record<string, string> = {
   'delivering-24x-increase-in-product-adoption-in':
@@ -177,6 +183,7 @@ const studies: CaseStudy[] = all
   .map((p) =>
     toCaseStudy({
       ...p,
+      year: p.year ?? YEARS[p.slug] ?? null,
       cover: COVERS[p.slug] ?? p.cover,
       body: editBody(p.slug, swapImages(p.slug, withoutImages(p.slug, p.body))),
       categories: [...p.categories.filter((c) => !HIDDEN_TAGS.includes(c)), ...(EXTRA_TAGS[p.slug] ?? [])],

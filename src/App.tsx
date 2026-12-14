@@ -36,7 +36,7 @@ export default function App() {
   // The old Experience address shows the CV, where the history now is.
   if (route.name === 'cv' || route.name === 'experience') title = `CV · ${site.name}`
   if (route.name === 'work-index') title = `All work · ${site.name}`
-  if (route.name === 'experiments') title = `Experiments · ${site.name}`
+  if (route.name === 'experiments') title = `AI experiments · ${site.name}`
   if (route.name === 'writing') title = `Writing · ${site.name}`
   if (article) title = `${article.title} · ${site.name}`
   if (route.name === 'styleguide') title = `Styleguide · ${site.name}`

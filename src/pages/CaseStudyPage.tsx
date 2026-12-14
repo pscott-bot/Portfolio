@@ -1,7 +1,7 @@
 import { Container } from '../components/Container'
 import { Markdown } from '../components/Markdown'
 import type { CaseStudy } from '../content'
-import { work } from '../content'
+import { isExperiment, work } from '../content'
 import { featured } from '../featured'
 import { MetricsTable } from '../components/MetricsTable'
 import { KeyFacts, readKeyFacts, type KeyFact } from '../components/KeyFacts'
@@ -215,10 +215,12 @@ function TextColumn({ className = '', children }: { className?: string; children
 }
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
+  // An experiment's write-up isn't in the run of case studies: no next or previous.
+  const experiment = isExperiment(study)
   const index = work.indexOf(study)
   // No wrapping round: the first case study has no previous, the last no next.
-  const next = work[index + 1]
-  const previous = index > 0 ? work[index - 1] : undefined
+  const next = experiment ? undefined : work[index + 1]
+  const previous = !experiment && index > 0 ? work[index - 1] : undefined
   const nameOf = (s: CaseStudy) =>
     featured.find((f) => f.slug === s.slug)?.name ?? `${s.client ? `${s.client}: ` : ''}${s.headline}`
   const result = keyResult(study.slug)
@@ -236,8 +238,8 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <article>
       <Container className="pt-12 md:pt-16">
-        <a href={href.workIndex} className="link-back">
-          ← All work
+        <a href={experiment ? href.experiments : href.workIndex} className="link-back">
+          ← {experiment ? 'Experiments' : 'All work'}
         </a>
         <header className="mt-8 mb-12">
           {study.client && (

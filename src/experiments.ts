@@ -3,10 +3,12 @@ export interface Experiment {
   name: string
   /** One or two sentences: what it is. */
   description: string
-  /** Where to try it. */
-  url: string
-  /** Its code on GitHub. */
-  repo: string
+  /** Where to try it, if it can be tried online. */
+  url?: string
+  /** Its code on GitHub, if public. */
+  repo?: string
+  /** The slug of its write-up, a case study page (see EXPERIMENT_WORK in content.ts). */
+  writeUp?: string
   /** A screenshot, from public/. */
   image: string
   year: string
@@ -29,5 +31,16 @@ export const experiments: Experiment[] = [
     year: '2026',
     // No framework: plain JavaScript drawing on a 2D canvas, with scores in a Google Sheet.
     tags: ['Vanilla JavaScript', 'HTML Canvas', 'CSS', 'Google Apps Script', 'Google Sheets'],
+  },
+  {
+    name: 'Personal productivity extension',
+    description:
+      'A Chrome side panel for managing tabs and keeping notes across projects, vibe coded with Cursor, and a lesson in what it takes to get an AI-built tool right.',
+    writeUp: 'vibe-coding-a-personalized-productivity-extension',
+    // Cropped to the panel's controls: the full screenshot shows work tab titles and email.
+    image: 'experiments/productivity-extension.webp',
+    year: '2025',
+    // From the write-up: a simple HTML, JavaScript and CSS extension built in Cursor.
+    tags: ['Cursor', 'Chrome extension', 'JavaScript', 'HTML', 'CSS'],
   },
 ]

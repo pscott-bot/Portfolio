@@ -31,7 +31,7 @@ export function ContactBar() {
             LinkedIn
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <a href={href.cv} className="btn-secondary py-2">
+          <a href={href.cv} className="btn-primary py-2">
             <Icon name="description" />
             CV
           </a>

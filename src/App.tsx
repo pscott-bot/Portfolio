@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Container } from './components/Container'
 import { SiteHeader } from './components/SiteHeader'
-import { about, site, work, WORKING_WITH_ME } from './content'
+import { about, findStudy, site, WORKING_WITH_ME } from './content'
 import { AboutPage } from './pages/AboutPage'
 import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
@@ -20,7 +20,7 @@ import { href, useRoute } from './router'
 export default function App() {
   const route = useRoute()
   const article = route.name === 'article' ? articles.find((a) => a.slug === route.slug) : undefined
-  const study = route.name === 'work' ? work.find((w) => w.slug === route.slug) : undefined
+  const study = route.name === 'work' ? findStudy(route.slug) : undefined
   // Old About addresses: How I work is its own page; Piers as a colleague and Talks &
   // Speeches (and the old Working with me page) are sections of About; About Piers is About.
   const aboutSlug = route.name === 'about' && about.some((p) => p.slug === route.slug) ? route.slug : undefined

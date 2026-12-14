@@ -121,7 +121,49 @@ const EXTRA_TAGS: Record<string, string[]> = {
   'aib-proving-the-value-of-ux-to': ['Strategy'],
   'supervalu-designing-an-omnichannel-strategy-for-one': ['Strategy'],
   'google-helping-sme-retailers-recover-from-covid': ['Strategy'],
+  // Persuaded leadership to build two workspaces for two operating models.
+  'enabling-partner-success-with-ai-co-pilots': ['Strategy'],
+  // Repositioned Partner Sales at the top of the partner funnel.
+  'hubspot-partner-sales-overview': ['Strategy'],
+  // Initiated a national mentoring programme and pivoted its concept with the founder.
+  'grow-remote-helping-laid-off-tech-workers': ['Strategy'],
+  // Framed the redesign as a business issue to win director-level buy-in. Selected work,
+  // so the tag shows on its page rather than in the More work filter.
+  'delivering-24x-increase-in-product-adoption-in': ['Strategy'],
+  // A content strategy for each stage of the campaign.
+  'revolut-supporting-donations-to-ireland-s-leading': ['Strategy'],
+  // Brand awareness and positioning for the US launch (see BODY_EDITS).
+  'white-claw-giving-white-claw-some-bite': ['Strategy'],
 }
+
+/**
+ * Text added to a case study here rather than in Notion, as [text to find, text to put in
+ * its place]. If Notion's text changes and the find no longer matches, the edit is skipped:
+ * better to copy it into Notion and remove it here.
+ */
+const BODY_EDITS: Record<string, [string, string][]> = {
+  // From the CV: product owner and experience design lead for the US launch, 2018 to 2021.
+  'white-claw-giving-white-claw-some-bite': [
+    ['    - Product owner,\n', '    - Product owner,\n    - Brand positioning,\n'],
+    [
+      '## Research Phase:',
+      `## Brand positioning
+
+From 2018 to 2021 I was product owner and experience design lead for a five-person team helping launch White Claw in the US. Alongside the product finder, our focus was brand awareness and positioning: the site had to explain a new category, sell the benefits of spiked water to people who had never tried it, and connect that story directly to where they could buy it.
+
+## Research Phase:`,
+    ],
+  ],
+}
+
+const editBody = (slug: string, body: string) =>
+  (BODY_EDITS[slug] ?? []).reduce((b, [find, put]) => (b.includes(find) ? b.replace(find, put) : b), body)
+
+/**
+ * Case studies that are experiments: listed on the Experiments page (src/experiments.ts)
+ * rather than with the work. Their pages stay, as each experiment's write-up.
+ */
+const EXPERIMENT_WORK = ['vibe-coding-a-personalized-productivity-extension']
 
 const rank = (slug: string) => {
   const i = FIRST_WORK.indexOf(slug)
@@ -129,17 +171,27 @@ const rank = (slug: string) => {
 }
 
 export const home = all.find((p) => p.kind === 'home')!
-export const work: CaseStudy[] = all
+/** Every case study page, the experiments' write-ups included. */
+const studies: CaseStudy[] = all
   .filter((p) => p.kind === 'work' && !HIDDEN_WORK.includes(p.slug))
   .map((p) =>
     toCaseStudy({
       ...p,
       cover: COVERS[p.slug] ?? p.cover,
-      body: swapImages(p.slug, withoutImages(p.slug, p.body)),
+      body: editBody(p.slug, swapImages(p.slug, withoutImages(p.slug, p.body))),
       categories: [...p.categories.filter((c) => !HIDDEN_TAGS.includes(c)), ...(EXTRA_TAGS[p.slug] ?? [])],
     }),
   )
   .sort((a, b) => rank(a.slug) - rank(b.slug))
+
+/** The work, as listed: without the experiments. */
+export const work: CaseStudy[] = studies.filter((s) => !EXPERIMENT_WORK.includes(s.slug))
+
+/** A case study or experiment write-up by its slug, for its page and links to it. */
+export const findStudy = (slug: string) => studies.find((s) => s.slug === slug)
+
+/** Whether a case study page is an experiment's write-up. */
+export const isExperiment = (study: CaseStudy) => EXPERIMENT_WORK.includes(study.slug)
 export const about: Page[] = all.filter((p) => p.kind === 'about')
 
 export const categories = [...new Set(work.flatMap((w) => w.categories))].sort()

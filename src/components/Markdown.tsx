@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { SLIDE_IN, SlideInScreen } from './SlideInScreen'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { work } from '../content'
+import { findStudy } from '../content'
 
 /**
  * An image (or looping video) that opens full size when clicked. `thumb`: a uniform tile for
@@ -125,7 +125,7 @@ const components: Components = {
   a({ href = '', children }) {
     // A link to a case study that isn't shown (hidden in content.ts) becomes plain text.
     const study = /^#\/work\/([^/]+)$/.exec(href)?.[1]
-    if (study && !work.some((w) => w.slug === study)) return <>{children}</>
+    if (study && !findStudy(study)) return <>{children}</>
     const external = /^https?:/.test(href)
     const file = /\.pdf$/.test(href)
     return (

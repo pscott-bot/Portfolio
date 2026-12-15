@@ -97,7 +97,6 @@ export const selectedWork = [
   'delivering-24x-increase-in-product-adoption-in', // 2025-2026
   'mater-hospital-supporting-patients-at-end-of', // 2023
   'martell-designing-an-untouchable-experience-for-france', // 2021
-  'dublin-city-council-connecting-ireland-s-largest', // 2018
   'the-irish-parliament', // 2016
 ]
 

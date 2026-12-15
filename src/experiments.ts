@@ -22,6 +22,17 @@ export interface Experiment {
  */
 export const experiments: Experiment[] = [
   {
+    name: 'Spin Dodge',
+    description:
+      'A new take on Panel Spin. A paddle spins in a box of bouncing balls; steer it clear of the balls and the walls, with pick-ups that help or hinder, and three levels of difficulty.',
+    url: 'https://pscott-bot.github.io/spin-dodge/',
+    repo: 'https://github.com/pscott-bot/spin-dodge',
+    image: 'experiments/spin-dodge.png',
+    year: '2026',
+    // Like Panel Spin: plain JavaScript on a 2D canvas, with scores in the same Google Sheet.
+    tags: ['Vanilla JavaScript', 'HTML Canvas', 'CSS', 'Google Apps Script', 'Google Sheets'],
+  },
+  {
     name: 'Panel Spin',
     description:
       'A minimal vector-style browser game. A panel spins in a starfield; rocks drift in from the right. Don’t let the panel touch them.',

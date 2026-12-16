@@ -22,6 +22,17 @@ export interface Experiment {
  */
 export const experiments: Experiment[] = [
   {
+    name: 'LomoChrome',
+    description:
+      'An exposure calculator for film photographers, styled like a 1970s film box. Pick your film stock and it reads the sun and the weather where you are, then tells you whether your settings will get the shot.',
+    url: 'https://pscott-bot.github.io/lomochrome/',
+    repo: 'https://github.com/pscott-bot/lomochrome',
+    image: 'experiments/lomochrome.webp',
+    year: '2026',
+    // Plain JavaScript; Open-Meteo for the weather, BigDataCloud to name the location.
+    tags: ['Vanilla JavaScript', 'CSS', 'Geolocation', 'Open-Meteo API', 'BigDataCloud API'],
+  },
+  {
     name: 'Sun Path',
     description:
       'The sun’s path across the sky for any place and day of the year, drawn against the horizon, with daylight hours, the moon, live Irish tides and the seasons. Press Play year to watch the days lengthen and shorten.',

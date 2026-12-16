@@ -397,22 +397,29 @@
 }
 
 /*
- * Buttons with hexagon ends, like the hive: `hex-button` for solid buttons, plus
- * `hex-button-outline` for outlined ones (a 1px accent edge, drawn as a slightly smaller
- * hexagon in the page colour over an accent one, since borders don't follow a clip-path).
+ * Buttons with hexagon ends, like the hive: a long flat top and bottom, then the two
+ * angled sides of each end meeting a short flat side instead of a point. `hex-button`
+ * for solid buttons, plus `hex-button-outline` for outlined ones (a 1px accent edge,
+ * drawn as a slightly smaller shape in the page colour over an accent one, since borders
+ * don't follow a clip-path).
+ *   --hex-tip  how far in the angled sides reach (across)
+ *   --hex-end  where the flat end starts, down from the top (and up from the bottom)
  */
 @utility hex-button {
-  --hex-tip: 14px;
+  --hex-tip: 8px;
+  --hex-end: 30%;
   position: relative;
   isolation: isolate;
-  padding-inline: calc(var(--hex-tip) + 14px);
+  padding-inline: calc(var(--hex-tip) + 16px);
   clip-path: polygon(
     var(--hex-tip) 0,
     calc(100% - var(--hex-tip)) 0,
-    100% 50%,
+    100% var(--hex-end),
+    100% calc(100% - var(--hex-end)),
     calc(100% - var(--hex-tip)) 100%,
     var(--hex-tip) 100%,
-    0 50%
+    0 calc(100% - var(--hex-end)),
+    0 var(--hex-end)
   );
 }
 @utility hex-button-outline {

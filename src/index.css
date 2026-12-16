@@ -132,6 +132,29 @@
 }
 @utility btn-primary {
   @apply btn bg-ink text-paper hover:bg-accent;
+  /*
+   * Keyboard focus. The hexagon's clip-path cuts off an outline, so the ring is drawn
+   * inside the shape instead: an accent edge, a gap in the page colour, then the fill.
+   */
+  &:focus-visible {
+    outline: none;
+    background: var(--color-accent);
+  }
+  &:focus-visible::before,
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    clip-path: inherit;
+  }
+  &:focus-visible::before {
+    inset: 2px;
+    background: var(--color-paper);
+  }
+  &:focus-visible::after {
+    inset: 4px;
+    background: var(--color-ink);
+  }
 }
 @utility btn-secondary {
   @apply btn hex-button-outline;
@@ -439,6 +462,13 @@
   }
   &:hover::before {
     background: var(--color-accent);
+  }
+  /* Keyboard focus: the clip-path cuts off an outline, so the edge thickens instead. */
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::before {
+    inset: 3px;
   }
 }
 

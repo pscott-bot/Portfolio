@@ -61,10 +61,14 @@ function CvEntry({
   )
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="mt-14 border-t border-rule pt-10 print:mt-8 print:pt-6">
-      <h2 className="label text-accent">{title}</h2>
+      {/* The title, with an action (Download PDF) on the right of the same row. */}
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="label text-accent">{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   )
@@ -190,21 +194,11 @@ export function CvPage() {
     <Container className="cv pt-12 pb-20 md:pt-16 print:p-0">
       {/* Wide enough for the timeline's logo column; the PDF keeps its narrower measure. */}
       <div className="mx-auto max-w-4xl print:max-w-[46rem]">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="page-title print:text-[40px] print:leading-none">
-              {cv.name}
-            </h1>
-            <p className="mt-3 font-display text-xl text-muted">{cv.title}</p>
-          </div>
-          <a
-            href={CV_PDF}
-            download="Piers Scott - Product Designer - CV.pdf"
-            className="btn-secondary self-start sm:self-auto print:hidden"
-          >
-            <Icon name="picture_as_pdf" />
-            Download PDF
-          </a>
+        <div>
+          <h1 className="page-title print:text-[40px] print:leading-none">
+            {cv.name}
+          </h1>
+          <p className="mt-3 font-display text-xl text-muted">{cv.title}</p>
         </div>
 
         <p className="mt-8 text-lg leading-relaxed">{cv.summary}</p>
@@ -231,7 +225,16 @@ export function CvPage() {
           </dd>
         </dl>
 
-        <Section title="Experience">
+        <Section
+          title="Experience"
+          action={
+            // The page's main action, filled, on the Experience row. Not in the PDF.
+            <a href={CV_PDF} download="Piers Scott - Product Designer - CV.pdf" className="btn-primary print:hidden">
+              <Icon name="picture_as_pdf" />
+              Download PDF
+            </a>
+          }
+        >
           <CvTimeline label="Experience, current role first">
           {cv.career.map((r) => (
             <CvEntry key={r.organisation} kind="work" logo={r.logo} name={r.organisation} years={r.years} printGap="print:mt-8">

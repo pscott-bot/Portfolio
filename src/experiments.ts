@@ -22,6 +22,17 @@ export interface Experiment {
  */
 export const experiments: Experiment[] = [
   {
+    name: 'Sun Path',
+    description:
+      'The sun’s path across the sky for any place and day of the year, drawn against the horizon, with daylight hours, the moon, live Irish tides and the seasons. Press Play year to watch the days lengthen and shorten.',
+    url: 'https://pscott-bot.github.io/sun-path/',
+    repo: 'https://github.com/pscott-bot/sun-path',
+    image: 'experiments/sun-path.webp',
+    year: '2026',
+    // Plain JavaScript on a canvas; SunCalc for sun and moon positions, Marine Institute data for tides.
+    tags: ['Vanilla JavaScript', 'HTML Canvas', 'CSS', 'SunCalc', 'Marine Institute tide data'],
+  },
+  {
     name: 'Spin Dodge',
     description:
       'A new take on Panel Spin. A paddle spins in a box of bouncing balls; steer it clear of the balls and the walls, with pick-ups that help or hinder, and three levels of difficulty.',
